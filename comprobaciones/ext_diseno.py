@@ -1,10 +1,10 @@
-"""Checks for DISENO-EXT.md (line 17, extensions E1 = Fewster-Hollands CFT bound, E2 = null QEI / DSNEC 1+1).
+"""Design checks of the extensions (E1 = Fewster-Hollands CFT bound, E2 = null QEI / DSNEC 1+1).
 
-Independent of any Lean proof (nothing in Lean exists yet for E1/E2). Each check re-derives a claim
+Written before the Lean files of E1/E2 and independent of their proofs. Each check re-derives a claim
 the design relies on; source fragments are cited as file:line relative to fuentes/.
 
 Convention of the Lean base (Mathlib): Fh(xi) = int e^{-2 pi i t xi} h(t) dt.
-Run (from the line-17 folder):  .venv/bin/python -I comprobaciones/ext_diseno.py
+Run (from the parent directory of comprobaciones/):  python3 -I comprobaciones/ext_diseno.py
 Writes comprobaciones/ext_diseno.json; every entry must be True.
 """
 import json

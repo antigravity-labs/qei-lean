@@ -1,13 +1,13 @@
 /-
-Line 17 — Quantum energy inequalities (QEI), milestone M1:
-quantum positivity core and algebraic reduction.  Design: DISENO.md (§Hitos, M1).
+Quantum energy inequalities (QEI), part 1:
+quantum positivity core and algebraic reduction.
 
 What is PROVED here (no `sorry`, no new `axiom`/`opaque`):
 * For N bosonic modes in an abstract unital *-algebra (`CCRModes`: [a_j, a_k†] = δ_jk,
   [a_j, a_k] = 0) and any algebraic state (`State`: ω linear, ω(x*x) ≥ 0, ω(1) = 1),
   the normal-ordered square of any linear form O = Σ x_k a_k + y_k a_k† satisfies
       ω(:O*O:) ≥ −Σ_k |y_k|²                                    (`state_nord_ge`)
-  This is step P4–P6 of Fewster–Eveson 1998 (fuentes/fewster-eveson-1998/bound.tex:246-317)
+  This is step P4–P6 of Fewster–Eveson 1998 (arXiv:gr-qc/9805024, §3)
   and Lemma 1 of Ford–Roman 1997, without Fock space and without Dirac deltas.
 * Normal ordering is symmetric (`nord_comm`), hence O_{−ξ} = O_ξ* makes ξ ↦ ω(:O_ξ*O_ξ:) even
   (`nord_even_of_star`), and an even integrable function bounded below on (0,∞) folds onto the
@@ -47,7 +47,7 @@ namespace QEI
 /-- Model axioms (named): bosonic modes `a k` in a unital *-algebra `A`,
 `[a_j, a_k†] = δ_jk · 1` and `[a_j, a_k] = 0`.  This is the *definition* of the free field's
 mode algebra (canonical commutation relations), not physical input.
-Source (continuum version, with δ): fuentes/fewster-eveson-1998/bound.tex:183. -/
+Source (continuum version, with δ): Fewster–Eveson 1998, arXiv:gr-qc/9805024, §2. -/
 structure CCRModes (ι A : Type*) [DecidableEq ι] [Ring A] [StarRing A] where
   /-- annihilation operators -/
   a : ι → A
@@ -57,7 +57,7 @@ structure CCRModes (ι A : Type*) [DecidableEq ι] [Ring A] [StarRing A] where
   comm : ∀ j k, a j * a k = a k * a j
 
 /-- Algebraic state: a positive, normalised linear functional.  This is the *definition* of a
-quantum state (fuentes/fewster-2012/AEI2012_arXiv.tex:1104-1109), not physical input. -/
+quantum state (Fewster 2012, arXiv:1208.5399, §3.3), not physical input. -/
 structure State (A : Type*) [Ring A] [StarRing A] [Algebra ℂ A] where
   /-- expectation value -/
   ω : A →ₗ[ℂ] ℂ
@@ -121,7 +121,7 @@ theorem toAlg_star (u : LinForm ι) : star (M.toAlg u) = M.toAlg u.star := by
   exact Finset.sum_congr rfl fun k _ => add_comm _ _
 
 omit [StarModule ℂ A] in
-/-- Reordering with the CCR: `O_u O_v = :O_u O_v: + (Σ_k x_k y'_k) · 1`  (DISENO.md, E3). -/
+/-- Reordering with the CCR: `O_u O_v = :O_u O_v: + (Σ_k x_k y'_k) · 1`. -/
 theorem mul_eq_nord_add (u v : LinForm ι) :
     M.toAlg u * M.toAlg v = M.nord u v + (∑ k, u.x k * v.y k) • (1 : A) := by
   have hterm : ∀ j k, (u.x j • M.a j + u.y j • star (M.a j)) * (v.x k • M.a k + v.y k • star (M.a k))
@@ -151,7 +151,7 @@ theorem nord_comm (u v : LinForm ι) : M.nord u v = M.nord v u := by
     mul_comm (v.y k) (u.x j), mul_comm (v.y k) (u.y j)]
   abel
 
-/-- **Quantum positivity, proved** (DISENO.md, E3): for every state and every linear form,
+/-- **Quantum positivity, proved**: for every state and every linear form,
 `ω(:O*O:) ≥ −Σ_k |y_k|²`.  Only hypotheses: `CCRModes` and `State` (definitions). -/
 theorem state_nord_ge (S : State A) (u : LinForm ι) :
     0 ≤ S.ω (M.nord u.star u) + ((∑ k, ‖u.y k‖ ^ 2 : ℝ) : ℂ) := by
@@ -163,7 +163,7 @@ theorem state_nord_ge (S : State A) (u : LinForm ι) :
   rwa [hs] at h
 
 omit [StarModule ℂ A] in
-/-- Folding (DISENO.md, E5): if `O_{−ξ} = O_ξ*` then `:O_{−ξ}* O_{−ξ}: = :O_ξ* O_ξ:`. -/
+/-- Folding: if `O_{−ξ} = O_ξ*` then `:O_{−ξ}* O_{−ξ}: = :O_ξ* O_ξ:`. -/
 theorem nord_even_of_star {O : ℝ → LinForm ι} (hO : ∀ ξ, O (-ξ) = (O ξ).star) (ξ : ℝ) :
     M.nord (O (-ξ)).star (O (-ξ)) = M.nord (O ξ).star (O ξ) := by
   rw [hO, LinForm.star_star, M.nord_comm]
@@ -173,7 +173,7 @@ end CCRModes
 /-! ## 2. Folding an even function onto the half line -/
 
 /-- If `h` is even and integrable and `h + c ≥ 0` on `(0, ∞)`, then `∫h + 2∫₀^∞ c ≥ 0`
-(DISENO.md, E5; complex order: the left side is real and nonnegative). -/
+(complex order: the left side is real and nonnegative). -/
 theorem fold_half_line {h c : ℝ → ℂ} (hh : Integrable h) (heven : ∀ ξ, h (-ξ) = h ξ)
     (hpos : ∀ ξ > 0, 0 ≤ h ξ + c ξ) (hc : IntegrableOn c (Ioi 0)) :
     0 ≤ (∫ ξ, h ξ) + 2 * ∫ ξ in Ioi 0, c ξ := by
@@ -205,10 +205,10 @@ theorem fold_half_line {h c : ℝ → ℂ} (hh : Integrable h) (heven : ∀ ξ, 
 /-! ## 3. The continuum interface (Fewster 2012, S1–S3) and the generic QEI -/
 
 /-- Continuum interface: the quantum input of Fewster's proof as NAMED hypotheses, generic in the
-c-number `c` (DISENO.md, §Hipótesis con nombre).  `h ξ` stands for `Σ_Q F(ḡ_ξ ⊗ g_ξ)`.
-* `H_desdoblar`  — S1, unsplitting (fuentes/fewster-2012/AEI2012_arXiv.tex:1239-1252)
-* `H_simetria`   — S2, symmetry of F (AEI2012:1233-1234, 1255-1260)
-* `H_positividad` — S3, positive type of F + G^R (AEI2012:1263-1274)
+c-number `c`.  `h ξ` stands for `Σ_Q F(ḡ_ξ ⊗ g_ξ)`.
+* `H_desdoblar`  — S1, unsplitting (Fewster 2012, arXiv:1208.5399, §3.4)
+* `H_simetria`   — S2, symmetry of F (ibid., §3.4)
+* `H_positividad` — S3, positive type of F + G^R (ibid., §3.4)
 In the finite-mode model S2 and S3 are theorems (`QEIHyp.ofModes`). -/
 structure QEIHyp (E : ℂ) (c : ℝ → ℂ) where
   /-- the point-split integrand after Fourier transform -/

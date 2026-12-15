@@ -1,4 +1,4 @@
-# Line 17 (QEI), audit-ext r1 H9: used by check_axioms.sh `coverage`.  Namespace-aware list of the
+# QEI: used by check_axioms.sh `coverage`.  Namespace-aware list of the
 # fully-qualified names of every declaration (any attribute, private/protected/noncomputable,
 # any indentation).  Anonymous instances are printed as ANON_INSTANCE, private ones as PRIVATE:<name>.
 # print fully-qualified names of every declaration (namespace-aware); ANON for anonymous instances

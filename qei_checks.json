@@ -5,7 +5,7 @@
     "C3 nord_comm: :O_u O_v: = :O_v O_u:": true,
     "C4 state_nord_ge: Re[omega(:O*O:) + sum|y|^2] >= 0 and Im = 0  (400 random mixed states)": true,
     "C5 sharpness: squeezed state attains omega(:O*O:) = -|y|^2 (|x|>|y|, 400 levels)": true,
-    "C6 hO for the box form (DISENO E2, window gA): x(-xi) = conj y(xi), y(-xi) = conj x(xi)": true,
+    "C6 hO for the box form (window gA): x(-xi) = conj y(xi), y(-xi) = conj x(xi)": true,
     "C6' control: the same identity fails for a complex window (1 + i t/2) e^{-t^2/2}": true,
     "C7 fold: int h = 2 int_0^inf h (even h) and int h + 2 int_0^inf c = sqrt(pi) >= 0": true,
     "C8 comm_pow_of_ccr: [d/dz, z^{n+1}] = (n+1) z^n, n = 0..6": true,
@@ -31,8 +31,8 @@
     "D17 box_energy_neg: squeezed Fock state (gA, L=10, modes n=+-1): E (t-quadrature, Fock matrices) = K(-4+8sG) < 0 and >= qei_box_1p1 bound": true,
     "D18 Fewster-Teo 1999 cylinder bound without floor approximation (QIc, QI.tex:286-290; own convention, explicit modes; a BOUND, not the minimum over states) lies between the two Lean bounds FE -+ (2pi/L) int u|Fg|^2 for L = 0.5..100 (gG, gP), and equals 2 int boxC (N = inf)": true,
     "D18b FT99 mode sum for FT's own sample = (pi/2L^2)/sinh^2(2 pi t0/L) = Ford-Roman 1995 cylinder bound; L -> inf gives FE = 1/(8 pi t0^2)": true,
-    "D18c (R3-2) Casimir: 2 int boxC(N=inf) - FE = -(pi/6L^2) int g^2 + o(1/L^2) (gG, gP; mpmath 30 digits, residual < 1e-8 at L = 20, 40; gA L=10 = 40-mode c-number of E8; FR95 cylinder bound = 1/(8 pi tau0^2) - pi/(6L^2) + O(L^-4))": true,
-    "D19 box_all_modes_sqz: squeezed state of n=+1 in a 4-mode Fock model (n = +-1, +-2), FULL two-point matrices (j != k included, R3-4): off-diagonal entries 0, E_1 = E_2 = closed form; pointwise = <psi|X^2|psi> - <0|X^2|0>; control state where j != k changes E": true,
+    "D18c Casimir: 2 int boxC(N=inf) - FE = -(pi/6L^2) int g^2 + o(1/L^2) (gG, gP; mpmath 30 digits, residual < 1e-8 at L = 20, 40; gA L=10 = 40-mode c-number of E8; FR95 cylinder bound = 1/(8 pi tau0^2) - pi/(6L^2) + O(L^-4))": true,
+    "D19 box_all_modes_sqz: squeezed state of n=+1 in a 4-mode Fock model (n = +-1, +-2), FULL two-point matrices (j != k included): off-diagonal entries 0, E_1 = E_2 = closed form; pointwise = <psi|X^2|psi> - <0|X^2|0>; control state where j != k changes E": true,
     "E1-1 boxEnergyK_eq_sum, boxEnergyK_sqz (K = 2, Fock matrices, pointwise anchor): E = E^(1) + E^(2); one boson squeezed: E = closed form of D17, other block 0; control: shared amplitudes (X7) give another energy": true,
     "E1-2 energy_eq_sum with block amplitudes (all cross-boson two-point entries) = pointwise anchor, T00 and T_uu": true,
     "E1-3 chiralP: p_u = (p_t - p_x)/sqrt2 = -i w (2Lw)^{-1/2} on right movers, 0 on left movers, |p_u|^2 = pi|n|/L^2; null c-number = boxC/2 (L=3, N=7, gA)": true,
@@ -42,11 +42,11 @@
     "E1-7 regK (FH Lemma 4.2, variant X6b; EXPLICIT plateau exp(1-1/(1-v^2)), n = 4 -- Lean's `bump` is exists_bump.choose (not computable): this checks the construction, not the Lean object): splice int(W - 1/eps) = 0, k^2 = g^2 + eps - eps eta(.-n), k'^2 <= g'^2 + (eps D^2/4) rho'^2 pointwise, D <= |supp g| = 2, int k'^2 <= int g'^2 + (eps D^2/4) int rho'^2 and -> int g'^2": true,
     "E1-8 (former X4 witness phi = 1 + b, not admissible, removed from Lean) int b^2 b''/(1+b) = -int b'^2 b(2+b)/(1+b)^2 < 0 and >= -int b'^2 (qei_fh_window holds, E < 0); ground-state identity int k'^2 + int k^2 phi''/phi = int (k' - k phi'/phi)^2 >= 0": true,
     "E1-9 qei_fh_attained / exists_admissible_nonconst: int k k'' + int k'^2 = 0 for k = regK(bump, 1, 4) (EXPLICIT plateau, not Lean's `bump := exists_bump.choose`); k(0)^2 = 2, k(10)^2 = 1": true,
-    "E1-10 (audit-ext H2) phi = 1 + b is NOT admissible: int((1+b)^-2 - 1) < 0; k = regK(plateau, 1, 4) IS (splice 0); exists_cft_interface_neg: E(g^2) = (1/12pi) int (chi k)^2 k''/k = -(1/12pi) int k'^2 < 0 (c = 1, chi explicit smooth step = 1 on [-2, 6])": true,
-    "E1-11 (audit-ext H1) physE_not_lineal_all: int (1+v^2)^-1 = pi, int_{-R}^{R} F T = 2R and G T = -2R + 2atan R diverge (Bochner gives 0 + 0 != pi); physE_decay: int b(v-n)/(1+v^2) -> 0 like (int b)/n^2": true,
-    "E1-12 (audit-ext H3) qei_fh_gap_fe: (1/8pi)/(1/12pi) = 3/2 (SymPy) and -(1/8pi) int gA'^2 < -(1/12pi) int gA'^2: the nullSharp value is below FH's sharp infimum": true,
-    "E1-13 (audit-ext R2-1) the base's T_uu has c = 1 in FH's convention: weight pi n/L^2 read from null_weight -> k/(4pi) dk; two-point -1/(4pi (D - i0)^2); point splitting -> {V,u}/6; <T_uu> = -(1/24pi){V,u} = FH with c = 1": true,
-    "E1-14 (audit-ext R2-4) coherentE_eq_physE / exists_cft_density_neg: T = (1/12pi) k''/k is 0 outside supp k', int |T| < oo, physE T (g^2) = -(1/12pi) int k'^2 < 0, physE linear on bounded windows": true,
+    "E1-10 phi = 1 + b is NOT admissible: int((1+b)^-2 - 1) < 0; k = regK(plateau, 1, 4) IS (splice 0); exists_cft_interface_neg: E(g^2) = (1/12pi) int (chi k)^2 k''/k = -(1/12pi) int k'^2 < 0 (c = 1, chi explicit smooth step = 1 on [-2, 6])": true,
+    "E1-11 physE_not_lineal_all: int (1+v^2)^-1 = pi, int_{-R}^{R} F T = 2R and G T = -2R + 2atan R diverge (Bochner gives 0 + 0 != pi); physE_decay: int b(v-n)/(1+v^2) -> 0 like (int b)/n^2": true,
+    "E1-12 qei_fh_gap_fe: (1/8pi)/(1/12pi) = 3/2 (SymPy) and -(1/8pi) int gA'^2 < -(1/12pi) int gA'^2: the nullSharp value is below FH's sharp infimum": true,
+    "E1-13 the base's T_uu has c = 1 in FH's convention: weight pi n/L^2 read from null_weight -> k/(4pi) dk; two-point -1/(4pi (D - i0)^2); point splitting -> {V,u}/6; <T_uu> = -(1/24pi){V,u} = FH with c = 1": true,
+    "E1-14 coherentE_eq_physE / exists_cft_density_neg: T = (1/12pi) k''/k is 0 outside supp k', int |T| < oo, physE T (g^2) = -(1/12pi) int k'^2 < 0, physE linear on bounded windows": true,
     "E2-1 boxMode_hasDerivAt_u/v, boxMode_right/left_eq, nullP_*/nullPv_*, null(V)_weight: d/ds u_n(t+s/2, x-+s/2) = p_{u,v} e^{2pi i(-nu t + kappa x)} at 3 points x 4 modes (mpmath numerical derivative); u_n(t,x) = u_n(t-+x, 0); |p_u|^2 = pi|n|/L^2 on right movers only, |p_v|^2 on left movers only": true,
     "E2-2 boxEnergy_eq_null_add (random state, 4 modes, pointwise anchor): E00 = E_uu + E_vv; qei_null_box_1p1, qei_nullV_box_1p1 and qei_box_1p1 bounds hold": true,
     "E2-3 nullEnergy_congr_right: psi_R x phi_L vs psi_R x phi'_L give the same E_uu, different E_vv": true,
@@ -54,7 +54,9 @@
     "E2-5 null_cnumber_eq / nullV_cnumber_eq: sum|y_u|^2 = sum|y_v|^2 = boxC/2 (L=3, N=7); 2 int_0^inf boxC/2 <= (1/8pi) int g'^2 + (pi/L) int u|Fg|^2 (4 L x 3 N)": true,
     "E2-6 QEIHyp.nullSharp / qei_null_1p1_of_interface: int_R -vacC(|xi|)/2 dxi = -(1/8pi) int g'^2 (gA; vacC by direct kappa-quadrature, not the Tonelli formula)": true,
     "E2-7 (Y3) dsnecEnergy_eq / dsnec_box_1p1 / exists_dsnec_state_neg / fieldFormAt_null: 2D (u,v) quadrature of a(v)^2 g(u)^2 <:T_uu(t,x):> = (int a^2) E_uu; independent of v; >= (int a^2) x null bound; < 0 for the squeezed right mover, 0 for the squeezed left mover": true,
-    "E2-8 (audit-ext H5) nullRayEnergy_eq: int g(u)^2 <:T_uu((u+v0)/2, (v0-u)/2):> du = E_uu for v0 = -5, 0, 2.5, 8 (pointwise Fock anchor, random and squeezed states)": true
+    "E2-8 nullRayEnergy_eq: int g(u)^2 <:T_uu((u+v0)/2, (v0-u)/2):> du = E_uu for v0 = -5, 0, 2.5, 8 (pointwise Fock anchor, random and squeezed states)": true,
+    "E2-9 nullRayEnergyV_eq / qei_nullRayV_box_1p1 / qei_nullRay_box_1p1: int g(v)^2 <:T_vv((u0+v)/2, (v-u0)/2):> dv = E_vv for u0 = -6, 0, 1.5, 7 (pointwise Fock anchor); every ray (both families) >= null bound; squeezed left mover: E_vv = sqzEnergy < 0, squeezed right mover: E_vv = 0": true,
+    "E1-15 exists_cft_window_below / qei_fh_window_optimal: g = C(v/l) k (explicit cut-off, c = 1, kappa = 1): int g'^2 = int k'^2 + (int C'^2)/l (direct quadrature), int (C(./l)')^2 = (int C'^2)/l, E(g^2) = -(1/12pi) int k'^2 for every l, c_eff = -12pi E/int g'^2 increases to 1 (> 0.99 at l = 1024)": true
   },
   "values": {
     "C1 toAlg_star: (O_u)^dagger = O_{u.star}  (50 random forms, 2 modes)": "0.0e+00",
@@ -280,7 +282,7 @@
       "D17 Lean bound (L=10)": -0.15947008446665387,
       "D17 s": 0.11140767426651295,
       "D17 |F(g^2)(2/L)|": 1.4372066650269282,
-      "D17 E / Lean bound (audit r2, R2-4)": 0.09585429863833379
+      "D17 E / Lean bound": 0.09585429863833379
     },
     "D18 Fewster-Teo 1999 cylinder bound without floor approximation (QIc, QI.tex:286-290; own convention, explicit modes; a BOUND, not the minimum over states) lies between the two Lean bounds FE -+ (2pi/L) int u|Fg|^2 for L = 0.5..100 (gG, gP), and equals 2 int boxC (N = inf)": {
       "gG = e^{-t^2/2}": {
@@ -467,7 +469,7 @@
       }
     },
     "D18b FT99 mode sum for FT's own sample = (pi/2L^2)/sinh^2(2 pi t0/L) = Ford-Roman 1995 cylinder bound; L -> inf gives FE = 1/(8 pi t0^2)": "1/(8*pi*t0**2)",
-    "D18c (R3-2) Casimir: 2 int boxC(N=inf) - FE = -(pi/6L^2) int g^2 + o(1/L^2) (gG, gP; mpmath 30 digits, residual < 1e-8 at L = 20, 40; gA L=10 = 40-mode c-number of E8; FR95 cylinder bound = 1/(8 pi tau0^2) - pi/(6L^2) + O(L^-4))": {
+    "D18c Casimir: 2 int boxC(N=inf) - FE = -(pi/6L^2) int g^2 + o(1/L^2) (gG, gP; mpmath 30 digits, residual < 1e-8 at L = 20, 40; gA L=10 = 40-mode c-number of E8; FR95 cylinder bound = 1/(8 pi tau0^2) - pi/(6L^2) + O(L^-4))": {
       "gG = e^{-t^2/2}": {
         "int g^2": "sqrt(pi)",
         "rows": [
@@ -585,7 +587,7 @@
         "full mode-sum bound / Lean bound": 0.5426
       }
     },
-    "D19 box_all_modes_sqz: squeezed state of n=+1 in a 4-mode Fock model (n = +-1, +-2), FULL two-point matrices (j != k included, R3-4): off-diagonal entries 0, E_1 = E_2 = closed form; pointwise = <psi|X^2|psi> - <0|X^2|0>; control state where j != k changes E": "E_1 = -1.528589e-02, E_2 = -1.528589e-02, closed -1.528589e-02, max|offdiag| 0.0e+00, pointwise 4.2e-17; control E full 6.704216e-02 vs diagonal-only 7.517243e-02",
+    "D19 box_all_modes_sqz: squeezed state of n=+1 in a 4-mode Fock model (n = +-1, +-2), FULL two-point matrices (j != k included): off-diagonal entries 0, E_1 = E_2 = closed form; pointwise = <psi|X^2|psi> - <0|X^2|0>; control state where j != k changes E": "E_1 = -1.528589e-02, E_2 = -1.528589e-02, closed -1.528589e-02, max|offdiag| 0.0e+00, pointwise 4.2e-17; control E full 6.704216e-02 vs diagonal-only 7.517243e-02",
     "E1-1 boxEnergyK_eq_sum, boxEnergyK_sqz (K = 2, Fock matrices, pointwise anchor): E = E^(1) + E^(2); one boson squeezed: E = closed form of D17, other block 0; control: shared amplitudes (X7) give another energy": "E_sqz = -1.528589e-02 vs closed -1.528589e-02; control: block 8.680041e-02, shared 2.865550e-02",
     "E1-2 energy_eq_sum with block amplitudes (all cross-boson two-point entries) = pointwise anchor, T00 and T_uu": "max err 4.2e-17",
     "E1-4 nullEnergyK_sqz = sqzEnergy < 0; qei_box_1p1_K and qei_null_box_1p1_K (K = 2) respected by both states": "E_u(sqz) = -1.528589e-02; bounds K=2: T00 -0.318940, T_uu -0.159470; control E_u 8.680041e-02",
@@ -623,13 +625,13 @@
       "ground state": 2.0217239974841057
     },
     "E1-9 qei_fh_attained / exists_admissible_nonconst: int k k'' + int k'^2 = 0 for k = regK(bump, 1, 4) (EXPLICIT plateau, not Lean's `bump := exists_bump.choose`); k(0)^2 = 2, k(10)^2 = 1": "int k k'' + int k'^2 = 0.0e+00",
-    "E1-10 (audit-ext H2) phi = 1 + b is NOT admissible: int((1+b)^-2 - 1) < 0; k = regK(plateau, 1, 4) IS (splice 0); exists_cft_interface_neg: E(g^2) = (1/12pi) int (chi k)^2 k''/k = -(1/12pi) int k'^2 < 0 (c = 1, chi explicit smooth step = 1 on [-2, 6])": {
+    "E1-10 phi = 1 + b is NOT admissible: int((1+b)^-2 - 1) < 0; k = regK(plateau, 1, 4) IS (splice 0); exists_cft_interface_neg: E(g^2) = (1/12pi) int (chi k)^2 k''/k = -(1/12pi) int k'^2 < 0 (c = 1, chi explicit smooth step = 1 on [-2, 6])": {
       "int((1+b)^-2 - 1)": -1.063328709843264,
       "splice of k": 2.261821987449685e-26,
       "E(g^2)": -0.016209828802005846,
       "-(1/12pi) int k'^2": -0.016209828802005846
     },
-    "E1-11 (audit-ext H1) physE_not_lineal_all: int (1+v^2)^-1 = pi, int_{-R}^{R} F T = 2R and G T = -2R + 2atan R diverge (Bochner gives 0 + 0 != pi); physE_decay: int b(v-n)/(1+v^2) -> 0 like (int b)/n^2": {
+    "E1-11 physE_not_lineal_all: int (1+v^2)^-1 = pi, int_{-R}^{R} F T = 2R and G T = -2R + 2atan R diverge (Bochner gives 0 + 0 != pi); physE_decay: int b(v-n)/(1+v^2) -> 0 like (int b)/n^2": {
       "int T": 3.141592653589793,
       "partial F T (R=10,100,1000)": [
         20.0,
@@ -647,17 +649,17 @@
         1.2068996880193678e-06
       ]
     },
-    "E1-12 (audit-ext H3) qei_fh_gap_fe: (1/8pi)/(1/12pi) = 3/2 (SymPy) and -(1/8pi) int gA'^2 < -(1/12pi) int gA'^2: the nullSharp value is below FH's sharp infimum": {
+    "E1-12 qei_fh_gap_fe: (1/8pi)/(1/12pi) = 3/2 (SymPy) and -(1/8pi) int gA'^2 < -(1/12pi) int gA'^2: the nullSharp value is below FH's sharp infimum": {
       "ratio": "3/2",
       "-(1/8pi) int g'^2": -0.048485042336135306,
       "-(1/12pi) int g'^2": -0.03232336155742354
     },
-    "E1-13 (audit-ext R2-1) the base's T_uu has c = 1 in FH's convention: weight pi n/L^2 read from null_weight -> k/(4pi) dk; two-point -1/(4pi (D - i0)^2); point splitting -> {V,u}/6; <T_uu> = -(1/24pi){V,u} = FH with c = 1": {
+    "E1-13 the base's T_uu has c = 1 in FH's convention: weight pi n/L^2 read from null_weight -> k/(4pi) dk; two-point -1/(4pi (D - i0)^2); point splitting -> {V,u}/6; <T_uu> = -(1/24pi){V,u} = FH with c = 1": {
       "continuum weight": "k/(4*pi)",
       "two-point": "-1/(4*pi*(D - I*epsilon)**2)",
       "c": "1"
     },
-    "E1-14 (audit-ext R2-4) coherentE_eq_physE / exists_cft_density_neg: T = (1/12pi) k''/k is 0 outside supp k', int |T| < oo, physE T (g^2) = -(1/12pi) int k'^2 < 0, physE linear on bounded windows": {
+    "E1-14 coherentE_eq_physE / exists_cft_density_neg: T = (1/12pi) k''/k is 0 outside supp k', int |T| < oo, physE T (g^2) = -(1/12pi) int k'^2 < 0, physE linear on bounded windows": {
       "max |T| outside [-1,5]": 0.0,
       "int |T|": 0.12557725340771567,
       "physE T (g^2)": -0.016209828802005846,
@@ -688,7 +690,7 @@
         ]
       }
     },
-    "E2-8 (audit-ext H5) nullRayEnergy_eq: int g(u)^2 <:T_uu((u+v0)/2, (v0-u)/2):> du = E_uu for v0 = -5, 0, 2.5, 8 (pointwise Fock anchor, random and squeezed states)": {
+    "E2-8 nullRayEnergy_eq: int g(u)^2 <:T_uu((u+v0)/2, (v0-u)/2):> du = E_uu for v0 = -5, 0, 2.5, 8 (pointwise Fock anchor, random and squeezed states)": {
       "[E_uu, rays v0=-5,0,2.5,8]": {
         "random": [
           0.38200397925784985,
@@ -706,20 +708,87 @@
         ]
       }
     },
+    "E2-9 nullRayEnergyV_eq / qei_nullRayV_box_1p1 / qei_nullRay_box_1p1: int g(v)^2 <:T_vv((u0+v)/2, (v-u0)/2):> dv = E_vv for u0 = -6, 0, 1.5, 7 (pointwise Fock anchor); every ray (both families) >= null bound; squeezed left mover: E_vv = sqzEnergy < 0, squeezed right mover: E_vv = 0": {
+      "[E_vv, rays u0=-6,0,1.5,7]": {
+        "random": [
+          0.3667021544495347,
+          0.36670215444953463,
+          0.3667021544495347,
+          0.3667021544495347,
+          0.36670215444953463
+        ],
+        "squeezed -1": [
+          -0.0152858931003279,
+          -0.015285893100327897,
+          -0.0152858931003279,
+          -0.0152858931003279,
+          -0.015285893100327906
+        ],
+        "squeezed +1": [
+          5.0952431547048064e-17,
+          5.465312860815049e-17,
+          5.0952431547048064e-17,
+          5.13897906072719e-17,
+          4.8548439328885397e-17
+        ]
+      },
+      "null bound": -0.07973504223332693
+    },
+    "E1-15 exists_cft_window_below / qei_fh_window_optimal: g = C(v/l) k (explicit cut-off, c = 1, kappa = 1): int g'^2 = int k'^2 + (int C'^2)/l (direct quadrature), int (C(./l)')^2 = (int C'^2)/l, E(g^2) = -(1/12pi) int k'^2 for every l, c_eff = -12pi E/int g'^2 increases to 1 (> 0.99 at l = 1024)": {
+      "[l, int g'^2, int k'^2 + int C'^2/l, E(g^2), c_eff]": [
+        [
+          8,
+          1.0206637943126324,
+          1.0206637943126324,
+          -0.016209828802005846,
+          0.5987242345316083
+        ],
+        [
+          16,
+          0.8158799716382951,
+          0.8158799716382951,
+          -0.016209828802005846,
+          0.7490025128780531
+        ],
+        [
+          64,
+          0.6622921046325421,
+          0.6622921046325421,
+          -0.016209828802005846,
+          0.9226988283410245
+        ],
+        [
+          256,
+          0.6238951378811037,
+          0.6238951378811037,
+          -0.016209828802005846,
+          0.9794853523612727
+        ],
+        [
+          1024,
+          0.6142958961932442,
+          0.6142958961932442,
+          -0.016209828802005846,
+          0.9947911954985942
+        ]
+      ],
+      "int C'^2": 3.2765411627893974,
+      "int k'^2": 0.6110961489639577
+    },
     "E2 numbers": {
       "null bound L=10 (gA)": -0.07973504223332693,
       "E_uu squeezed +1": -0.015285893100330617,
       "E_uu / null bound": 0.1917085972764627,
       "int a^2": 1.8522142741962246
     },
-    "SHA256 QEI_M1.lean (at check time)": "5f2019d7b16ea4ca11d2a49709837421d29e0a8f5408bc4caa272e9f6695f713",
-    "SHA256 QEI_Fourier.lean (at check time)": "290d4c6c61f888f3245e8bb0b6f4abd1baa5374341fb6c2e87ba82faa4f699ea",
-    "SHA256 QEI_M2.lean (at check time)": "c7dff85d410f525376a69bb9c3811b17fce91cfb9fa97ff53c021d646d2c82b2",
-    "SHA256 QEI_M3.lean (at check time)": "d33ce7fd263abaca58c6811e37871d7ee0713cf0ae93c75c2a7358fd6efbd91b",
-    "SHA256 QEI_CFT.lean (at check time)": "0417608758b942831eecd0545b707485de77cac99781c7a607d4e98ae8fc32b4",
-    "SHA256 QEI_Schwarz.lean (at check time)": "abac83aa54a386e83615f200f13a8770af4b2691f370f845cc7ee50621f09ba0",
-    "SHA256 QEI_Null.lean (at check time)": "48a67c4987c6417edc3308e749634ec7b12badd2a85942e8370b0926608927ee"
+    "SHA256 QEI_M1.lean (at check time)": "99cdc67facc4d7210a5b8441e676f2061142f9e7fa35ff559c6b1c21ac5d3f3a",
+    "SHA256 QEI_Fourier.lean (at check time)": "4ef06dbc071eca54ef2f20a86a24978ed38000ad31e8745b4808e408cef669c4",
+    "SHA256 QEI_M2.lean (at check time)": "89ea07f679f9f7861e42d972b67a8755b154209683b45db0729ff4b66eff268f",
+    "SHA256 QEI_M3.lean (at check time)": "e160e15d55d92d265c4c1fbb89cb6c8106c570fac30e52536a61b542225167d6",
+    "SHA256 QEI_CFT.lean (at check time)": "bf9de71ef787e0e1ab661f1f494055f57c71c801a87e716ec10c1a83fddad52d",
+    "SHA256 QEI_Schwarz.lean (at check time)": "70fd920ff26ca7fde4759da2bda9c64cbb6c27dc600ac6c2b0a47207a0e91904",
+    "SHA256 QEI_Null.lean (at check time)": "0e3f4290322f21528b4d85653ec2a2e3e6e1083f5278a4f2aa5fb48abdf97481"
   },
   "all_true": true,
-  "n_checks": 55
+  "n_checks": 57
 }

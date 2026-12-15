@@ -1,0 +1,6 @@
+{
+  "_comment": "written by make_numbers.py in author mode from the author's working notes (LEDGER.md: number of Lean signatures quoted there and compared with axioms.log; fuentes/novedad_articulo.md: date of the novelty search and end of the public Lean Zulip archive); read in package mode",
+  "nLedgerSigs": 66,
+  "searchDate": "15 December 2026",
+  "zulipEnd": "February 2026"
+}

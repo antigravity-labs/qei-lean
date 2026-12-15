@@ -1,58 +1,63 @@
 /-
-Line 17-EXT — milestone E1b: the Fewster–Hollands bound for a chiral CFT of central charge c,
-in CONDITIONAL form (named interface `CFTQEIHyp`).  Design: DISENO-EXT.md (§E1, EX7–EX12).
-Only Mathlib, no local imports.  Compile ALONE:
-  cd "…/JobchainMath" && nice -n 10 lake env lean "<absolute path of this file>"
+Quantum energy inequalities (QEI): the Fewster–Hollands bound for a chiral CFT of central charge c,
+in CONDITIONAL form (named interface `CFTQEIHyp`).
+Only Mathlib, no local imports.  Compile ALONE:  ./compila.sh QEI_Schwarz.lean
 
-Source abbreviation: FH = fuentes/ext-cft/fewster-hollands-2005/cft_RMP_v2.tex
-(Fewster & Hollands, «Quantum energy inequalities in two-dimensional conformal field theory»,
-Rev. Math. Phys. 17 (2005) 577–612, arXiv:math-ph/0412028v2).
+Source abbreviation: FH = Fewster & Hollands, «Quantum energy inequalities in two-dimensional
+conformal field theory», Rev. Math. Phys. 17 (2005) 577–612, arXiv:math-ph/0412028.
 
 What is PROVED here (no `sorry`, no new `axiom`/`opaque`/`native_decide`):
 * `schwarzian_reparam`: for V′ = k⁻² (the reparametrisation `reparam k`), the REAL Schwarzian
-  derivative {V,v} = V‴/V′ − (3/2)(V″/V′)² (FH:521-523) equals −2k″/k (FH:536-538 with H = k²).
+  derivative {V,v} = V‴/V′ − (3/2)(V″/V′)² (FH §2) equals −2k″/k (FH §2 with H = k²).
 * `integral_sq_mul_schwarzian`: for admissible k, ∫ k²{V_k, v} dv = 2∫ k′² (integration by
-  parts with no boundary term, FH:544-548 and, rigorously, FH:1353-1354).
-* `qei_fh_regularised`: FH's bound for admissible (regularised) windows H = k² (FH:1349-1351).
-* **`qei_fh_window`**: FH Theorem 4.1 (FH:1213-1230) for windows G = g², g real, smooth, with
-  compact support:  ∫ g² ⟨T⟩ ≥ −(c/12π) ∫ g′².  The regularisation of FH §4 (Lemma 4.2,
-  FH:1311-1342; FH:1349-1383) is PROVED, not assumed, in the variant X6b of DISENO-EXT.md:
+  parts with no boundary term, FH §2 and, rigorously, the proof of FH Thm 4.1).
+* `qei_fh_regularised`: FH's bound for admissible (regularised) windows H = k² (proof of FH
+  Thm 4.1).
+* **`qei_fh_window`**: FH Theorem 4.1 for windows G = g², g real, smooth, with compact support:
+  ∫ g² ⟨T⟩ ≥ −(c/12π) ∫ g′².  The regularisation of FH §4 (FH Lemma 4.2 and the proof of
+  FH Thm 4.1) is PROVED, not assumed, in a variant (§6 below):
   1/H = 1/(g²+ε) + (D_ε/ε) ρ(· − n), which makes the splice condition exact by construction.
-* `qei_fh_static`: the static observer, −((c_L+c_R)/12π)∫g′² (FH:1578-1579).
+* `qei_fh_static`: the static observer, −((c_L+c_R)/12π)∫g′² (FH §4.2).
 * `qei_fh_gap_fe`: under the interface, the Fewster–Eveson-type value −(c/8π)∫g′² is NEVER reached
   (strict gap, factor 3/2): so a witness reaching −(1/8π)∫g′² (e.g. `QEIHyp.nullSharp` of
   QEI_Null.lean, c = 1) is not the T_uu-energy of any vector satisfying FH's hypotheses.
 * Non-vacuity and sharpness INSIDE the interface: `CFTQEIHyp.trivial` (E = 0),
-  `CFTQEIHyp.coherent` (FH's formula ⟨T⟩ = (c/12π) φ″/φ for ψ = U(ρ)⁻¹Ω, FH:1416-1424; the
-  hypotheses H_P are PROVED by a ground-state identity), **`exists_cft_interface_neg`** (audit-ext
-  r1, H2: with an ADMISSIBLE profile φ = k, i.e. one that comes from a diffeomorphism of the
-  compactified light ray (FH:564-569), and a compactly supported window g = χk, E(g²) =
-  −(c/12π)∫k′² < 0), `qei_fh_attained` and `qei_fh_const_optimal` (c/12π cannot be improved
-  under these hypotheses).
-* Physical energy functional (audit-ext r1, H1): `physE T H = ∫ H T` (Bochner).  For an
-  INTEGRABLE density T (FH: ⟨T(v)⟩_ψ = O(v⁻⁴), FH:1116-1117) `physE_lineal` and `physE_decay`
-  PROVE the fields `H_lineal` (on BOUNDED continuous windows) and `H_decay`;
-  `CFTQEIHyp.ofDensity` builds the interface from T ∈ L¹ plus the two physical fields only.
-  `physE_not_lineal_all` (the auditor's counterexample, T = (1+v²)⁻¹) shows why `H_lineal` must be
-  restricted to bounded windows: linearity on ALL continuous windows is FALSE for physE.
-* The negative-energy witness through `ofDensity` (audit-ext r2, R2-4): `coherentE_eq_physE`
+  `CFTQEIHyp.coherent` (FH's formula ⟨T⟩ = (c/12π) φ″/φ for ψ = U(ρ)⁻¹Ω, proof of FH
+  Lemma 4.3; the hypotheses H_P are PROVED by a ground-state identity),
+  **`exists_cft_interface_neg`** (with an ADMISSIBLE profile φ = k, i.e. one that comes from a
+  diffeomorphism of the compactified light ray (FH §2), and a compactly supported window g = χk,
+  E(g²) = −(c/12π)∫k′² < 0), `qei_fh_attained` and `qei_fh_const_optimal` (c/12π cannot be
+  improved under these hypotheses, for admissible windows k²).
+* Physical energy functional: `physE T H = ∫ H T` (Bochner).  For an INTEGRABLE density T (FH:
+  ⟨T(v)⟩_ψ = O(v⁻⁴), FH §3.3) `physE_lineal` and `physE_decay` PROVE the fields `H_lineal` (on
+  BOUNDED continuous windows) and `H_decay`; `CFTQEIHyp.ofDensity` builds the interface from
+  T ∈ L¹ plus the two physical fields only.  `physE_not_lineal_all` (counterexample
+  T = (1+v²)⁻¹) shows why `H_lineal` must be restricted to bounded windows: linearity on ALL
+  continuous windows is FALSE for physE.
+* The negative-energy witness through `ofDensity`: `coherentE_eq_physE`
   (`coherentE c φ = physE ((c/12π) φ″/φ)`), `CFTQEIHyp.coherentOfDensity` and
   **`exists_cft_density_neg`**: a continuous compactly supported density T = (c/12π) k″/k with k
   admissible, the interface built by `ofDensity`, and ∫ g² T = −(c/12π)∫k′² < 0.
+* Optimality for smooth compactly supported windows (§11): **`exists_cft_window_below`** and
+  **`qei_fh_window_optimal`**: for every c′ < c there are E satisfying `CFTQEIHyp c` (built by
+  `ofDensity`) and g smooth with compact support such that E(g²) < −(c′/12π)∫g′²; so the
+  constant of `qei_fh_window` cannot be improved inside the interface.  The window is g = χ_ℓ k
+  with χ_ℓ(v) = χ(v/ℓ) a dilated cut-off (`winCutoff`): ∫ g′² = ∫ k′² + κ²(∫χ′²)/ℓ
+  (`integral_deriv_winCutoff_scaled_sq`).
 
-What is ASSUMED (fields of `CFTQEIHyp`, each with its line in FH; DISENO-EXT.md «Hipótesis con
-nombre»): the transformation law with the Schwarzian (H_transform), positivity of the
+What is ASSUMED (fields of `CFTQEIHyp`, each with its place in FH, see the docstring of
+`CFTQEIHyp`): the transformation law with the Schwarzian (H_transform), positivity of the
 transformed momentum (H_P), decay (H_decay), linearity of E on BOUNDED continuous windows
 (H_lineal), c > 0 (H_carga).  H_lineal and H_decay are not physics: they hold for every
 E = physE T with T ∈ L¹ (PROVED, `CFTQEIHyp.ofDensity`).  `H_transform` + `H_P` with a free
 `Ptrans` are EQUIVALENT to «E(k²) ≥ −(c/24π)∫k²{V_k} for admissible k»: all the physics is there,
 as with `QEIHyp` in the base (so `qei_fh_regularised` is the hypothesis plus one integration by
-parts; the content of E1b is the regularisation in `qei_fh_window`).  Lean does NOT prove that any
+parts; the content of this file is the regularisation in `qei_fh_window`).  Lean does NOT prove that any
 concrete CFT (not even the free boson) satisfies the interface: that is FH's theorem (Prop. 3.1,
 Lemma 4.2) and needs unitary representations of Diff₊(S¹)~, which Mathlib does not have.  The
 witness `CFTQEIHyp.coherent` is a function that satisfies the interface; that, for ADMISSIBLE φ,
-it is the energy of a STATE of a CFT is FH:1416-1424, cited.  `c > 0` is a parameter of the
-interface: unitary CFTs only have the c values of the FQS/GKO classification (FH:1820-1822);
+it is the energy of a STATE of a CFT is FH (proof of Lemma 4.3), cited.  `c > 0` is a parameter of
+the interface: unitary CFTs only have the c values of the FQS/GKO classification (FH §5.1);
 nothing about specific theories (Majorana fermion, minimal models) is in Lean.
 -/
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
@@ -117,13 +122,13 @@ theorem integral_mul_deriv_deriv {k : ℝ → ℝ} (hk : ContDiff ℝ ∞ k)
   rw [integral_add i1 i2] at h0
   linarith
 
-/-! ## 2. The Schwarzian derivative of the reparametrisation V′ = k⁻² (EX7) -/
+/-! ## 2. The Schwarzian derivative of the reparametrisation V′ = k⁻² -/
 
-/-- Real Schwarzian derivative `{V,v} = V‴/V′ − (3/2)(V″/V′)²` (FH:521-523). -/
+/-- Real Schwarzian derivative `{V,v} = V‴/V′ − (3/2)(V″/V′)²` (FH §2). -/
 def schwarzian (V : ℝ → ℝ) (v : ℝ) : ℝ :=
   iteratedDeriv 3 V v / deriv V v - (3 / 2) * (iteratedDeriv 2 V v / deriv V v) ^ 2
 
-/-- The reparametrisation with `V′ = k⁻²`, i.e. `V′ = H⁻¹` for `H = k²` (FH:536). -/
+/-- The reparametrisation with `V′ = k⁻²`, i.e. `V′ = H⁻¹` for `H = k²` (FH §2). -/
 def reparam (k : ℝ → ℝ) (v : ℝ) : ℝ := ∫ w in (0 : ℝ)..v, (k w)⁻¹ ^ 2
 
 theorem deriv_reparam {k : ℝ → ℝ} (hk : Continuous k) (hpos : ∀ v, 0 < k v) :
@@ -155,7 +160,7 @@ theorem hasDerivAt_W1 {k : ℝ → ℝ} (hk : ContDiff ℝ ∞ k) (hpos : ∀ v,
   field_simp
   ring
 
-/-- **EX7: the Schwarzian of `V = reparam k` is `−2k″/k`** (FH:536-538 with H = k²;
+/-- **The Schwarzian of `V = reparam k` is `−2k″/k`** (FH §2 with H = k²;
 checked symbolically in comprobaciones/ext_diseno.py, X1). -/
 theorem schwarzian_reparam {k : ℝ → ℝ} (hk : ContDiff ℝ ∞ k) (hpos : ∀ v, 0 < k v) (v : ℝ) :
     schwarzian (reparam k) v = -2 * deriv (deriv k) v / k v := by
@@ -175,12 +180,12 @@ theorem schwarzian_reparam {k : ℝ → ℝ} (hk : ContDiff ℝ ∞ k) (hpos : �
   field_simp
   ring
 
-/-! ## 3. Admissible windows and the integrated anomaly (EX8) -/
+/-! ## 3. Admissible windows and the integrated anomaly -/
 
-/-- **Admissible regularised window** `H = k²` (FH Lemma 4.2, FH:1311-1342): `k` smooth, `k > 0`,
+/-- **Admissible regularised window** `H = k²` (FH Lemma 4.2): `k` smooth, `k > 0`,
 `k = κ` outside a compact set, and the splice condition `∫ (k⁻² − κ⁻²) = 0`, i.e. `V = reparam k`
 is `v/κ² + const` with the SAME constant at both ends.  These are the conditions under which FH
-obtain a diffeomorphism of the compactified light ray (FH:564-569); they restrict where
+obtain a diffeomorphism of the compactified light ray (FH §2); they restrict where
 `H_transform` is applied.  (The integrand is continuous with compact support, so the Bochner
 integral is a genuine integral: no «non-integrable ⇒ 0» loophole.) -/
 def Admissible (k : ℝ → ℝ) : Prop :=
@@ -207,9 +212,9 @@ theorem Admissible.integrable_deriv_sq {k : ℝ → ℝ} (hk : Admissible k) :
   refine ((hk'.continuous.mul hk'.continuous).integrable_of_hasCompactSupport this).congr ?_
   exact Eventually.of_forall fun v => by simp [sq]
 
-/-- **EX8: the integrated anomaly**: `∫ k²{V_k, v} = 2∫ k′²` for admissible `k` (FH:544-548; the
-integration by parts has no boundary term because `k′` has compact support, FH:1353-1354;
-numerically X2). -/
+/-- **The integrated anomaly**: `∫ k²{V_k, v} = 2∫ k′²` for admissible `k` (FH §2; the
+integration by parts has no boundary term because `k′` has compact support, as in the proof of
+FH Thm 4.1; numerically comprobaciones/ext_diseno.py, X2). -/
 theorem integral_sq_mul_schwarzian {k : ℝ → ℝ} (hk : Admissible k) :
     ∫ v, k v ^ 2 * schwarzian (reparam k) v = 2 * ∫ v, deriv k v ^ 2 := by
   have hpos := hk.pos
@@ -227,19 +232,19 @@ theorem integral_sq_mul_schwarzian {k : ℝ → ℝ} (hk : Admissible k) :
 /-- **Interface `CFTQEIHyp c E`** — FH's physical input for ONE chiral component of stress-energy
 of central charge `c`, and ONE fixed vector ψ; `E H` stands for `∫ H(v) ⟨T(v)⟩_ψ dv`.
 * `Ptrans`      — `⟨P⟩` in the transformed vector ψ_V.
-* `H_carga`     — `c > 0` (axiom A.1, FH:1060-1062).
+* `H_carga`     — `c > 0` (FH §3.3, axiom A.1).
 * `H_lineal`    — `E` is linear on BOUNDED continuous windows.  For `E = physE T = ∫ H T` with
-  `T ∈ L¹` this is PROVED (`physE_lineal`; FH: ⟨T(v)⟩_ψ = O(v⁻⁴), FH:1116-1117).  It is NOT
+  `T ∈ L¹` this is PROVED (`physE_lineal`; FH: ⟨T(v)⟩_ψ = O(v⁻⁴), FH §3.3).  It is NOT
   required on all continuous windows: that would be FALSE for physE as soon as `T` is not
-  compactly supported (`physE_not_lineal_all`; audit-ext r1, H1).  The proof of `qei_fh_window`
+  compactly supported (`physE_not_lineal_all`).  The proof of `qei_fh_window`
   only uses bounded windows (g², 1, g² + ε, η(· − n) ∈ [0, 1)).
-* `H_transform` — transformation law with the Schwarzian (FH:527-531) integrated against an
-  admissible window, after the change of variable `V` (FH:540-544); it includes that the
-  diffeomorphism is implemented by a unitary (FH Prop. 3.1, FH:922-943).  HYPOTHESIS.
-* `H_P`         — positivity of the momentum in ψ_V (FH:548-556; axiom A.3, FH:1068-1071).
+* `H_transform` — transformation law with the Schwarzian (FH §2) integrated against an
+  admissible window, after the change of variable `V` (FH §2); it includes that the
+  diffeomorphism is implemented by a unitary (FH Prop. 3.1).  HYPOTHESIS.
+* `H_P`         — positivity of the momentum in ψ_V (FH §2; FH §3.3, axiom A.3).
   HYPOTHESIS.
 * `H_decay`     — `E(η(· − n)) → 0` for continuous compactly supported `η` (⟨T(v)⟩_ψ = O(v⁻⁴),
-  FH:1116-1117, used at FH:1370-1372).  For `E = physE T` with `T ∈ L¹` it is PROVED
+  FH §3.3, used in the proof of FH Thm 4.1).  For `E = physE T` with `T ∈ L¹` it is PROVED
   (`physE_decay`, dominated convergence).
 `CFTQEIHyp.ofDensity` builds the interface from `T ∈ L¹` and the two physical fields only. -/
 structure CFTQEIHyp (c : ℝ) (E : (ℝ → ℝ) → ℝ) where
@@ -254,9 +259,9 @@ structure CFTQEIHyp (c : ℝ) (E : (ℝ → ℝ) → ℝ) where
   H_decay : ∀ η : ℝ → ℝ, Continuous η → HasCompactSupport η →
     Tendsto (fun n : ℕ => E (fun v => η (v - n))) atTop (𝓝 0)
 
-/-- **FH's bound for admissible (regularised) windows** `H = k²` (FH:1349-1351):
+/-- **FH's bound for admissible (regularised) windows** `H = k²` (proof of FH Thm 4.1):
 `E(k²) ≥ −(c/12π)∫ k′²`.  CONDITIONAL and short: it is `H_transform` + `H_P` plus the integrated
-anomaly `integral_sq_mul_schwarzian` (one integration by parts).  The non-trivial step of E1b is
+anomaly `integral_sq_mul_schwarzian` (one integration by parts).  The non-trivial step of this file is
 `qei_fh_window` (the regularisation). -/
 theorem qei_fh_regularised {c : ℝ} {E : (ℝ → ℝ) → ℝ} (H : CFTQEIHyp c E) {k : ℝ → ℝ}
     (hk : Admissible k) :
@@ -328,13 +333,13 @@ theorem integrable_deriv_plateau_sq : Integrable fun v => deriv plateau v ^ 2 :=
       simp [deriv_plateau_eq_zero hv]
   exact ((contDiff_deriv_of_smooth plateau_smooth).continuous.pow 2).integrable_of_hasCompactSupport hc
 
-/-! ## 6. The regularised window (variant X6b of FH Lemma 4.2)
+/-! ## 6. The regularised window (a variant of FH Lemma 4.2)
 
 For a window `g` (smooth, compact support), `ε > 0` and a shift `n`:
 `1/H = W := 1/(g²+ε) + (D_ε/ε) ρ(· − n)` with `D_ε = ∫ g²/(g²+ε)`, and `k = H^{1/2} = W^{-1/2}`.
 The splice `∫(W − 1/ε) = −D_ε/ε + D_ε/ε = 0` holds EXACTLY for every `n` (no dilation, no
 intermediate value theorem).  When the supports of `g` and `ρ(· − n)` are disjoint,
-`H = g² + ε(1 − η(· − n))` with `η = D_ε ρ/(1 + D_ε ρ) ∈ [0, 1)`: FH's form (FH:1366-1369). -/
+`H = g² + ε(1 − η(· − n))` with `η = D_ε ρ/(1 + D_ε ρ) ∈ [0, 1)`: FH's form (proof of FH Thm 4.1). -/
 
 /-- `D_ε = ∫ g²/(g²+ε)`. -/
 def regD (g : ℝ → ℝ) (ε : ℝ) : ℝ := ∫ v, g v ^ 2 / (g v ^ 2 + ε)
@@ -406,7 +411,7 @@ theorem regK_sq (hε : 0 < ε) (n v : ℝ) : regK g ε n v ^ 2 = (regW g ε n v)
   unfold regK
   rw [inv_pow, Real.sq_sqrt (regW_pos hε n v).le]
 
-/-- **The regularised window is admissible** (FH Lemma 4.2 (2)-(3), in the variant X6b), with
+/-- **The regularised window is admissible** (FH Lemma 4.2 (2)-(3), in the variant of §6), with
 `κ = √ε`, for every shift `n`. -/
 theorem regK_admissible (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g) (hε : 0 < ε) (n : ℝ) :
     Admissible (regK g ε n) := by
@@ -434,7 +439,7 @@ theorem regK_admissible (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g) (h
     ring
 
 /-- Pointwise derivative bound for the regularised window when the supports are disjoint
-(FH:1356-1365, with an O(ε) remainder instead of FH's dilation):
+(proof of FH Thm 4.1, with an O(ε) remainder instead of FH's dilation):
 `(k′)² ≤ (g′)² + (ε D_ε²/4) ρ′(· − n)²`. -/
 theorem regK_deriv_sq_le (hg : ContDiff ℝ ∞ g) (hε : 0 < ε) (n : ℝ)
     (hdisj : ∀ v, v - n ∈ Icc (-1 : ℝ) 1 → v ∉ tsupport g) (v : ℝ) :
@@ -511,7 +516,7 @@ theorem regK_deriv_sq_le (hg : ContDiff ℝ ∞ g) (hε : 0 < ε) (n : ℝ)
     simpa using this
 
 /-- With disjoint supports the regularised window is FH's `H = g² + ε − ε η(· − n)`
-(FH:1366-1369). -/
+(proof of FH Thm 4.1). -/
 theorem regK_sq_eq (hε : 0 < ε) (n : ℝ) (hdisj : ∀ v, v - n ∈ Icc (-1 : ℝ) 1 → v ∉ tsupport g)
     (v : ℝ) : regK g ε n v ^ 2 = g v ^ 2 + ε - ε * regEta g ε (v - n) := by
   rw [regK_sq hε]
@@ -537,8 +542,7 @@ theorem regEta_continuous (hε : 0 < ε) : Continuous (regEta g ε) := by
 theorem regEta_hasCompactSupport : HasCompactSupport (regEta g ε) :=
   plateau_hasCompactSupport.comp_left (g := fun x => regD g ε * x / (1 + regD g ε * x)) (by simp)
 
-/-- `0 ≤ η < 1`; in particular `|η| ≤ 1`: `η(· − n)` is a BOUNDED window, as `H_lineal` requires
-(audit-ext r1, H1). -/
+/-- `0 ≤ η < 1`; in particular `|η| ≤ 1`: `η(· − n)` is a BOUNDED window, as `H_lineal` requires. -/
 theorem regEta_abs_le_one (hε : 0 < ε) (v : ℝ) : |regEta g ε v| ≤ 1 := by
   have hD0 : 0 ≤ regD g ε := regD_nonneg hε
   have hp := plateau_nonneg v
@@ -552,12 +556,12 @@ end Reg
 /-! ## 7. FH Theorem 4.1 for windows G = g² (the regularisation proved) -/
 
 /-- **FH Theorem 4.1 for windows `G = g²`, `g` real, smooth, compactly supported**
-(FH:1213-1230): under the interface, `∫ g² ⟨T⟩_ψ ≥ −(c/12π) ∫ g′²`.  The regularisation of FH §4
-is PROVED here (variant X6b): for `ε > 0` and large `n`, `H = k²` with `k = regK g ε n`
-admissible; `E(H) = E(g²) + ε E(1) − ε E(η(· − n))` by linearity (FH:1366-1369, our `E(1)` is
+(FH Thm 4.1): under the interface, `∫ g² ⟨T⟩_ψ ≥ −(c/12π) ∫ g′²`.  The regularisation of FH §4
+is PROVED here (variant of §6): for `ε > 0` and large `n`, `H = k²` with `k = regK g ε n`
+admissible; `E(H) = E(g²) + ε E(1) − ε E(η(· − n))` by linearity (proof of FH Thm 4.1, our `E(1)` is
 FH's `⟨P⟩_ψ`); `∫ k′² ≤ ∫ g′² + (ε D_ε²/4)∫ρ′²`, `D_ε ≤ |supp g|`; `n → ∞` by `H_decay`
-(FH:1370-1372); then `ε → 0`.  Only `G = g²` is treated: then `G′²/(4(G+ε)) ≤ g′²` pointwise and
-FH's Corollary A.2 (FH:2163-2175) is not needed. -/
+(proof of FH Thm 4.1); then `ε → 0`.  Only `G = g²` is treated: then `G′²/(4(G+ε)) ≤ g′²` pointwise and
+FH's Corollary A.2 is not needed. -/
 theorem qei_fh_window {c : ℝ} {E : (ℝ → ℝ) → ℝ} (H : CFTQEIHyp c E) {g : ℝ → ℝ}
     (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g) :
     -(c / (12 * π)) * ∫ v, deriv g v ^ 2 ≤ E (fun v => g v ^ 2) := by
@@ -687,7 +691,7 @@ theorem qei_fh_window {c : ℝ} {E : (ℝ → ℝ) → ℝ} (H : CFTQEIHyp c E) 
     nlinarith
   linarith
 
-/-- **Static observer** (FH:1578-1579): left- and right-moving components of central charges
+/-- **Static observer** (FH §4.2): left- and right-moving components of central charges
 `c_L`, `c_R`: `∫ g² (⟨T_L⟩ + ⟨T_R⟩) ≥ −((c_L + c_R)/12π) ∫ g′²`. -/
 theorem qei_fh_static {cL cR : ℝ} {EL ER : (ℝ → ℝ) → ℝ} (HL : CFTQEIHyp cL EL)
     (HR : CFTQEIHyp cR ER) {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g) :
@@ -700,7 +704,7 @@ theorem qei_fh_static {cL cR : ℝ} {EL ER : (ℝ → ℝ) → ℝ} (HL : CFTQEI
     ring
   linarith
 
-/-- **Strict gap to the Fewster–Eveson-type value** (audit-ext r1, H3): under the interface, for a
+/-- **Strict gap to the Fewster–Eveson-type value**: under the interface, for a
 window with `∫ g′² > 0`, `E(g²) > −(c/8π)∫ g′²` (the FH constant c/12π is 2/3 of c/8π).  Hence
 an energy reaching `−(1/8π)∫ g′²` — such as `QEIHyp.nullSharp` of QEI_Null.lean, which lives in
 the weaker Fewster-type interface of the base — is NOT the T_uu-energy (c = 1) of any vector
@@ -729,7 +733,7 @@ def CFTQEIHyp.trivial {c : ℝ} (hc : 0 < c) : CFTQEIHyp c (fun _ => 0) where
     positivity
   H_decay _ _ _ := tendsto_const_nhds
 
-/-- FH's energy profile of the vectors `U(ρ)⁻¹Ω` (FH:1416-1424):
+/-- FH's energy profile of the vectors `U(ρ)⁻¹Ω` (proof of FH Lemma 4.3):
 `⟨T(v)⟩ = (c/12π) φ″/φ` with `φ = √H`; `coherentE c φ H = (c/12π) ∫ H φ″/φ`.
 Here it is only a FUNCTION of the window; that it is the energy of a state of a CFT is FH. -/
 def coherentE (c : ℝ) (φ : ℝ → ℝ) (H : ℝ → ℝ) : ℝ :=
@@ -754,9 +758,9 @@ theorem integrable_mul_ratio (hφ : ContDiff ℝ ∞ φ) (hpos : ∀ v, 0 < φ v
   (hF.mul (continuous_ratio hφ hpos)).integrable_of_hasCompactSupport
     (hasCompactSupport_ratio2 hφc).mul_left
 
-/-- **Ground-state identity** (X3): for admissible `k` and `φ > 0` smooth with `φ′` of compact
-support, `∫ k′² + ∫ k² φ″/φ = ∫ (k′ − k φ′/φ)² ≥ 0` (FH's positivity of ⟨P⟩ in the transformed
-vector, for the witness). -/
+/-- **Ground-state identity** (numerically comprobaciones/ext_diseno.py, X3): for admissible `k`
+and `φ > 0` smooth with `φ′` of compact support, `∫ k′² + ∫ k² φ″/φ = ∫ (k′ − k φ′/φ)² ≥ 0`
+(FH's positivity of ⟨P⟩ in the transformed vector, for the witness). -/
 theorem ground_state_nonneg (hφ : ContDiff ℝ ∞ φ) (hpos : ∀ v, 0 < φ v)
     (hφc : HasCompactSupport (deriv φ)) {k : ℝ → ℝ} (hk : Admissible k) :
     0 ≤ (∫ v, k v ^ 2 * (deriv (deriv φ) v / φ v)) + ∫ v, deriv k v ^ 2 := by
@@ -807,9 +811,9 @@ theorem ground_state_nonneg (hφ : ContDiff ℝ ∞ φ) (hpos : ∀ v, 0 < φ v)
 /-- **Non-trivial witness**: FH's energy profile `(c/12π)φ″/φ` satisfies the interface, for every
 smooth `φ > 0` with `φ′` of compact support.  `Ptrans k = (c/12π)(∫k²φ″/φ + ∫k′²)`; `H_P` is the
 ground-state identity (PROVED); `H_decay` holds because `φ″/φ` has compact support.  As a
-mathematical object this accepts every such φ; only for ADMISSIBLE φ (splice condition, FH:564-569)
-is it FH's energy profile of a vector U(ρ)⁻¹Ω (FH:1416-1424, cited).  The negative-energy witness
-`exists_cft_interface_neg` uses an admissible φ. -/
+mathematical object this accepts every such φ; only for ADMISSIBLE φ (splice condition, FH §2)
+is it FH's energy profile of a vector U(ρ)⁻¹Ω (proof of FH Lemma 4.3, cited).  The negative-energy
+witness `exists_cft_interface_neg` uses an admissible φ. -/
 def CFTQEIHyp.coherent {c : ℝ} (hc : 0 < c) (hφ : ContDiff ℝ ∞ φ) (hpos : ∀ v, 0 < φ v)
     (hφc : HasCompactSupport (deriv φ)) : CFTQEIHyp c (coherentE c φ) where
   Ptrans k := c / (12 * π) * ((∫ v, k v ^ 2 * (deriv (deriv φ) v / φ v)) + ∫ v, deriv k v ^ 2)
@@ -852,7 +856,7 @@ def CFTQEIHyp.coherent {c : ℝ} (hc : 0 < c) (hφ : ContDiff ℝ ∞ φ) (hpos 
       · rw [image_eq_zero_of_notMem_tsupport h1, zero_mul]
     rw [h0, integral_zero, mul_zero]
 
-/-- **The bound is attained inside the interface** (EX11, FH:557-558): with `φ = k` admissible,
+/-- **The bound is attained inside the interface** (FH §2): with `φ = k` admissible,
 `E_k(k²) = −(c/12π) ∫ k′²`. -/
 theorem qei_fh_attained (c : ℝ) {k : ℝ → ℝ} (hk : Admissible k) :
     coherentE c k (fun v => k v ^ 2) = -(c / (12 * π)) * ∫ v, deriv k v ^ 2 := by
@@ -865,7 +869,7 @@ theorem qei_fh_attained (c : ℝ) {k : ℝ → ℝ} (hk : Admissible k) :
 
 end Coherent
 
-/-- **A non-constant admissible window** (EX12; here obtained from the regularised window of
+/-- **A non-constant admissible window** (obtained from the regularised window of
 `bump` with `ε = 1`, `n = 4`): `k(0)² = 2`, `k(10)² = 1`, so `∫ k′² > 0`. -/
 theorem exists_admissible_nonconst : ∃ k : ℝ → ℝ, Admissible k ∧ 0 < ∫ v, deriv k v ^ 2 := by
   have hk := regK_admissible bump_smooth bump_hasCompactSupport one_pos 4
@@ -892,12 +896,11 @@ theorem exists_admissible_nonconst : ∃ k : ℝ → ℝ, Admissible k ∧ 0 < �
     hc (fun v => sq_nonneg _) hx
 
 /-- **An instance with NEGATIVE energy, with an ADMISSIBLE profile and a compactly supported window**
-(audit-ext r1, H2).  `k` admissible and non-constant (`exists_admissible_nonconst`): it comes from
-a diffeomorphism of the compactified light ray (splice condition, FH:564-569), so `coherentE c k`
-is FH's energy profile of ψ = U(ρ)⁻¹Ω (FH:1416-1424, CITED).  The window is `g = χ k` with `χ` a
+`k` admissible and non-constant (`exists_admissible_nonconst`): it comes from
+a diffeomorphism of the compactified light ray (splice condition, FH §2), so `coherentE c k`
+is FH's energy profile of ψ = U(ρ)⁻¹Ω (proof of FH Lemma 4.3, CITED).  The window is `g = χ k` with `χ` a
 smooth bump equal to 1 on a ball containing `tsupport k′`; then `g² k″/k = k k″` everywhere and
-`E(g²) = (c/12π)∫ k k″ = −(c/12π)∫ k′² < 0` — the FH bound for the window `k²` is attained.
-(The witness of audit round 1 used `φ = 1 + β`, which is NOT admissible; it was removed.) -/
+`E(g²) = (c/12π)∫ k k″ = −(c/12π)∫ k′² < 0` — the FH bound for the window `k²` is attained. -/
 theorem exists_cft_interface_neg {c : ℝ} (hc : 0 < c) :
     ∃ k : ℝ → ℝ, Admissible k ∧ Nonempty (CFTQEIHyp c (coherentE c k)) ∧
       ∃ g : ℝ → ℝ, ContDiff ℝ ∞ g ∧ HasCompactSupport g ∧
@@ -931,8 +934,8 @@ theorem exists_cft_interface_neg {c : ℝ} (hc : 0 < c) :
 /-- **The constant c/12π is optimal under the interface** (FH's sharpness, but only INSIDE the
 interface; the physical sharpness of FH — infimum over ψ ∈ 𝒟, needing the vacuum — is not in
 Lean): for every `c′ < c` some witness of `CFTQEIHyp c` violates the bound with `c′`.
-Scope (audit-ext r3, R3-2): optimality is proved for ADMISSIBLE windows `k²` (which tend to
-`κ² > 0` at infinity), not for the smooth compactly supported windows `g²` of `qei_fh_window`. -/
+Scope: this statement is for ADMISSIBLE windows `k²` (which tend to `κ² > 0` at infinity); for the
+smooth compactly supported windows `g²` of `qei_fh_window` see `qei_fh_window_optimal` (§11). -/
 theorem qei_fh_const_optimal {c : ℝ} (hc : 0 < c) {c' : ℝ} (hc' : c' < c) :
     ¬ ∀ E : (ℝ → ℝ) → ℝ, CFTQEIHyp c E → ∀ k, Admissible k →
       -(c' / (12 * π)) * ∫ v, deriv k v ^ 2 ≤ E (fun v => k v ^ 2) := by
@@ -944,9 +947,9 @@ theorem qei_fh_const_optimal {c : ℝ} (hc : 0 < c) {c' : ℝ} (hc' : c' < c) :
   have : c' / (12 * π) < c / (12 * π) := div_lt_div_of_pos_right hc' (by positivity)
   nlinarith
 
-/-! ## 9. The physical energy functional `∫ H T` (audit-ext r1, H1)
+/-! ## 9. The physical energy functional `∫ H T`
 
-`physE T H = ∫ H(v) T(v) dv` (Bochner).  For `T ∈ L¹` (FH: ⟨T(v)⟩_ψ = O(v⁻⁴), FH:1116-1117) the
+`physE T H = ∫ H(v) T(v) dv` (Bochner).  For `T ∈ L¹` (FH: ⟨T(v)⟩_ψ = O(v⁻⁴), FH §3.3) the
 two non-physical fields of `CFTQEIHyp` are THEOREMS: linearity on bounded continuous windows and
 decay.  Linearity on ALL continuous windows is false (`physE_not_lineal_all`). -/
 
@@ -998,8 +1001,8 @@ theorem physE_decay {T : ℝ → ℝ} (hT : Integrable T) {η : ℝ → ℝ} (h�
 
 /-- **The interface from an integrable energy density.**  Given `T ∈ L¹`, the fields `H_lineal`
 and `H_decay` are PROVED (`physE_lineal`, `physE_decay`); only the physical input remains as
-hypotheses: the transformation law (`htr`, FH:527-531 + Prop. 3.1) and positivity (`hP`,
-FH:548-556). -/
+hypotheses: the transformation law (`htr`, FH §2 + Prop. 3.1) and positivity (`hP`,
+FH §2). -/
 def CFTQEIHyp.ofDensity {c : ℝ} (hc : 0 < c) {T : ℝ → ℝ} (hT : Integrable T)
     (Ptrans : (ℝ → ℝ) → ℝ)
     (htr : ∀ k, Admissible k → physE T (fun v => k v ^ 2)
@@ -1012,10 +1015,9 @@ def CFTQEIHyp.ofDensity {c : ℝ} (hc : 0 < c) {T : ℝ → ℝ} (hT : Integrabl
   H_P := hP
   H_decay _ hη hηc := physE_decay hT hη hηc
 
-/-- **Why `H_lineal` is restricted to bounded windows** (audit-ext r1, H1; the auditor's
-counterexample, kept as a theorem): for the integrable, NOT compactly supported density
-`T = (1 + v²)⁻¹`, physE is NOT linear on all continuous windows.  With `F = 1 + v²` and
-`G = −(1 + v²) + 1`: `physE T F = ∫ 1 = 0` (non-integrable ⇒ 0 in Bochner), `physE T G = 0`
+/-- **Why `H_lineal` is restricted to bounded windows** (a counterexample, kept as a theorem): for
+the integrable, NOT compactly supported density `T = (1 + v²)⁻¹`, physE is NOT linear on all
+continuous windows.  With `F = 1 + v²` and `G = −(1 + v²) + 1`: `physE T F = ∫ 1 = 0` (non-integrable ⇒ 0 in Bochner), `physE T G = 0`
 (`G T = −1 + T` not integrable), but `physE T (F + G) = ∫ T = π`. -/
 theorem physE_not_lineal_all :
     ¬ ∀ F G : ℝ → ℝ, Continuous F → Continuous G → ∀ b : ℝ,
@@ -1058,14 +1060,14 @@ theorem physE_not_lineal_all :
   have := Real.pi_pos
   linarith
 
-/-! ## 10. The negative-energy witness through `ofDensity` (audit-ext r2, R2-4)
+/-! ## 10. The negative-energy witness through `ofDensity`
 
 FH's energy profile `coherentE c φ` IS a `physE` with the continuous, compactly supported (hence
 integrable) density `(c/12π) φ″/φ`.  So the witness of §8 also passes through
-`CFTQEIHyp.ofDensity`: the fix of H1 (linearity and decay as THEOREMS for `T ∈ L¹`) is used, not
+`CFTQEIHyp.ofDensity`: linearity and decay as THEOREMS for `T ∈ L¹` are used, not
 only proved. -/
 
-/-- FH's energy density of the vector U(ρ)⁻¹Ω (FH:1416-1424): `T(v) = (c/12π) φ″(v)/φ(v)`. -/
+/-- FH's energy density of the vector U(ρ)⁻¹Ω (proof of FH Lemma 4.3): `T(v) = (c/12π) φ″(v)/φ(v)`. -/
 def coherentDensity (c : ℝ) (φ : ℝ → ℝ) (v : ℝ) : ℝ :=
   c / (12 * π) * (deriv (deriv φ) v / φ v)
 
@@ -1105,13 +1107,14 @@ def CFTQEIHyp.coherentOfDensity {c : ℝ} (hc : 0 < c) {φ : ℝ → ℝ} (hφ :
       exact (CFTQEIHyp.coherent hc hφ hpos hφc).H_transform k hk)
     (CFTQEIHyp.coherent hc hφ hpos hφc).H_P
 
-/-- **Negative energy from an integrable density, through `ofDensity`** (audit-ext r2, R2-4).
+/-- **Negative energy from an integrable density, through `ofDensity`**.
 There are an admissible `k` and the continuous, compactly supported density `T = (c/12π) k″/k`
-(FH's profile of U(ρ)⁻¹Ω, FH:1416-1424, CITED as physics) such that `physE T` satisfies the
-interface — built by `CFTQEIHyp.ofDensity` — and a smooth compactly supported window `g` with
+(FH's profile of U(ρ)⁻¹Ω, proof of FH Lemma 4.3, CITED as physics) such that `physE T` satisfies
+the interface — built by `CFTQEIHyp.ofDensity` — and a smooth compactly supported window `g` with
 `∫ g² T = −(c/12π)∫ k′² < 0`: the energy is genuinely negative.  (This is the regularized
 bound in `k²` being reached, NOT the bound of `qei_fh_window` for `g`: with `g = χk`,
-`∫ g′² = ∫ k′² + κ²∫ χ′² > ∫ k′²`, so `E(g²)` lies strictly above `−(c/12π)∫ g′²`; audit-ext r3, R3-1.) -/
+`∫ g′² = ∫ k′² + κ²∫ χ′² > ∫ k′²`, so `E(g²)` lies strictly above `−(c/12π)∫ g′²`.  Optimality
+for such windows is `exists_cft_window_below`, with a dilated cut-off.) -/
 theorem exists_cft_density_neg {c : ℝ} (hc : 0 < c) :
     ∃ k : ℝ → ℝ, Admissible k ∧ Continuous (coherentDensity c k) ∧
       HasCompactSupport (coherentDensity c k) ∧
@@ -1125,5 +1128,172 @@ theorem exists_cft_density_neg {c : ℝ} (hc : 0 < c) :
     coherentDensity_hasCompactSupport hk.deriv_hasCompactSupport,
     ⟨CFTQEIHyp.coherentOfDensity hc hk.smooth hk.pos hk.deriv_hasCompactSupport⟩,
     g, hgs, hgc, heq, hneg⟩
+
+/-! ## 11. Optimality of `qei_fh_window` for smooth compactly supported windows
+
+`qei_fh_const_optimal` uses admissible windows `k²`, which tend to `κ² > 0` at infinity.  Here the
+window is `g = χ_ℓ k`, smooth with compact support, where `χ_ℓ(v) = winCutoff(v/ℓ)` equals 1 on
+the region where `k` is not constant: `E(g²) = −(c/12π)∫k′²` is unchanged, while
+`∫ g′² = ∫ k′² + κ² (∫ winCutoff′²)/ℓ → ∫ k′²` as `ℓ → ∞`. -/
+
+/-- A fixed smooth cut-off: `winCutoff = 1` on `[−1, 1]`, `= 0` outside `(−2, 2)`. -/
+def winCutoff : ContDiffBump (0 : ℝ) := ⟨1, 2, one_pos, one_lt_two⟩
+
+/-- The dilated cut-off `v ↦ winCutoff (v/ℓ)` equals 1 on `[−ℓ, ℓ]`. -/
+theorem winCutoff_scaled_eq_one {ℓ : ℝ} (hℓ : 0 < ℓ) {v : ℝ} (hv : |v| ≤ ℓ) :
+    winCutoff (v / ℓ) = 1 := by
+  apply winCutoff.one_of_mem_closedBall
+  rw [Metric.mem_closedBall, Real.dist_eq, sub_zero, abs_div, abs_of_pos hℓ]
+  exact (div_le_one hℓ).mpr hv
+
+/-- Its derivative vanishes on `(−ℓ, ℓ)`. -/
+theorem deriv_winCutoff_scaled_eq_zero {ℓ : ℝ} (hℓ : 0 < ℓ) {v : ℝ} (hv : |v| < ℓ) :
+    deriv (fun w => winCutoff (w / ℓ)) v = 0 := by
+  have hU : Metric.ball (0 : ℝ) ℓ ∈ 𝓝 v :=
+    Metric.isOpen_ball.mem_nhds (by rw [Metric.mem_ball, Real.dist_eq, sub_zero]; exact hv)
+  have h : (fun w => winCutoff (w / ℓ)) =ᶠ[𝓝 v] fun _ => (1 : ℝ) := by
+    filter_upwards [hU] with w hw
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero] at hw
+    exact winCutoff_scaled_eq_one hℓ hw.le
+  rw [h.deriv_eq, deriv_const]
+
+/-- **Dilation lowers the gradient energy**: `∫ ((d/dv) winCutoff(v/ℓ))² = (∫ winCutoff′²)/ℓ`. -/
+theorem integral_deriv_winCutoff_scaled_sq {ℓ : ℝ} (hℓ : 0 < ℓ) :
+    ∫ v, deriv (fun w => winCutoff (w / ℓ)) v ^ 2 = (∫ w, deriv winCutoff w ^ 2) / ℓ := by
+  have hd : ∀ v, deriv (fun w => winCutoff (w / ℓ)) v = deriv winCutoff (v / ℓ) * (1 / ℓ) := by
+    intro v
+    have h1 : HasDerivAt (fun w : ℝ => w / ℓ) (1 / ℓ) v := (hasDerivAt_id v).div_const ℓ
+    have h2 := ((differentiable_of_smooth winCutoff.contDiff) (v / ℓ)).hasDerivAt.comp v h1
+    exact h2.deriv
+  have e : (fun v => deriv (fun w => winCutoff (w / ℓ)) v ^ 2)
+      = fun v => (ℓ ^ 2)⁻¹ * (fun w => deriv winCutoff w ^ 2) (v / ℓ) := by
+    funext v
+    rw [hd v]
+    field_simp
+  rw [e, integral_const_mul, Measure.integral_comp_div (fun w => deriv winCutoff w ^ 2) ℓ,
+    abs_of_pos hℓ, smul_eq_mul]
+  field_simp
+
+/-- **`qei_fh_window` cannot be improved, for smooth compactly supported windows** (FH's sharpness
+statement, Thm 4.1, inside the interface).  For every `c′ < c` there are an admissible `k`, the
+interface `CFTQEIHyp c` for the integrable density `T = (c/12π) k″/k` (built by
+`CFTQEIHyp.coherentOfDensity`) and a smooth compactly supported window `g` with
+`∫ g² T < −(c′/12π) ∫ g′²`.  The window is `g = χ_ℓ k`, `χ_ℓ(v) = winCutoff(v/ℓ)`: then
+`∫ g² T = −(c/12π)∫ k′²` (`qei_fh_attained`) and `∫ g′² = ∫ k′² + κ² (∫ winCutoff′²)/ℓ`, which
+tends to `∫ k′²` as `ℓ → ∞`. -/
+theorem exists_cft_window_below {c : ℝ} (hc : 0 < c) {c' : ℝ} (hc' : c' < c) :
+    ∃ k : ℝ → ℝ, Admissible k ∧ Nonempty (CFTQEIHyp c (physE (coherentDensity c k))) ∧
+      ∃ g : ℝ → ℝ, ContDiff ℝ ∞ g ∧ HasCompactSupport g ∧
+        physE (coherentDensity c k) (fun v => g v ^ 2) < -(c' / (12 * π)) * ∫ v, deriv g v ^ 2 := by
+  obtain ⟨k, hk, hA⟩ := exists_admissible_nonconst
+  obtain ⟨κ, -, -, -, hkc, -⟩ := id hk
+  set A := ∫ v, deriv k v ^ 2 with hAdef
+  set B := ∫ w, deriv winCutoff w ^ 2 with hBdef
+  have hB : 0 ≤ B := integral_nonneg fun w => sq_nonneg _
+  obtain ⟨R₁, hR₁⟩ := hkc.isCompact.isBounded.subset_closedBall (0 : ℝ)
+  obtain ⟨R₂, hR₂⟩ := hk.deriv_hasCompactSupport.isCompact.isBounded.subset_closedBall (0 : ℝ)
+  set R := |R₁| + |R₂| with hRdef
+  have hR0 : 0 ≤ R := by positivity
+  have hcc : 0 < (c - c') * A := mul_pos (by linarith) hA
+  set Q := |c'| * κ ^ 2 * B / ((c - c') * A) with hQdef
+  have hQ : 0 ≤ Q := by positivity
+  set ℓ := R + 1 + Q with hℓdef
+  have hℓ : 0 < ℓ := by linarith
+  have hRℓ : R < ℓ := by linarith
+  -- outside `[−R, R]`: `k = κ` and `k′ = 0`
+  have hout : ∀ v, R < |v| → k v = κ ∧ deriv k v = 0 := by
+    intro v hv
+    refine ⟨?_, ?_⟩
+    · have hn : v ∉ tsupport fun v => k v - κ := by
+        intro h
+        have := hR₁ h
+        rw [Metric.mem_closedBall, Real.dist_eq, sub_zero] at this
+        linarith [le_abs_self R₁, abs_nonneg R₂]
+      have h0 : k v - κ = 0 := image_eq_zero_of_notMem_tsupport (f := fun v => k v - κ) hn
+      linarith
+    · have hn : v ∉ tsupport (deriv k) := by
+        intro h
+        have := hR₂ h
+        rw [Metric.mem_closedBall, Real.dist_eq, sub_zero] at this
+        linarith [le_abs_self R₂, abs_nonneg R₁]
+      exact image_eq_zero_of_notMem_tsupport hn
+  have hout2 : ∀ v, R < |v| → deriv (deriv k) v = 0 := by
+    intro v hv
+    apply deriv_of_notMem_tsupport
+    intro h
+    have := hR₂ h
+    rw [Metric.mem_closedBall, Real.dist_eq, sub_zero] at this
+    linarith [le_abs_self R₂, abs_nonneg R₁]
+  set χ : ℝ → ℝ := fun w => winCutoff (w / ℓ) with hχdef
+  have hχs : ContDiff ℝ ∞ χ := winCutoff.contDiff.comp (contDiff_id.div_const ℓ)
+  have hχc : HasCompactSupport χ := by
+    have e : χ = fun x => winCutoff (ℓ⁻¹ • x) :=
+      funext fun x => by simp only [hχdef, smul_eq_mul, div_eq_inv_mul]
+    rw [e]
+    exact winCutoff.hasCompactSupport.comp_smul (inv_ne_zero hℓ.ne')
+  have hχ1 : Differentiable ℝ χ := differentiable_of_smooth hχs
+  have hk1 : Differentiable ℝ k := differentiable_of_smooth hk.smooth
+  set g : ℝ → ℝ := fun v => χ v * k v with hgdef
+  have hgs : ContDiff ℝ ∞ g := hχs.mul hk.smooth
+  have hgc : HasCompactSupport g := hχc.mul_right
+  have hdg : ∀ v, deriv g v = deriv χ v * k v + χ v * deriv k v := fun v =>
+    ((hχ1 v).hasDerivAt.mul (hk1 v).hasDerivAt).deriv
+  -- `g′² = k′² + κ² χ′²` pointwise (the two terms have disjoint supports)
+  have hpt : ∀ v, deriv g v ^ 2 = deriv k v ^ 2 + κ ^ 2 * deriv χ v ^ 2 := by
+    intro v
+    rw [hdg v]
+    by_cases hv : |v| ≤ R
+    · have h1 : χ v = 1 := winCutoff_scaled_eq_one hℓ (by linarith)
+      have h0 : deriv χ v = 0 := deriv_winCutoff_scaled_eq_zero hℓ (by linarith)
+      rw [h1, h0]; ring
+    · obtain ⟨e1, e2⟩ := hout v (not_le.mp hv)
+      rw [e1, e2]; ring
+  have iK := hk.integrable_deriv_sq
+  have iX : Integrable fun v => deriv χ v ^ 2 := by
+    have hc2 : HasCompactSupport fun v => deriv χ v ^ 2 :=
+      hχc.deriv.mono' fun v hv => subset_tsupport _ fun h0 => hv (by simp [h0])
+    exact ((contDiff_deriv_of_smooth hχs).continuous.pow 2).integrable_of_hasCompactSupport hc2
+  have hX : ∫ v, deriv χ v ^ 2 = B / ℓ := integral_deriv_winCutoff_scaled_sq hℓ
+  have hG : ∫ v, deriv g v ^ 2 = A + κ ^ 2 * (B / ℓ) := by
+    simp only [hpt]
+    rw [integral_add iK (iX.const_mul _), integral_const_mul, hX]
+  -- `g² k″/k = k² k″/k` pointwise, so the energy is the attained value `−(c/12π)∫k′²`
+  have hpt2 : ∀ v, g v ^ 2 * (deriv (deriv k) v / k v) = k v ^ 2 * (deriv (deriv k) v / k v) := by
+    intro v
+    by_cases hv : |v| ≤ R
+    · have h1 : χ v = 1 := winCutoff_scaled_eq_one hℓ (by linarith)
+      simp only [hgdef, h1, one_mul]
+    · simp [hout2 v (not_le.mp hv)]
+  have hE : physE (coherentDensity c k) (fun v => g v ^ 2) = -(c / (12 * π)) * A := by
+    rw [← coherentE_eq_physE]
+    refine Eq.trans ?_ (qei_fh_attained c hk)
+    unfold coherentE
+    simp only [hpt2]
+  refine ⟨k, hk, ⟨CFTQEIHyp.coherentOfDensity hc hk.smooth hk.pos hk.deriv_hasCompactSupport⟩,
+    g, hgs, hgc, ?_⟩
+  rw [hE, hG]
+  have hX0 : 0 ≤ κ ^ 2 * (B / ℓ) := by positivity
+  have hsmall : |c'| * (κ ^ 2 * (B / ℓ)) < (c - c') * A := by
+    have h1 : Q < ℓ := by linarith
+    rw [hQdef, div_lt_iff₀ hcc] at h1
+    rw [show |c'| * (κ ^ 2 * (B / ℓ)) = (|c'| * κ ^ 2 * B) / ℓ by ring, div_lt_iff₀ hℓ]
+    linarith
+  have hkey : c' * (A + κ ^ 2 * (B / ℓ)) < c * A := by
+    have := mul_le_mul_of_nonneg_right (le_abs_self c') hX0
+    nlinarith
+  have hpi : 0 < 12 * π := by positivity
+  rw [show -(c / (12 * π)) * A = -(c * A) / (12 * π) by ring,
+    show -(c' / (12 * π)) * (A + κ ^ 2 * (B / ℓ)) = -(c' * (A + κ ^ 2 * (B / ℓ))) / (12 * π) by ring]
+  exact div_lt_div_of_pos_right (neg_lt_neg hkey) hpi
+
+/-- **The constant c/12π of `qei_fh_window` is optimal for smooth compactly supported windows**
+(inside the interface): for every `c′ < c`, the bound `E(g²) ≥ −(c′/12π)∫ g′²` fails for some `E`
+satisfying `CFTQEIHyp c` and some smooth compactly supported `g` (`exists_cft_window_below`). -/
+theorem qei_fh_window_optimal {c : ℝ} (hc : 0 < c) {c' : ℝ} (hc' : c' < c) :
+    ¬ ∀ E : (ℝ → ℝ) → ℝ, CFTQEIHyp c E → ∀ g : ℝ → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g →
+      -(c' / (12 * π)) * ∫ v, deriv g v ^ 2 ≤ E (fun v => g v ^ 2) := by
+  intro h
+  obtain ⟨k, -, ⟨H⟩, g, hgs, hgc, hlt⟩ := exists_cft_window_below hc hc'
+  exact absurd (h _ H g hgs hgc) (not_le.mpr hlt)
 
 end QEI.FH

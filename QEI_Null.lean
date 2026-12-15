@@ -1,16 +1,19 @@
 /-
-Line 17-EXT — milestone E2: the NULL quantum energy inequality and the double smeared null energy
-condition (DSNEC) in 1+1, massless.  Design: DISENO-EXT.md (§E2, EX1–EX5, EX14).
-Builds on QEI_CFT (E1: `chiralP`, `energy_sqz_single`, `null_energy_sqz_single`) and, through it,
+Quantum energy inequalities (QEI): the NULL quantum energy inequality and the double smeared null energy
+condition (DSNEC) in 1+1, massless.
+Builds on QEI_CFT (`chiralP`, `energy_sqz_single`, `null_energy_sqz_single`) and, through it,
 on QEI_M3, QEI_M2, QEI_Fourier, QEI_M1.  Compile ALONE, after QEI_CFT:  ./compila.sh QEI_Null.lean
 
-Conventions (EX1).  u = t − x, v = t + x, ∂_u = ½(∂_t − ∂_x), ∂_v = ½(∂_t + ∂_x).  With the base
+Conventions.  u = t − x, v = t + x, ∂_u = ½(∂_t − ∂_x), ∂_v = ½(∂_t + ∂_x).  With the base
 normalisation X_t = ∂_tφ/√2, X_x = ∂_xφ/√2 (`boxP`), the null components are
   X_u := (X_t − X_x)/√2 = ∂_uφ,   X_v := (X_t + X_x)/√2 = ∂_vφ,
 so T_uu = (∂_uφ)² = :X_u²: (= T_R(u) of Fewster–Hollands, = T₋₋ of Fliss–Freivogel–Kontou with
-x^± = t ± x) and T₀₀ = :X_t²: + :X_x²: = T_uu + T_vv.  (The docstring of `chiralP` in
-QEI_CFT.lean said "∂_uφ/√2" until audit-ext r1 (H7); fixed: the DEFINITION is
-(X_t − X_x)/√2 = ∂_uφ, as `boxMode_hasDerivAt_u` below PROVES at every point.)
+x^± = t ± x) and T₀₀ = :X_t²: + :X_x²: = T_uu + T_vv.  The DEFINITION is (X_t − X_x)/√2 = ∂_uφ,
+as `boxMode_hasDerivAt_u` below PROVES at every point.
+
+References: FH = Fewster & Hollands, Rev. Math. Phys. 17 (2005) 577–612, arXiv:math-ph/0412028;
+FFK = Fliss, Freivogel & Kontou, «The double smeared null energy condition», JHEP 2022,
+arXiv:2111.05772; Ford & Roman 1995, arXiv:gr-qc/9410043; Fewster 2012, arXiv:1208.5399.
 
 What is PROVED here (no `sorry`, no new `axiom`/`opaque`/`native_decide`):
 * `nullP` (= `chiralP` of E1, `nullP_eq_chiralP`), `nullPv`: amplitudes of ∂_uφ and ∂_vφ, DEFINED
@@ -31,24 +34,28 @@ What is PROVED here (no `sorry`, no new `axiom`/`opaque`/`native_decide`):
   (`null_energy_left_sqz`, `nullV_energy_left_sqz`, `box_energy_left_sqz`).
 * Continuum, CONDITIONAL (as in the base): `qei_null_1p1_of_interface`: IF E satisfies the named
   interface `QEIHyp` of M1 (Fewster 2012, S1–S3, hypotheses) with the c-number vacC/2 (a
-  definition), THEN E ≥ −(1/8π)∫|g′|² (the hypothesis divided by 2: CONDITIONAL, audit-ext r1 H8).
+  definition), THEN E ≥ −(1/8π)∫|g′|² (the hypothesis divided by 2: CONDITIONAL).
   Non-vacuity with E < 0: `QEIHyp.nullSharp` (the bound is ATTAINED inside the interface) and
-  `exists_null_interface_neg`.  CAUTION (audit-ext r1, H3): physics does not go that low.  For
-  T_uu of the free boson (c = 1) the infimum over states is −(1/12π)∫g′² (FH Thm 4.1, «sharp»,
-  FH:1213-1230); `qei_fh_gap_fe` (QEI_Schwarz.lean) proves, for real smooth compactly supported
+  `exists_null_interface_neg`.  CAUTION: physics does not go that low.  For
+  T_uu of the free boson (c = 1) the infimum over states is −(1/12π)∫g′² (FH Thm 4.1, «sharp»);
+  `qei_fh_gap_fe` (QEI_Schwarz.lean) proves, for real smooth compactly supported
   windows g : ℝ → ℝ, that NO energy satisfying FH's interface `CFTQEIHyp` reaches −(c/8π)∫g′².
   What Lean proves is this gap INSIDE `CFTQEIHyp`; that the free boson's T_uu-energies satisfy
   `CFTQEIHyp 1` is FH (CITED, not in Lean; the normalisation c = 1 of the base's T_uu is checked in
-  SymPy, qei_checks E1-13), and `nullSharp` uses Schwartz windows 𝓢(ℝ, ℂ), to which `qei_fh_gap_fe`
-  applies only when they are real and compactly supported (audit-ext r2, R2-1).  So, granting FH,
+  SymPy, `qei_checks.py` E1-13), and `nullSharp` uses Schwartz windows 𝓢(ℝ, ℂ), to which
+  `qei_fh_gap_fe` applies only when they are real and compactly supported.  So, granting FH,
   `nullSharp` is not realised by a state; the Fewster-type interface is weaker than the physics
   (factor 3/2).  The same holds for `QEIHyp.vac1p1`/`vac3p1` of the base (QEI_M2.lean, not edited:
   the base is frozen).
-* `nullRayEnergy` / `nullRayEnergy_eq` (audit-ext r1, H5): the average of T_uu along the null ray
-  v = v₀, parametrised by the affine parameter u (FH 2005 «null» discussion, FHn:1563-1570), at the
-  spacetime points (t, x) = ((u+v₀)/2, (v₀−u)/2), equals `nullEnergy` for EVERY v₀.
-* DSNEC 1+1: `fieldFormAt` (the field at a general point (t, x)); `fieldFormAt_null`: the u-component
-  at (t, x) equals the x = 0 component at time u = t − x (an equality of linear forms, no limit);
+* Null rays, BOTH families: `nullRayEnergy` / `nullRayEnergy_eq`: the average of T_uu along the
+  null ray v = v₀, parametrised by the affine parameter u (FH §4.2), at the spacetime points
+  (t, x) = ((u+v₀)/2, (v₀−u)/2), equals `nullEnergy` for EVERY v₀; `nullRayEnergyV` /
+  `nullRayEnergyV_eq`: the average of T_vv along the null ray u = u₀, parametrised by v, equals
+  `nullEnergyV` for EVERY u₀.  Hence the bounds hold along every null ray of 1+1 Minkowski space:
+  `qei_nullRay_box_1p1` (T_uu, rays v = v₀) and `qei_nullRayV_box_1p1` (T_vv, rays u = u₀).
+* DSNEC 1+1: `fieldFormAt` (the field at a general point (t, x)); `fieldFormAt_null`: the
+  u-component at (t, x) equals the x = 0 component at time u = t − x (an equality of linear forms, no limit),
+  and `fieldFormAt_nullV`: the v-component equals the x = 0 component at time v = t + x;
   `dsnecEnergy` = ∫∫ du dv a(v)² g(u)² ⟨:T_uu(u, v):⟩ (FFK's d²x^± = du dv = 2 dt dx);
   `dsnecEnergy_eq`: = (∫a²)·nullEnergy (Fubini without integrability, `integral_prod_mul`);
   **`dsnec_box_1p1`**: ≥ −(∫|a|²)[(1/8π)∫|g′|² + (π/L)∫₀^∞ u|𝓕g|²], real, no physical hypothesis;
@@ -57,8 +64,8 @@ What is PROVED here (no `sorry`, no new `axiom`/`opaque`/`native_decide`):
 What is NOT here (honest reductions): the continuum free field itself (Fock space with unbounded
 operators, Hadamard states) — only the conditional interface; the optimal constant 1/12π of
 Fewster–Hollands (here 1/8π, Fewster–Eveson type; ratio 3/2); the DSNEC with a non-product
-smearing (optional, `H_raiz_media_nula`, not done); mass; 3+1 (Fewster–Roman counterexample, the
-4D DSNEC): explained in DISENO-EXT.md EX14, not formalised.  QNEC, ANEC: horizon only.
+smearing; mass; 3+1 (the Fewster–Roman counterexample to a singly smeared null QEI in 4D, and the
+4D DSNEC of FFK): not formalised.  QNEC, ANEC: horizon only.
 -/
 import QEI_CFT
 
@@ -80,7 +87,7 @@ def nullP (L : ℝ) {N : ℕ} (_ : Unit) (i : BoxMode N) : ℂ :=
 def nullPv (L : ℝ) {N : ℕ} (_ : Unit) (i : BoxMode N) : ℂ :=
   ((Real.sqrt 2)⁻¹ : ℝ) * (boxP L false i + boxP L true i)
 
-/-- `nullP` is E1's `chiralP` (name reconciliation, DISENO-EXT.md "Estado E1", change 1). -/
+/-- `nullP` is E1's `chiralP` (same definition, two names). -/
 theorem nullP_eq_chiralP (L : ℝ) {N : ℕ} :
     (nullP L : Unit → BoxMode N → ℂ) = chiralP L := rfl
 
@@ -600,12 +607,12 @@ theorem integrable_comp_abs_of_Ioi {f : ℝ → ℝ} (hf : IntegrableOn f (Ioi 0
 S1–S3 with `E = −(1/8π)∫|g′|²`, which is `< 0` for every real window `g ≢ 0`
 (`exists_null_interface_neg`).  It shows the interface is consistent and its constant sharp
 INSIDE the interface; it does NOT show that this `h` is the point-split two-point function of a
-state.  Granting FH, no state realises it (audit-ext r1, H3; wording audit-ext r2, R2-1): the
-interface admits −1/8π, but physics (FH Thm 4.1, «sharp», FH:1213-1230; T_uu of the free boson,
+state.  Granting FH, no state realises it: the
+interface admits −1/8π, but physics (FH Thm 4.1, «sharp»; T_uu of the free boson,
 c = 1) does not go below −1/12π.  What Lean PROVES is narrower: `qei_fh_gap_fe` (QEI_Schwarz.lean)
 shows that no energy satisfying FH's interface `CFTQEIHyp c` reaches −(c/8π)∫g′², for real smooth
 compactly supported g : ℝ → ℝ.  That the free boson's T_uu satisfies `CFTQEIHyp 1` is FH (CITED;
-c = 1 checked in SymPy, qei_checks E1-13), and the windows here are in 𝓢(ℝ, ℂ).  The witness
+c = 1 checked in SymPy, `qei_checks.py` E1-13), and the windows here are in 𝓢(ℝ, ℂ).  The witness
 proves non-vacuity of the interface, not a physical state. -/
 def QEIHyp.nullSharp (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) :
     QEIHyp (((-((1 / (8 * π)) * ∫ t, ‖deriv (g : ℝ → ℂ) t‖ ^ 2)) : ℝ) : ℂ)
@@ -698,14 +705,14 @@ theorem null_coord (u v : ℝ) : (u + v) / 2 - (v - u) / 2 = u := by ring
 
 /-- **Average of T_uu along the null ray `v = v₀`** with affine parameter `u`
 (`(t, x) = ((u+v₀)/2, (v₀−u)/2)`, so `t − x = u`, `t + x = v₀`): FH's «null» QEI is stated along
-such rays (FHn:1563-1570). -/
+such rays (FH §4.2). -/
 def nullRayEnergy {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] (L : ℝ) (N : ℕ)
     (M : CCRModes (BoxMode N) A) (S : State A) (g : 𝓢(ℝ, ℂ)) (v₀ : ℝ) : ℂ :=
   ∫ u, g u ^ 2 * S.ω (∑ q, M.nord
       (fieldFormAt (nullP L) (boxNu L) (boxKc L) q ((u + v₀) / 2) ((v₀ - u) / 2))
       (fieldFormAt (nullP L) (boxNu L) (boxKc L) q ((u + v₀) / 2) ((v₀ - u) / 2)))
 
-/-- **`nullEnergy` IS the null-ray average, on every null ray `v = v₀`** (audit-ext r1, H5): an
+/-- **`nullEnergy` IS the null-ray average, on every null ray `v = v₀`**: an
 equality of integrands (`fieldFormAt_null`), no limit, no integrability.  So `qei_null_box_1p1`
 bounds the T_uu-average along any null ray. -/
 theorem nullRayEnergy_eq {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] (L : ℝ) (N : ℕ)
@@ -714,9 +721,73 @@ theorem nullRayEnergy_eq {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] (L : 
   unfold nullRayEnergy nullEnergy energy
   simp only [fieldFormAt_null, null_coord]
 
+/-- **The bound along every null ray `v = v₀`** (T_uu): `qei_null_box_1p1` through
+`nullRayEnergy_eq`. -/
+theorem qei_nullRay_box_1p1 {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A]
+    (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) {L : ℝ} (hL : 0 < L) (N : ℕ)
+    (M : CCRModes (BoxMode N) A) (S : State A) (v₀ : ℝ) :
+    -((1 / (8 * π)) * (∫ t, ‖deriv (g : ℝ → ℂ) t‖ ^ 2)
+        + (π / L) * ∫ u in Ioi 0, u * ‖𝓕 (g : ℝ → ℂ) u‖ ^ 2)
+      ≤ (nullRayEnergy L N M S g v₀).re ∧ (nullRayEnergy L N M S g v₀).im = 0 := by
+  rw [nullRayEnergy_eq]
+  exact qei_null_box_1p1 g hg hL N M S
+
+/-- **The v-component at `(t, x)` is the `x = 0` component at time `v = t + x`** (left movers
+depend on v only; right movers have `nullPv = 0`).  An equality of linear forms, for every
+`(t, x)`: no limit, no integrability.  Mirror image of `fieldFormAt_null`. -/
+theorem fieldFormAt_nullV (L : ℝ) {N : ℕ} (q : Unit) (t x : ℝ) :
+    fieldFormAt (nullPv L : Unit → BoxMode N → ℂ) (boxNu L) (boxKc L) q t x
+      = fieldForm (nullPv L) (boxNu L) q (t + x) := by
+  unfold fieldFormAt fieldForm
+  refine congrArg₂ LinForm.mk (funext fun k => ?_) (funext fun k => ?_)
+  · rcases k with ⟨m, s⟩
+    cases s
+    · rw [nullPv_right L q (m, false) rfl, zero_mul, zero_mul]
+    · congr 2
+      simp only [boxKc, ↓reduceIte]
+      ring
+  · rcases k with ⟨m, s⟩
+    cases s
+    · rw [nullPv_right L q (m, false) rfl, map_zero, zero_mul, zero_mul]
+    · congr 2
+      simp only [boxKc, ↓reduceIte]
+      ring
+
+theorem null_coord_v (u v : ℝ) : (u + v) / 2 + (v - u) / 2 = v := by ring
+
+/-- **Average of T_vv along the null ray `u = u₀`** with affine parameter `v`
+(`(t, x) = ((u₀+v)/2, (v−u₀)/2)`, so `t − x = u₀`, `t + x = v`): the other family of null rays
+(Fewster–Hollands 2005, §4.2: «a similar statement holds … for the right moving light ray»). -/
+def nullRayEnergyV {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] (L : ℝ) (N : ℕ)
+    (M : CCRModes (BoxMode N) A) (S : State A) (g : 𝓢(ℝ, ℂ)) (u₀ : ℝ) : ℂ :=
+  ∫ v, g v ^ 2 * S.ω (∑ q, M.nord
+      (fieldFormAt (nullPv L) (boxNu L) (boxKc L) q ((u₀ + v) / 2) ((v - u₀) / 2))
+      (fieldFormAt (nullPv L) (boxNu L) (boxKc L) q ((u₀ + v) / 2) ((v - u₀) / 2)))
+
+/-- **`nullEnergyV` IS the null-ray average of T_vv, on every null ray `u = u₀`**: an equality of
+integrands (`fieldFormAt_nullV`), no limit, no integrability. -/
+theorem nullRayEnergyV_eq {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] (L : ℝ) (N : ℕ)
+    (M : CCRModes (BoxMode N) A) (S : State A) (g : 𝓢(ℝ, ℂ)) (u₀ : ℝ) :
+    nullRayEnergyV L N M S g u₀ = nullEnergyV L N M S g := by
+  unfold nullRayEnergyV nullEnergyV energy
+  simp only [fieldFormAt_nullV, null_coord_v]
+
+/-- **The bound along every null ray `u = u₀`** (T_vv): `qei_nullV_box_1p1` through
+`nullRayEnergyV_eq`.  With `qei_nullRay_box_1p1`, both families of null rays of 1+1 Minkowski
+space are covered. -/
+theorem qei_nullRayV_box_1p1 {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A]
+    (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) {L : ℝ} (hL : 0 < L) (N : ℕ)
+    (M : CCRModes (BoxMode N) A) (S : State A) (u₀ : ℝ) :
+    -((1 / (8 * π)) * (∫ t, ‖deriv (g : ℝ → ℂ) t‖ ^ 2)
+        + (π / L) * ∫ u in Ioi 0, u * ‖𝓕 (g : ℝ → ℂ) u‖ ^ 2)
+      ≤ (nullRayEnergyV L N M S g u₀).re ∧ (nullRayEnergyV L N M S g u₀).im = 0 := by
+  rw [nullRayEnergyV_eq]
+  exact qei_nullV_box_1p1 g hg hL N M S
+
 /-- **Double smeared null energy** `∫∫ du dv a(v)² g(u)² ⟨:T_uu(u, v):⟩`, with `T_uu` evaluated at
 the spacetime point `(t, x) = ((u+v)/2, (v−u)/2)` through `fieldFormAt` (the field at a general
-point).  The measure is `du dv` (FFK's `d²x^±`, 2111.05772 DSNEC.tex:148: `dt dx¹ = ½ dx⁺dx⁻`). -/
+point).  The measure is `du dv` (FFK's `d²x^±`, arXiv:2111.05772, §1 «Conventions»:
+`dt dx¹ = ½ dx⁺dx⁻`). -/
 def dsnecEnergy {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] (L : ℝ) (N : ℕ)
     (M : CCRModes (BoxMode N) A) (S : State A) (a g : 𝓢(ℝ, ℂ)) : ℂ :=
   ∫ z : ℝ × ℝ, a z.2 ^ 2 * (g z.1 ^ 2 * S.ω (∑ q, M.nord
@@ -753,8 +824,8 @@ theorem integral_sq_of_real (a : 𝓢(ℝ, ℂ)) (ha : ∀ v, conj (a v) = a v) 
 Schwartz `a`, `g`, every cut-off `N`, every CCR realisation and every state,
 `∫∫ du dv a(v)² g(u)² ⟨:T_uu:⟩` is real and
 `≥ −(∫|a|²)[(1/8π)∫|g′|² + (π/L)∫₀^∞ u|𝓕g(u)|² du]`.  In the continuum limit of the constant this
-is the m = 0 limit of FFK's 2D formula (2111.05772 DSNEC.tex:345-346; N3a); in 1+1 the second
-smearing only multiplies by `∫a²` (FH 2005, math-ph/0412028 main.tex:1603-1608). -/
+is the m = 0 limit of FFK's 2D formula (arXiv:2111.05772, §3.1); in 1+1 the second
+smearing only multiplies by `∫a²` (FH 2005, arXiv:math-ph/0412028, §4.2, null averages). -/
 theorem dsnec_box_1p1 {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarModule ℂ A]
     (a g : 𝓢(ℝ, ℂ)) (ha : ∀ v, conj (a v) = a v) (hg : ∀ t, conj (g t) = g t) {L : ℝ}
     (hL : 0 < L) (N : ℕ) (M : CCRModes (BoxMode N) A) (S : State A) :

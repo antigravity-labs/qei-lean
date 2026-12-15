@@ -1,8 +1,8 @@
-"""Milestone M1 checks (line 17, QEI): every algebraic statement of QEI_M1.lean re-derived
+"""Independent checks of the Lean statements (QEI): every algebraic statement of QEI_M1.lean re-derived
 independently, with explicit Fock matrices (numpy) and SymPy, NOT by copying the Lean proof.
 
-Run (from the line-17 folder):
-  .venv/bin/python -I qei_checks.py > qei_checks.run.log
+Run (from the directory that contains this script):
+  python3 -I qei_checks.py > qei_checks.run.log
 Writes qei_checks.json; every entry of "checks" must be True.
 
 Lean statement  <->  check below
@@ -10,13 +10,13 @@ Lean statement  <->  check below
   CCRModes.mul_eq_nord_add     C2   O_u O_v = :O_u O_v: + (sum_k x_k y'_k) 1
   CCRModes.nord_comm           C3   :O_u O_v: = :O_v O_u:
   CCRModes.state_nord_ge       C4   omega(:O* O:) + sum |y|^2 >= 0 (random states)  and C5 (sharp)
-  CCRModes.nord_even_of_star   C6   O_{-xi} = (O_xi)* for the box form of DISENO E2 (window gA)
+  CCRModes.nord_even_of_star   C6   O_{-xi} = (O_xi)* for the box form (window gA)
   fold_half_line               C7   symbolic example
   comm_pow_of_ccr              C8   a b^{n+1} - b^{n+1} a = (n+1) b^n  (a = d/dz, b = z)
   no_bounded_ccr               C9   tr[A,B] = 0 for matrices; truncated [a,a^dagger] != 1
   Fock.annih_creat_comm etc.   C10  Fock matrices: CCR, adjointness, vacuum values
 
-Milestone M2 (QEI_Fourier.lean, QEI_M2.lean)  <->  checks D1..D14 (numpy grids + SymPy; the
+Part 2 (QEI_Fourier.lean, QEI_M2.lean)  <->  checks D1..D14 (numpy grids + SymPy; the
 window gA = (1 + t/2) e^{-t^2/2} is real, NOT even and changes sign, to catch sign/conjugation
 errors that an even Gaussian would hide).  Convention of Mathlib: Fg(xi) = int e^{-2 pi i t xi} g.
   integral_conj_fourier_shift      D1   int conj Fg(a-xi) Fg(b-xi) dxi = F(g^2)(b-a)
@@ -24,7 +24,7 @@ errors that an even Gaussian would hide).  Convention of Mathlib: Fg(xi) = int e
   integral_Ioi_Ioi_pow             D3   int_0^inf int_0^inf k^n phi(k+xi) = 1/(n+1) int_0^inf u^{n+1} phi, n=1,3
   two_integral_vacC / vacC3        D4   2 int_0^inf vacC = (1/4pi) int|g'|^2 ; 2 int vacC3 = (1/16pi^2) int|g''|^2,
                                         AND equal to the SOURCE formulas bound.tex:447 and :489 (omega-convention).
-                                        NOTE (audit r1, finding 9): FE98 assume the sampling function f EVEN
+                                        NOTE: FE98 assume the sampling function f EVEN
                                         (bound.tex:214-216); gA is NOT even and Lean does not assume parity (only
                                         g real, as in Fewster 2012, AEI2012:1225-1288).  D4 therefore evaluates the
                                         FE98 FORMULA outside FE98's parity hypothesis: it checks the constant, not
@@ -41,60 +41,60 @@ errors that an even Gaussian would hide).  Convention of Mathlib: Fg(xi) = int e
   constants for concrete windows   D12  Gaussian and Lorentzian: FE, Flanagan, Ford-Roman, 3+1, box correction
   flanagan_integrand               D13  (f')^2/f = 4 g'^2 with f = g^2 ; Flanagan/FE = 2/3 for every window
   qei_box_1p1 vs exact minimum     D14  Bogoliubov minimum over ALL states of the box H_g >= proven bound.
-                                        NOTE (audit r2, R2-6): D14 READS the infimum from comprobaciones/
+                                        NOTE: D14 READS the infimum from comprobaciones/
                                         diseno_m1m2.json (computed there by Bogoliubov diagonalisation); it does
                                         not recompute it here.
 
-Milestone M3 (QEI_M3.lean, audit round 1)  <->  checks D15..D17
+Part 3 (QEI_M3.lean)  <->  checks D15..D17
   box_cnumber_ge                   D15  2 int boxC >= FE - (2pi/L) int u|Fg|^2 - 2pi int_{(N+1)/L}^inf u^2|Fg|^2
   two_integral_boxC_tendsto        D16  N = floor(L^2): 2 int boxC(L, N) -> FE, squeezed between the two Lean bounds
   box_energy_neg (+ _eventually)   D17  squeezed Fock state (|0> + c sqrt2 |2_{+1}>)/sqrt r, modes n = +-1, explicit
                                         Fock matrices and t-quadrature of int g^2 <:T00:> : matches the closed form
                                         K(-4 + 8 s G) of the Lean proof, Re E < 0, and Re E >= qei_box_1p1's bound.
-                                        NOTE (audit r2, R2-6): D17 is independent of the Lean PROOF (Fock matrices,
+                                        NOTE: D17 is independent of the Lean PROOF (Fock matrices,
                                         t-quadrature) but uses the SAME mode amplitudes p_t, p_x, i.e. the same
                                         convention as boxP.  The independent anchor of that normalisation is
                                         "int_0^L :T00: dx = sum w a^dagger a" in comprobaciones/diseno_m1m2.py.
-                                        R2-4: E is 10 % of the Lean bound (|E| = O(1/L^2), bound O(1)): content,
+                                        E is 10 % of the Lean bound (|E| = O(1/L^2), bound O(1)): content,
                                         not near-saturation.
 
-Audit round 2 (QEI_M3.lean section 3, R2-3; Fewster's request)  <->  checks D18, D18b, D19
+Cylinder bounds (QEI_M3.lean section 3)  <->  checks D18, D18b, D19
   (numerical, vs literature)       D18  Fewster-Teo 1999 cylinder bound WITHOUT the floor approximation (full
                                         mode sum, any f >= 0; formula QIc, fuentes/fewster-teo-1999/QI.tex:286-290),
                                         computed in FT's own convention with explicit modes, lies between the Lean
                                         bounds FE -+ (2pi/L) int u|Fg|^2 for L = 0.5..100 and equals 2 int boxC
                                         (N = inf).  Shows the real size of the box correction (O(1/L^2), Lean's is
-                                        O(1/L)).  NOTE (audit r3, R3-1): this is FT99's BOUND, not the minimum of
+                                        O(1/L)).  NOTE: this is FT99's BOUND, not the minimum of
                                         the energy over states (the true infimum is smaller still: E8 / D14).
   (analytic anchor)                D18b FT99 mode sum for FT's own sample = Ford-Roman 1995 cylinder bound.
-  (analytic + mpmath, audit r3)    D18c R3-2: the real box correction is the CASIMIR energy:
+  (analytic + mpmath)             D18c the real box correction is the CASIMIR energy:
                                         2 int boxC(N = inf) - FE = -(pi/6L^2) int g^2 + o(1/L^2)
                                         (Euler-Maclaurin; for real Schwartz g the remainder is smaller than any
                                         power of 1/L).  mpmath (30 digits, closed-form / quad tails, NOT the D18
                                         grids) for gG and gP, plus the FR95 cylinder bound expanded in 1/L.
   box_all_modes_sqz                D19  squeezed state with 4 modes (n = +-1, +-2): E_1 = E_2 = closed form, with the
                                         FULL two-point matrices <a_j a_k>, <a_j^dagger a_k>, <a_j^dagger a_k^dagger>
-                                        (j != k included, audit r3, R3-4), cross-checked pointwise in t against
+                                        (j != k included), cross-checked pointwise in t against
                                         <psi|X^2|psi> - <0|X^2|0>; control: a two-mode state where j != k matters.
 
-Extension E1 (DISENO-EXT.md: QEI_CFT.lean, QEI_Schwarz.lean)  <->  checks E1-1..E1-9
+Extension E1 (QEI_CFT.lean, QEI_Schwarz.lean)  <->  checks E1-1..E1-9
   boxEnergyK_eq_sum, boxEnergyK_sqz  E1-1 K = 2 bosons, Fock matrices, pointwise anchor <psi|X^2|psi> - <0|X^2|0>:
                                         additivity; one boson squeezed = D17 closed form; X7 control (shared
-                                        amplitudes measure another quantity).  = Y2 of DISENO-EXT.md.
+                                        amplitudes measure another quantity).  = Y2 of the design notes.
   energy_multi_eq_sum              E1-2 Lean's mode-sum formula with block amplitudes and ALL cross-boson two-point
                                         entries = pointwise anchor (T00 and T_uu).
   chiralP_*, chiral_cnumber_eq     E1-3 p_u = (p_t - p_x)/sqrt2; 0 on left movers; null c-number = boxC/2.
   nullEnergyK_sqz, *_K bounds      E1-4 null energy of the squeezed right mover = T00 energy < 0; both K-bounds hold.
-                                        = Y1 of DISENO-EXT.md (with the K-boson field).
+                                        = Y1 of the design notes (with the K-boson field).
   fh_const_fourier, fe_chiral_*    E1-5 constants in Mathlib's Fourier convention.
   schwarzian_reparam               E1-6 SymPy, generic k.
   regK_* (FH Lemma 4.2, X6b)       E1-7 mpmath with the explicit bump exp(1 - 1/(1 - v^2)): splice, FH's form of H,
                                         pointwise derivative bound, D_eps <= |supp g|, int k'^2 -> int g'^2.
   CFTQEIHyp.coherent, *_neg        E1-8 coherent witness E(beta^2) < 0 and >= the FH bound (= Y4); ground-state identity.
   qei_fh_attained, *_nonconst      E1-9 int k k'' = -int k'^2 for the regularised window; k not constant.
-  (Y3, the DSNEC, belongs to milestone E2.)
+  (Y3, the DSNEC, belongs to E2.)
 
-Extension E2 (DISENO-EXT.md: QEI_Null.lean)  <->  checks E2-1..E2-7
+Extension E2 (QEI_Null.lean)  <->  checks E2-1..E2-7
   boxMode_hasDerivAt_u/v, *_eq, nullP*  E2-1 mpmath numerical derivative of u_n(t,x) along (t+s/2, x-+s/2) at general
                                         points = p_{u,v} x phase; right movers depend on u, left on v; weights.
   boxEnergy_eq_null_add, qei_*_box     E2-2 random 4-mode state, pointwise anchor ||X psi||^2 - ||X 0||^2: E00 = E_uu + E_vv;
@@ -104,6 +104,10 @@ Extension E2 (DISENO-EXT.md: QEI_Null.lean)  <->  checks E2-1..E2-7
   null(V)_cnumber_eq, qei_half_box     E2-5 c-numbers = boxC/2; half box bound for 4 L x 3 N.
   QEIHyp.nullSharp, *_of_interface     E2-6 int_R -vacC(|xi|)/2 = -(1/8pi) int g'^2 by direct quadrature.
   dsnecEnergy_eq, dsnec_box_1p1        E2-7 = Y3: 2D (u,v) quadrature with the field at (t,x) = ((u+v)/2,(v-u)/2).
+  nullRayEnergy_eq                     E2-8 T_uu along the null rays v = v0 (pointwise Fock anchor).
+  nullRayEnergyV_eq, qei_nullRay(V)_*  E2-9 T_vv along the null rays u = u0; both families >= the null bound.
+Optimality of qei_fh_window for C_c^infty windows (QEI_Schwarz.lean section 11)  <->  check E1-15
+  exists_cft_window_below, *_optimal   E1-15 g = C(v/l) k: int g'^2 = int k'^2 + (int C'^2)/l, E(g^2) fixed, c_eff -> 1.
 """
 import hashlib
 import json
@@ -234,7 +238,7 @@ x_k = lambda s: p * Fg(nu - s)                      # x_k(xi) = p_k Fg(nu_k - xi
 y_k = lambda s: sp.conjugate(p) * Fg(-nu - s)       # y_k(xi) = conj p_k Fg(-nu_k - xi)
 d1 = sp.simplify(sp.expand_complex(x_k(-xi) - sp.conjugate(y_k(xi))))
 d2 = sp.simplify(sp.expand_complex(y_k(-xi) - sp.conjugate(x_k(xi))))
-chk("C6 hO for the box form (DISENO E2, window gA): x(-xi) = conj y(xi), y(-xi) = conj x(xi)",
+chk("C6 hO for the box form (window gA): x(-xi) = conj y(xi), y(-xi) = conj x(xi)",
     d1 == 0 and d2 == 0)
 # and the hypothesis is not automatic: it FAILS for a complex window (sanity of the check)
 gC = (1 + sp.I * t / 2) * sp.exp(-t**2 / 2)
@@ -499,7 +503,7 @@ chk("D13 flanagan_integrand: (f')^2/f = 4 g'^2 (f = g^2); Flanagan/FE = 2/3 for 
     ok13, str(ratio))
 
 # D14 the proven box bound vs the exact minimum over ALL states (Bogoliubov, comprobaciones/diseno_m1m2.json)
-# (R2-6) The infimum is READ from diseno_m1m2.json, not recomputed here.
+# The infimum is READ from diseno_m1m2.json, not recomputed here.
 dj = json.loads((HERE / "comprobaciones" / "diseno_m1m2.json").read_text())
 bog = dj["values"]["exact infimum >= proven bound, box L=10, 40 modes (gA)"]
 lean_bound_L10 = -(FE1 + 2 * np.pi / 10.0 * mom1)     # right side of qei_box_1p1 for gA, L = 10
@@ -508,7 +512,7 @@ chk("D14 qei_box_1p1 is respected by the exact infimum over all states (gA, L=10
 values["M2 numbers"] = {"FE1 (1/4pi) int gA'^2": FE1, "FE3 (1/16pi^2) int gA''^2": FE3,
                         "int_0^inf u |FgA|^2": float(mom1), "D10 rows [L, N, 2 int boxC, bound]": rows}
 
-# ================================================================== MILESTONE M3 (audit round 1)
+# ================================================================== PART 3 (QEI_M3)
 # D15 box_cnumber_ge: lower bound with the cut-off tail
 mom2 = trap(Ufine**2 * phiU, Ufine)
 u2phi = Ufine**2 * phiU
@@ -541,7 +545,7 @@ chk("D16 two_integral_boxC_tendsto: N = floor(L^2), [lower, 2 int boxC, upper]/F
     ok16, rows16)
 
 # D17 box_energy_neg: an explicit Fock state with E < 0 (independent Fock-matrix computation)
-# (R2-6) Independent of the Lean proof, but uses the SAME amplitudes p_t, p_x (convention of boxP); the
+# Independent of the Lean proof, but uses the SAME amplitudes p_t, p_x (convention of boxP); the
 # independent anchor of that normalisation is int_0^L :T00: dx = sum w a^dagger a (comprobaciones/diseno_m1m2.py).
 L17 = 10.0
 nu17 = 1.0 / L17
@@ -586,11 +590,11 @@ chk("D17 box_energy_neg: squeezed Fock state (gA, L=10, modes n=+-1): E (t-quadr
 values["M3 numbers"] = {"D17 E": float(E17.real), "D17 closed form": float(closed.real),
                         "D17 Lean bound (L=10)": float(lean_bound_L17), "D17 s": s17, "D17 |F(g^2)(2/L)|": abs(F17)}
 
-values["M3 numbers"]["D17 E / Lean bound (audit r2, R2-4)"] = float(E17.real / lean_bound_L17)
+values["M3 numbers"]["D17 E / Lean bound"] = float(E17.real / lean_bound_L17)
 
-# ================================================================== audit round 2
+# ================================================================== cylinder bounds (QEI_M3 section 3)
 # D18 Fewster-Teo 1999 (gr-qc/9812032), their mode-sum BOUND on the cylinder of circumference L, computed
-# WITHOUT the floor approximation (all modes n != 0, static observer), vs the Lean bounds.  (Audit r3, R3-1:
+# WITHOUT the floor approximation (all modes n != 0, static observer), vs the Lean bounds.  (Note:
 # this is FT99's bound, NOT the minimum of the energy over states; the true infimum is smaller still, E8/D14.)
 # Source formula (QIc),
 # fuentes/fewster-teo-1999/QI.tex:286-290:
@@ -674,14 +678,14 @@ ok18b &= sp.simplify(sp.limit(closed_FT, Ls, sp.oo) - FE_T) == 0 and sp.simplify
 chk("D18b FT99 mode sum for FT's own sample = (pi/2L^2)/sinh^2(2 pi t0/L) = Ford-Roman 1995 cylinder bound; "
     "L -> inf gives FE = 1/(8 pi t0^2)", ok18b, str(FE_T))
 
-# D18c (audit r3, R3-2) the real box correction is the CASIMIR energy density -pi/(6L^2) times int g^2.
+# D18c the real box correction is the CASIMIR energy density -pi/(6L^2) times int g^2.
 # Derivation (Mathlib convention, phi = |Fg|^2, T(u) = int_u^inf phi, F(u) = 4 pi u T(u)):
 #   2 int_0^inf boxC (N = inf) = (1/L) sum_{m>=1} F(m/L)       (E6 / D9, m = |n|)
 #   Euler-Maclaurin at u = 0 (F(0) = 0):  = int_0^inf F - (B_2/2!) F'(0)/L^2 + sum_k (B_2k/(2k)!) F^(2k-1)(0)/L^2k
 #   int_0^inf F = 2 pi int_0^inf u^2 phi = FE ; F'(0) = 4 pi T(0) = 2 pi int g^2 (Plancherel, phi even);
 #   for real g, phi is even, so F^(2k-1)(0) = 4 pi (2k-1) T^(2k-2)(0) = -4 pi (2k-1) phi^(2k-3)(0) = 0 for k >= 2.
 #   => 2 int boxC(N = inf) - FE = -(pi/6L^2) int g^2 + (remainder smaller than any power of 1/L).
-# Per period x = uL = n + f: floor(x)(floor(x)+1) - x^2 = n(1-2f) - f^2 has MEAN -1/3 (R3-3); its effective
+# Per period x = uL = n + f: floor(x)(floor(x)+1) - x^2 = n(1-2f) - f^2 has MEAN -1/3; its effective
 # weight at order 1/L^2 is -1/6 because the sawtooth n(1-2f) = x(1-2f) - f + 2f^2 contributes +1/6.
 # Numerics: mpmath, 30 digits, tails in closed form (gG: pi^{3/2} erfc) or mp.quad (gP), NOT the D18 grids.
 import mpmath as mp
@@ -727,7 +731,7 @@ rows18c["FR95 cylinder bound, large L"] = str(ser)
 # Same window as E8 / D14 (gA, L = 10; gA changes sign, so this is the mode-sum formula with g in place of
 # f^{1/2}, i.e. 2 int boxC with N = inf): it equals FE - (pi/6L^2) int g^2 AND the 40-mode c-number that
 # comprobaciones/diseno_m1m2.json uses as "proven_bound" next to the Bogoliubov infimum.  Hence, with ONE window:
-# true minimum / full mode-sum bound / Lean bound = -0.0542 / -0.0865 / -0.1595 (R3-1).
+# true minimum / full mode-sum bound / Lean bound = -0.0542 / -0.0865 / -0.1595.
 ghA = sp.integrate(gA_s * sp.exp(-sp.I * wS * tS), (tS, -sp.oo, sp.oo), conds="none")
 ghA2 = sp.lambdify(wS, sp.simplify(sp.expand_complex(ghA * sp.conjugate(ghA))), "mpmath")
 LA = 10
@@ -743,13 +747,13 @@ rows18c["gA, L=10 (same window as E8/D14)"] = {
     "infimum / full mode-sum bound": round(bogA["inf_over_states"] / -float(BA), 4),
     "infimum / Lean bound": round(bogA["inf_over_states"] / float(lean_bound_L10), 4),
     "full mode-sum bound / Lean bound": round(-float(BA) / float(lean_bound_L10), 4)}
-chk("D18c (R3-2) Casimir: 2 int boxC(N=inf) - FE = -(pi/6L^2) int g^2 + o(1/L^2) (gG, gP; mpmath 30 digits, "
+chk("D18c Casimir: 2 int boxC(N=inf) - FE = -(pi/6L^2) int g^2 + o(1/L^2) (gG, gP; mpmath 30 digits, "
     "residual < 1e-8 at L = 20, 40; gA L=10 = 40-mode c-number of E8; FR95 cylinder bound = 1/(8 pi tau0^2) - pi/(6L^2) + O(L^-4))",
     okc, rows18c)
 values["D18c Casimir correction"] = rows18c
 
 # D19 box_all_modes_sqz: with MORE modes (n = +-1, +-2) the squeezed state of n = +1 has the same E.
-# Audit r3, R3-4: sum the FULL two-point matrices (j != k included), computed from Fock matrices, so that the
+# Sum the FULL two-point matrices (j != k included), computed from Fock matrices, so that the
 # check can fail where sqz_pair_offdiag matters.  Occupation cut 4 per mode (the state lives in occupation <= 2
 # of n = +1; X psi reaches 3), 4 modes -> dimension 256.
 #   :X_Q(t)^2: = sum_{j,k} [ p_j p_k e^{-i(w_j+w_k)t} a_j a_k + conj(p_j) p_k e^{i(w_j-w_k)t} a_j^dag a_k
@@ -830,12 +834,12 @@ ptC = max(abs(nordX2(tpC, [0, 1, 2, 3], t_)[0] - X2_direct(psiC, [0, 1, 2, 3], t
 ok19 = (abs(E19[1] - E19[2]) < 1e-14 and abs(E19[2] - closed) < 1e-10 and offdiag19 < 1e-15
         and pt19 < 1e-13 and ptC < 1e-13 and abs(EC_full - EC_diag) > 1e-3 * abs(EC_full))
 chk("D19 box_all_modes_sqz: squeezed state of n=+1 in a 4-mode Fock model (n = +-1, +-2), FULL two-point matrices "
-    "(j != k included, R3-4): off-diagonal entries 0, E_1 = E_2 = closed form; pointwise = <psi|X^2|psi> - <0|X^2|0>; "
+    "(j != k included): off-diagonal entries 0, E_1 = E_2 = closed form; pointwise = <psi|X^2|psi> - <0|X^2|0>; "
     "control state where j != k changes E", ok19,
     f"E_1 = {E19[1].real:.6e}, E_2 = {E19[2].real:.6e}, closed {closed.real:.6e}, max|offdiag| {offdiag19:.1e}, "
     f"pointwise {pt19:.1e}; control E full {EC_full.real:.6e} vs diagonal-only {EC_diag.real:.6e}")
 
-# ================================================================== EXTENSION E1 (DISENO-EXT.md; QEI_CFT, QEI_Schwarz)
+# ================================================================== EXTENSION E1 (QEI_CFT, QEI_Schwarz)
 # Independent re-derivations: Fock matrices with the pointwise anchor <psi|X^2|psi> - <0|X^2|0> (no normal-ordering
 # formula, no Lean mode sums), SymPy for the Schwarzian, mpmath (30 digits) quadrature for the FH regularisation with
 # an EXPLICIT bump exp(1 - 1/(1-v^2)) (Lean's bump is abstract: Mathlib's exists_contDiff_tsupport_subset).
@@ -1004,8 +1008,8 @@ ok9 = abs(att) < mp.mpf(10) ** -8 and abs(kk9(0) ** 2 - 2) < mp.mpf(10) ** -25 a
 chk("E1-9 qei_fh_attained / exists_admissible_nonconst: int k k'' + int k'^2 = 0 for k = regK(bump, 1, 4) "
     "(EXPLICIT plateau, not Lean's `bump := exists_bump.choose`); k(0)^2 = 2, k(10)^2 = 1", ok9,
     f"int k k'' + int k'^2 = {float(att):.1e}")
-# ---- audit-ext r1 (H1, H2, H3): independent numerics for the corrected E1b
-# E1-10 (H2) phi = 1 + beta is NOT admissible (splice integral != 0), and the NEW witness exists_cft_interface_neg:
+# ---- independent numerics for the regularised windows (E1b)
+# E1-10 phi = 1 + beta is NOT admissible (splice integral != 0), and the NEW witness exists_cft_interface_neg:
 #       phi = k = regK(plateau, 1, 4) admissible, g = chi k with chi a smooth step = 1 on [-2, 6] (supp k' in [-1, 5]),
 #       E(g^2) = (1/12pi) int g^2 k''/k over the WHOLE support of g = -(1/12pi) int k'^2 < 0 (c = 1)
 spl_bad = mp.quad(lambda v: (1 + beta(v)) ** -2 - 1, [-1, 0, 1])
@@ -1019,12 +1023,12 @@ Ek1 = mp.quad(lambda v: k9_1(v) ** 2, seg) / (12 * mp.pi)
 spl_k = mp.quad(lambda v: W9(v) - 1, [-1, 0, 1, nsh - 1, nsh, nsh + 1])
 mp.mp.dps = 30
 ok10 = spl_bad < -mp.mpf("0.1") and abs(spl_k) < mp.mpf(10) ** -15 and Eg < 0 and abs(Eg + Ek1) < mp.mpf(10) ** -8
-chk("E1-10 (audit-ext H2) phi = 1 + b is NOT admissible: int((1+b)^-2 - 1) < 0; k = regK(plateau, 1, 4) IS "
+chk("E1-10 phi = 1 + b is NOT admissible: int((1+b)^-2 - 1) < 0; k = regK(plateau, 1, 4) IS "
     "(splice 0); exists_cft_interface_neg: E(g^2) = (1/12pi) int (chi k)^2 k''/k = -(1/12pi) int k'^2 < 0 (c = 1, "
     "chi explicit smooth step = 1 on [-2, 6])", ok10,
     {"int((1+b)^-2 - 1)": float(spl_bad), "splice of k": float(spl_k), "E(g^2)": float(Eg),
      "-(1/12pi) int k'^2": float(-Ek1)})
-# E1-11 (H1) the auditor's counterexample and the two theorems that replace H_lineal / H_decay on all windows:
+# E1-11 the counterexample and the two theorems that replace H_lineal / H_decay on all windows:
 #   T = (1+v^2)^-1 in L^1 with int T = pi; F = 1 + v^2: int_{-R}^{R} F T = 2R (not integrable -> Bochner 0);
 #   G = -(1+v^2) + 1: int_{-R}^{R} G T = -2R + 2 atan R (not integrable -> 0); F + G = 1: int T = pi != 0 + 0.
 #   physE_decay: int beta(v - n) T(v) dv -> 0, ~ (int beta)/n^2.
@@ -1035,26 +1039,26 @@ dec = [mp.quad(lambda v: beta(v - n) / (1 + v ** 2), [n - 1, n, n + 1]) for n in
 ok11 = (abs(intT - mp.pi) < mp.mpf(10) ** -25 and partF == [20.0, 200.0, 2000.0]
         and all(abs(partG[i] - (-2 * R + 2 * float(mp.atan(R)))) < 1e-9 for i, R in enumerate((10, 100, 1000)))
         and dec[0] > dec[1] > dec[2] > 0 and abs(dec[2] * 1000 ** 2 / Ib - 1) < 1e-2)
-chk("E1-11 (audit-ext H1) physE_not_lineal_all: int (1+v^2)^-1 = pi, int_{-R}^{R} F T = 2R and G T = -2R + 2atan R "
+chk("E1-11 physE_not_lineal_all: int (1+v^2)^-1 = pi, int_{-R}^{R} F T = 2R and G T = -2R + 2atan R "
     "diverge (Bochner gives 0 + 0 != pi); physE_decay: int b(v-n)/(1+v^2) -> 0 like (int b)/n^2", ok11,
     {"int T": float(intT), "partial F T (R=10,100,1000)": partF, "partial G T": partG,
      "decay n=10,100,1000": [float(d) for d in dec]})
-# E1-12 (H3) gap between the Fewster-Eveson-type constant and FH (qei_fh_gap_fe): (1/8pi)/(1/12pi) = 3/2 exactly,
+# E1-12 gap between the Fewster-Eveson-type constant and FH (qei_fh_gap_fe): (1/8pi)/(1/12pi) = 3/2 exactly,
 #   and on the window gA: -(1/8pi) int g'^2 < -(1/12pi) int g'^2 (numbers from the same int g'^2 as E1-5)
 ratio = sp.nsimplify((1 / (8 * sp.pi)) / (1 / (12 * sp.pi)))
 fe8, fh12 = float(I_d1 / (8 * sp.pi)), float(I_d1 / (12 * sp.pi))
-chk("E1-12 (audit-ext H3) qei_fh_gap_fe: (1/8pi)/(1/12pi) = 3/2 (SymPy) and -(1/8pi) int gA'^2 < -(1/12pi) int gA'^2: "
+chk("E1-12 qei_fh_gap_fe: (1/8pi)/(1/12pi) = 3/2 (SymPy) and -(1/8pi) int gA'^2 < -(1/12pi) int gA'^2: "
     "the nullSharp value is below FH's sharp infimum", ratio == sp.Rational(3, 2) and -fe8 < -fh12,
     {"ratio": str(ratio), "-(1/8pi) int g'^2": -fe8, "-(1/12pi) int g'^2": -fh12})
 
-# ---- audit-ext r2 (R2-1, R2-4)
-# E1-13 (R2-1) the base's T_uu has central charge c = 1 in FH's convention (bridge between nullSharp, -1/8pi, and
+# ---- the normalisation c = 1 and the CFT density
+# E1-13 the base's T_uu has central charge c = 1 in FH's convention (bridge between nullSharp, -1/8pi, and
 #   qei_fh_gap_fe at c = 1).  Independent of Lean: (i) the null weight |p_u|^2 = pi n / L^2 is READ from the statement
 #   of `null_weight` in QEI_Null.lean; with omega = 2 pi n / L the continuum limit sum_n -> (L/2pi) int dk gives the
 #   weight k/(4pi), and int_0^oo k/(4pi) e^{-ik(D - i eps)} dk = -1/(4pi (D - i eps)^2) (vacuum two-point function of
 #   X_u); (ii) point splitting in the reparametrised vacuum, V'(u)V'(u')/(V(u)-V(u'))^2 - 1/(u-u')^2 -> {V,u}/6 (generic
 #   Taylor coefficients); (iii) hence <T_uu> = -(1/4pi){V,u}/6 = -(1/24pi){V,u}, which is FH's law -(c/24pi){V,u}
-#   (FH:527-531; Lean's H_transform uses c/(24pi)) with c = 1.  (Check suggested by the audit-ext r2 referee.)
+#   (FH:527-531; Lean's H_transform uses c/(24pi)) with c = 1.
 nw_src = (HERE / "QEI_Null.lean").read_text()
 nw_ok = "else π * ((i.1 : ℝ) + 1) / L ^ 2" in nw_src
 kq, Lq, nq, epsq = sp.symbols('k L n epsilon', positive=True)
@@ -1069,11 +1073,11 @@ lim13 = sp.limit(b1q * Vp / dV ** 2 - 1 / hq ** 2, hq, 0)
 schw = b3q / b1q - sp.Rational(3, 2) * (b2q / b1q) ** 2
 split_ok = sp.simplify(lim13 - schw / 6) == 0
 coef = sp.nsimplify(sp.Rational(-1, 1) / (4 * sp.pi) / 6 / (-1 / (24 * sp.pi)))   # = c
-chk("E1-13 (audit-ext R2-1) the base's T_uu has c = 1 in FH's convention: weight pi n/L^2 read from null_weight -> "
+chk("E1-13 the base's T_uu has c = 1 in FH's convention: weight pi n/L^2 read from null_weight -> "
     "k/(4pi) dk; two-point -1/(4pi (D - i0)^2); point splitting -> {V,u}/6; <T_uu> = -(1/24pi){V,u} = FH with c = 1",
     nw_ok and w13 == kq / (4 * sp.pi) and two_pt_ok and split_ok and coef == 1,
     {"continuum weight": str(w13), "two-point": str(two_pt), "c": str(coef)})
-# E1-14 (R2-4) coherentE_eq_physE / exists_cft_density_neg: the density T = (1/12pi) k''/k of the admissible k of
+# E1-14 coherentE_eq_physE / exists_cft_density_neg: the density T = (1/12pi) k''/k of the admissible k of
 #   E1-9/E1-10 (c = 1) vanishes outside [-1, 5] (supp k'), is integrable (int |T| finite), and int (chi k)^2 T computed
 #   as physE (product of the window with the DENSITY, a different integrand from E1-10's (1/12pi) * int (chi k)^2 k''/k)
 #   equals -(1/12pi) int k'^2 < 0.  Also physE is linear on two bounded windows (g^2 and the plateau eta(. - 1/2), which overlaps supp T).
@@ -1088,12 +1092,12 @@ lin_rhs = physEg + mp.mpf('0.3') * mp.quad(lambda v: eta2(v) * Tden(v), seg10)
 mp.mp.dps = 30
 ok14 = (outside < mp.mpf(10) ** -12 and intAbsT < 10 and physEg < 0 and abs(physEg + Ek1) < mp.mpf(10) ** -8
         and abs(lin_lhs - lin_rhs) < mp.mpf(10) ** -10)
-chk("E1-14 (audit-ext R2-4) coherentE_eq_physE / exists_cft_density_neg: T = (1/12pi) k''/k is 0 outside supp k', "
+chk("E1-14 coherentE_eq_physE / exists_cft_density_neg: T = (1/12pi) k''/k is 0 outside supp k', "
     "int |T| < oo, physE T (g^2) = -(1/12pi) int k'^2 < 0, physE linear on bounded windows", ok14,
     {"max |T| outside [-1,5]": float(outside), "int |T|": float(intAbsT), "physE T (g^2)": float(physEg),
      "-(1/12pi) int k'^2": float(-Ek1), "linearity defect": float(abs(lin_lhs - lin_rhs))})
 
-# ================================================================== EXTENSION E2 (DISENO-EXT.md; QEI_Null)
+# ================================================================== EXTENSION E2 (QEI_Null)
 # Independent re-derivations, NOT copies of the Lean proofs:
 #  * the mode functions u_n(t,x) = (2Lw)^{-1/2} e^{-iwt+ikx} differentiated NUMERICALLY (mpmath) at general points;
 #  * energies from the pointwise anchor <psi|X(t,x)^2|psi> - <0|X(t,x)^2|0> = ||X psi||^2 - ||X 0||^2 (X Hermitian),
@@ -1234,7 +1238,7 @@ ok27 &= rows7["squeezed +1"][0] < 0 and abs(rows7["squeezed -1"][0]) < 1e-14
 chk("E2-7 (Y3) dsnecEnergy_eq / dsnec_box_1p1 / exists_dsnec_state_neg / fieldFormAt_null: 2D (u,v) quadrature of "
     "a(v)^2 g(u)^2 <:T_uu(t,x):> = (int a^2) E_uu; independent of v; >= (int a^2) x null bound; < 0 for the squeezed "
     "right mover, 0 for the squeezed left mover", ok27, {"[D, (int a^2) E_uu, (int a^2) bound]": rows7})
-# E2-8 (audit-ext H5) nullRayEnergy_eq: the average of <:T_uu:> along the null ray v = v0 with affine parameter u
+# E2-8 nullRayEnergy_eq: the average of <:T_uu:> along the null ray v = v0 with affine parameter u
 #   (field at (t, x) = ((u+v0)/2, (v0-u)/2)) equals E_uu along x = 0, for several v0 and two states
 ok28, rows28 = True, {}
 for nm_, ps_ in (("random", psiRand), ("squeezed +1", psSR)):
@@ -1242,8 +1246,52 @@ for nm_, ps_ in (("random", psiRand), ("squeezed +1", psSR)):
     rays = [float(simpson(gA_n(UV) ** 2 * loc(ps_, AMP_U, (UV + v0) / 2, (v0 - UV) / 2), UV)) for v0 in (-5.0, 0.0, 2.5, 8.0)]
     ok28 &= max(abs(r - E0) for r in rays) < 1e-12
     rows28[nm_] = [float(E0)] + rays
-chk("E2-8 (audit-ext H5) nullRayEnergy_eq: int g(u)^2 <:T_uu((u+v0)/2, (v0-u)/2):> du = E_uu for v0 = -5, 0, 2.5, 8 "
+chk("E2-8 nullRayEnergy_eq: int g(u)^2 <:T_uu((u+v0)/2, (v0-u)/2):> du = E_uu for v0 = -5, 0, 2.5, 8 "
     "(pointwise Fock anchor, random and squeezed states)", ok28, {"[E_uu, rays v0=-5,0,2.5,8]": rows28})
+# E2-9 nullRayEnergyV_eq / qei_nullRayV_box_1p1: the OTHER family of null rays.  The average of <:T_vv:> along
+#   u = u0 with affine parameter v (field at (t, x) = ((u0+v)/2, (v-u0)/2), amplitudes p_v) equals E_vv along x = 0,
+#   for several u0 and three states, and respects the null bound; < 0 for the squeezed LEFT mover.  Also E2-8's rays
+#   (T_uu, v = v0) against the same bound (qei_nullRay_box_1p1).
+ok29, rows29 = True, {}
+for nm_, ps_ in (("random", psiRand), ("squeezed -1", psSL), ("squeezed +1", psSR)):
+    E0 = simpson(gA_n(UV) ** 2 * loc(ps_, AMP_V, UV, 0 * UV), UV)
+    rays = [float(simpson(gA_n(UV) ** 2 * loc(ps_, AMP_V, (u0 + UV) / 2, (UV - u0) / 2), UV)) for u0 in (-6.0, 0.0, 1.5, 7.0)]
+    raysU = [float(simpson(gA_n(UV) ** 2 * loc(ps_, AMP_U, (UV + v0) / 2, (v0 - UV) / 2), UV)) for v0 in (-6.0, 1.5)]
+    ok29 &= max(abs(r - E0) for r in rays) < 1e-12 and min(rays + raysU) >= bnd_null
+    rows29[nm_] = [float(E0)] + rays
+ok29 &= rows29["squeezed -1"][0] < 0 and abs(rows29["squeezed -1"][0] - closed.real) < 1e-12 and abs(rows29["squeezed +1"][0]) < 1e-14
+chk("E2-9 nullRayEnergyV_eq / qei_nullRayV_box_1p1 / qei_nullRay_box_1p1: int g(v)^2 <:T_vv((u0+v)/2, (v-u0)/2):> dv "
+    "= E_vv for u0 = -6, 0, 1.5, 7 (pointwise Fock anchor); every ray (both families) >= null bound; squeezed left mover: "
+    "E_vv = sqzEnergy < 0, squeezed right mover: E_vv = 0", ok29,
+    {"[E_vv, rays u0=-6,0,1.5,7]": rows29, "null bound": float(bnd_null)})
+# E1-15 exists_cft_window_below / qei_fh_window_optimal / integral_deriv_winCutoff_scaled_sq, c = 1:
+#   k = regK(plateau, 1, 4) of E1-9 (kappa = 1, k' supported in [-1, 5]), an EXPLICIT smooth cut-off C = 1 on [-1, 1],
+#   0 outside (-2, 2) (Lean's winCutoff is a ContDiffBump with the same radii, not computable), g = C(./l) k.
+#   Direct quadrature of g'^2 (product rule, no use of the disjoint-support identity) = int k'^2 + kappa^2 (int C'^2)/l;
+#   int C(./l)'^2 = (int C'^2)/l; E(g^2) = (1/12pi) int g^2 k''/k = -(1/12pi) int k'^2 for every l; hence
+#   c_eff(l) = -12 pi E(g^2) / int g'^2 -> 1 from below, and exceeds c' = 0.9, 0.99 for l large enough.
+Cw = lambda x: sstep(x + 2) * sstep(2 - x)
+Cw1 = lambda x: mp.diff(Cw, x) if 1 < abs(x) < 2 else mp.mpf(0)
+mp.mp.dps = 20
+IC1 = mp.quad(lambda x: Cw1(x) ** 2, [-2, -1.5, -1, 1, 1.5, 2])
+Ak = mp.quad(lambda v: k9_1(v) ** 2, seg)
+rows15, ok15 = [], True
+for ell in (8, 16, 64, 256, 1024):
+    gl = lambda v: Cw(v / ell) * kk9(v)
+    gl1 = lambda v: Cw1(v / ell) / ell * kk9(v) + Cw(v / ell) * (k9_1(v) if -1.2 < v < 5.2 else 0)
+    Ig = mp.quad(lambda v: gl1(v) ** 2, [-2 * ell, -1.5 * ell, -ell, -1, 0, 1, nsh - 1, nsh, nsh + 1, ell, 1.5 * ell, 2 * ell])
+    Ichi = mp.quad(lambda v: (Cw1(v / ell) / ell) ** 2, [-2 * ell, -1.5 * ell, -ell, ell, 1.5 * ell, 2 * ell])
+    Egl = mp.quad(lambda v: gl(v) ** 2 * k9_2(v) / kk9(v), seg10) / (12 * mp.pi)
+    ceff = -12 * mp.pi * Egl / Ig
+    ok15 &= (abs(Ig - (Ak + IC1 / ell)) < mp.mpf(10) ** -8 and abs(Ichi - IC1 / ell) < mp.mpf(10) ** -10
+             and abs(Egl + Ak / (12 * mp.pi)) < mp.mpf(10) ** -8 and ceff < 1)
+    rows15.append([ell, float(Ig), float(Ak + IC1 / ell), float(Egl), float(ceff)])
+mp.mp.dps = 30
+ok15 &= all(rows15[i][4] < rows15[i + 1][4] for i in range(len(rows15) - 1)) and rows15[-1][4] > 0.99
+chk("E1-15 exists_cft_window_below / qei_fh_window_optimal: g = C(v/l) k (explicit cut-off, c = 1, kappa = 1): "
+    "int g'^2 = int k'^2 + (int C'^2)/l (direct quadrature), int (C(./l)')^2 = (int C'^2)/l, E(g^2) = -(1/12pi) int k'^2 "
+    "for every l, c_eff = -12pi E/int g'^2 increases to 1 (> 0.99 at l = 1024)", ok15,
+    {"[l, int g'^2, int k'^2 + int C'^2/l, E(g^2), c_eff]": rows15, "int C'^2": float(IC1), "int k'^2": float(Ak)})
 values["E2 numbers"] = {"null bound L=10 (gA)": float(bnd_null), "E_uu squeezed +1": float(uR),
                         "E_uu / null bound": float(uR / bnd_null), "int a^2": float(Ia2)}
 

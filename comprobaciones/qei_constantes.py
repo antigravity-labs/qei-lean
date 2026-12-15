@@ -1,4 +1,4 @@
-"""Independent SymPy re-derivation of every constant quoted in fuentes/ESTRUCTURA-QEI.md.
+"""Independent SymPy re-derivation of every constant of the literature quoted in the author's notes (QEI).
 
 Nothing here is copied from the papers except the *claims* being checked (marked with
 the file:line they come from). Run:

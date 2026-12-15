@@ -1,6 +1,6 @@
 /-
-Line 17-EXT — milestone E1a: central charge c = K realised by K free bosons in the box, 1+1.
-Design: DISENO-EXT.md (§E1, EX6, EX13).  Builds on QEI_M3 (and through it M1, Fourier, M2).
+Quantum energy inequalities (QEI), K bosons: the box bound for K independent free bosons, 1+1 («c = K» is a cited label).
+Builds on QEI_M3 (and through it M1, Fourier, M2).
 Compile ALONE, after QEI_M3:  ./compila.sh QEI_CFT.lean
 
 What is PROVED here (no `sorry`, no new `axiom`/`opaque`/`native_decide`), with NO physical
@@ -8,7 +8,7 @@ hypothesis (only `CCRModes`, `State`, L > 0, g real Schwartz):
 * K independent copies of the box field with BLOCK-DIAGONAL amplitudes (`multiP`, `multiNu`):
   `energy_multi_eq_sum` / `boxEnergyK_eq_sum` — the smeared energy of the K-boson field is the SUM
   of the K one-boson energies, each computed in the restriction of the CCR family to its block
-  (so the encoding measures Σ_j T^(j), not the field Σ_j φ_j: finding X7 of DISENO-EXT.md);
+  (so the encoding measures Σ_j T^(j), not the field Σ_j φ_j; see `multiP`);
   `multi_cnumber` — the c-number is K times the one-boson c-number.
 * **`qei_box_1p1_K`**: ∫ g² ⟨Σ_j :T₀₀^(j):⟩ ≥ −K[(1/4π)∫|g′|² + (2π/L)∫₀^∞ u|𝓕g|²], for every
   N, every CCR realisation of the K·2N modes and every state.
@@ -17,15 +17,15 @@ hypothesis (only `CCRModes`, `State`, L > 0, g real Schwartz):
   `boxMode_hasDerivAt_t/x`); it vanishes on left movers and has weight ω/(2L) on right movers
   (`chiralP_left`, `chiralP_right`, `chiralP_weight`); its c-number is boxC/2.
   **`qei_null_box_1p1_K`**: ∫ g² ⟨Σ_j :T_uu^(j):⟩ ≥ −K[(1/8π)∫|g′|² + (π/L)∫₀^∞ u|𝓕g|²].
-  (`chiralP` has the same formula as `nullP` of DISENO-EXT.md §E2; it is named differently so
+  (`chiralP` has the same formula as `nullP` of QEI_Null.lean; it is named differently so
   that this file does not depend on QEI_Null.)
 * Witnesses with NEGATIVE energy (non-vacuity with content): one boson squeezed in the mode
   n = +1, the other K−1 in the vacuum: `boxEnergyK_sqz`, `nullEnergyK_sqz` (both = `sqzEnergy`
   of QEI_M3, < 0), `exists_boxK_state_neg`, `exists_nullK_state_neg`.
-* `fh_const_fourier`, `fe_chiral_const_fourier`: the constants in Mathlib's Fourier convention
-  (EX13): (1/12π)∫|g′|² = (π/3)∫ξ²|𝓕g|², (1/8π)∫|g′|² = (π/2)∫ξ²|𝓕g|².
+* `fh_const_fourier`, `fe_chiral_const_fourier`: the constants in Mathlib's Fourier convention:
+  (1/12π)∫|g′|² = (π/3)∫ξ²|𝓕g|², (1/8π)∫|g′|² = (π/2)∫ξ²|𝓕g|².
 
-Scope (audit-ext r1, H4): E1a does NOT touch the Virasoro algebra.  It is the Fewster–Eveson-type
+Scope: this file does NOT touch the Virasoro algebra.  It is the Fewster–Eveson-type
 box bound of the base multiplied by K, for K independent bosons; «c = K» is a cited label, not a
 theorem.  Nothing about fermions (Majorana, c = 1/2) or other CFTs is in this file.
 What is NOT here: that K bosons form a CFT of central charge c = K (Sugawara construction:
@@ -50,7 +50,7 @@ variable {ι Q : Type*}
 
 /-- **K independent bosons**: components `Q' = Fin K × Q`, modes `ι' = Fin K × ι`, and
 `p'_{(j,q),(j',k)} = δ_{jj'} p_{q,k}` (BLOCK-DIAGONAL), so that `Σ_{Q'} :X_{Q'}²: = Σ_j T^(j)`.
-NOT `p'_{q,(j,k)} = p_{q,k}` (that measures `:(Σ_j X_j)²:`, with cross terms; X7). -/
+NOT `p'_{q,(j,k)} = p_{q,k}` (that measures `:(Σ_j X_j)²:`, with cross terms). -/
 def multiP (K : ℕ) (p : Q → ι → ℂ) : Fin K × Q → Fin K × ι → ℂ :=
   fun bq bk => if bq.1 = bk.1 then p bq.2 bk.2 else 0
 
@@ -89,7 +89,7 @@ theorem sum_multi_collapse [Fintype ι] (K : ℕ) (p : Q → ι → ℂ) (b : Fi
     simp [amp_multiP, Ne.symm hb']
   · simp
 
-/-- **Additivity** (the encoding is right, X7): the smeared energy of K copies with block-diagonal
+/-- **Additivity** (the encoding is right): the smeared energy of K copies with block-diagonal
 amplitudes is the sum over blocks of the one-copy energies, each in the restriction of the CCR
 family to its block.  For ANY linear state. -/
 theorem energy_multi_eq_sum {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [Fintype ι]
@@ -161,9 +161,10 @@ theorem qei_box_1p1_K {A : Type*} [Ring A] [StarRing A] [Algebra ℂ A] [StarMod
 
 /-- Amplitude of `X_u := (X_t − X_x)/√2 = ∂_uφ` at `x = 0` (`u = t − x`, `∂_u = ½(∂_t − ∂_x)`;
 with the base normalisation `X_t = ∂_tφ/√2`, `X_x = ∂_xφ/√2`, PROVED pointwise by
-`boxMode_hasDerivAt_u` in QEI_Null.lean; audit-ext r1, H7 fixed the former «∂_uφ/√2»):
+`boxMode_hasDerivAt_u` in QEI_Null.lean):
 DEFINED from `boxP`, hence it IS the u-derivative of the modes (`boxMode_hasDerivAt_t/x`).
-Same formula as `nullP` in DISENO-EXT.md §E2 (FFK's T₋₋ with x^± = t ± x). -/
+Same formula as `nullP` in QEI_Null.lean (the T₋₋ of Fliss–Freivogel–Kontou 2022, arXiv:2111.05772,
+with x^± = t ± x). -/
 def chiralP (L : ℝ) {N : ℕ} (_ : Unit) (i : BoxMode N) : ℂ :=
   ((Real.sqrt 2)⁻¹ : ℝ) * (boxP L false i - boxP L true i)
 
@@ -389,7 +390,7 @@ theorem exists_nullK_state_neg {N K : ℕ} (hN : 0 < N) (b₀ : Fin K) :
   rw [nullEnergyK_sqz g L hN b₀]
   exact sqzEnergy_re_neg g hg hL hF
 
-/-! ## 5. Constants in Mathlib's Fourier convention (EX13) -/
+/-! ## 5. Constants in Mathlib's Fourier convention -/
 
 /-- FH constant (c = 1, one chirality): `(1/12π)∫|g′|² = (π/3)∫ξ²|𝓕g(ξ)|²`. -/
 theorem fh_const_fourier (g : 𝓢(ℝ, ℂ)) :

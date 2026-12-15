@@ -1,7 +1,7 @@
-check_axioms.sh  2026-12-15 10:56:41 CET
-SCRIPT_SHA256 check_axioms.sh 995375a04c97c36d79d9a8ddd574ffb97329a17fc3f0d57c678fab799fb931c1
-SCRIPT_SHA256 compila.sh 8dfb2b3ecb0920bc900e67c9bdb16c9190458120ad18153c13af507f63c01357
-SCRIPT_SHA256 coverage_decls.pl 98fee805c2f205b9bfd3c643647bdae0407ead7b1af211d50fd1bfe2f71d7310
+check_axioms.sh  2026-12-15 12:38:14 CET
+SCRIPT_SHA256 check_axioms.sh eb9f313bee5d43014192ea6ce934d2b22eed85b3ac6afc7e4f399ad2177ef2e6
+SCRIPT_SHA256 compila.sh a771297c92683ccbee7cdba174fbd726b1235ef24fc9202d6ddb881e9f31a51a
+SCRIPT_SHA256 coverage_decls.pl 84afabad36e63c32d78405988ccffdf47e21dc6ed0e472f7c82f82160a835259
 LAKE_PROJECT JobchainMath
 LEAN_VERSION Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 MATHLIB_MANIFEST_REV fc4f59e577feb1a4956671bc04ac18aaaf8cd842
@@ -242,7 +242,7 @@ QEI.Fock.vacuum : (κ : Type u_1) → QEI.State (QEI.Fock.FockAlg κ)
   0 ≤ (QEI.Fock.vacuum κ).ω ((QEI.Fock.fockModes κ).nord u.star u) + ↑(∑ k, ‖u.y k‖ ^ 2)
 'QEI.Fock.state_nord_ge_fock' depends on axioms: [propext, Classical.choice, Quot.sound]
 EXIT 0
-SHA256 QEI_M1.lean 5f2019d7b16ea4ca11d2a49709837421d29e0a8f5408bc4caa272e9f6695f713
+SHA256 QEI_M1.lean 99cdc67facc4d7210a5b8441e676f2061142f9e7fa35ff559c6b1c21ac5d3f3a
 STANDARD_ONLY QEI_M1.lean 83/83
 ===== QEI_Fourier.lean  (32 declarations)
 @QEI.fourier_neg_of_real : ∀ {g : ℝ → ℂ},
@@ -344,7 +344,7 @@ QEI.vacC3_eq_integral_R3 : ∀ (g : 𝓢(ℝ, ℂ)) (ξ : ℝ),
   DifferentiableAt ℝ g t → g t ≠ 0 → deriv (fun s => g s ^ 2) t ^ 2 / g t ^ 2 = 4 * deriv g t ^ 2
 'QEI.flanagan_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
 EXIT 0
-SHA256 QEI_Fourier.lean 290d4c6c61f888f3245e8bb0b6f4abd1baa5374341fb6c2e87ba82faa4f699ea
+SHA256 QEI_Fourier.lean 4ef06dbc071eca54ef2f20a86a24978ed38000ad31e8745b4808e408cef669c4
 STANDARD_ONLY QEI_Fourier.lean 32/32
 ===== QEI_M2.lean  (47 declarations)
 @QEI.QEIHyp.ofModesSum : {ι : Type u_1} →
@@ -551,7 +551,7 @@ QEI.QEIHyp.vac1p1 : (g : 𝓢(ℝ, ℂ)) → QEI.QEIHyp 0 fun ξ => ↑(QEI.vacC
 QEI.QEIHyp.vac3p1 : (g : 𝓢(ℝ, ℂ)) → QEI.QEIHyp 0 fun ξ => ↑(QEI.vacC3 g ξ)
 'QEI.QEIHyp.vac3p1' depends on axioms: [propext, Classical.choice, Quot.sound]
 EXIT 0
-SHA256 QEI_M2.lean c7dff85d410f525376a69bb9c3811b17fce91cfb9fa97ff53c021d646d2c82b2
+SHA256 QEI_M2.lean 89ea07f679f9f7861e42d972b67a8755b154209683b45db0729ff4b66eff268f
 STANDARD_ONLY QEI_M2.lean 47/47
 ===== QEI_M3.lean  (55 declarations)
 QEI.sum_range_ite_ge_aux : ∀ (N : ℕ) {x : ℝ},
@@ -810,9 +810,9 @@ QEI.exists_all_modes_state_neg : ∃ g L S E,
           E.re < 0
 'QEI.exists_all_modes_state_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
 EXIT 0
-SHA256 QEI_M3.lean d33ce7fd263abaca58c6811e37871d7ee0713cf0ae93c75c2a7358fd6efbd91b
+SHA256 QEI_M3.lean e160e15d55d92d265c4c1fbb89cb6c8106c570fac30e52536a61b542225167d6
 STANDARD_ONLY QEI_M3.lean 55/55
-===== QEI_Schwarz.lean  (84 declarations)
+===== QEI_Schwarz.lean  (90 declarations)
 @QEI.FH.contDiff_deriv_of_smooth : ∀ {f : ℝ → ℝ}, ContDiff ℝ ∞ f → ContDiff ℝ ∞ (deriv f)
 'QEI.FH.contDiff_deriv_of_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
 @QEI.FH.differentiable_of_smooth : ∀ {f : ℝ → ℝ}, ContDiff ℝ ∞ f → Differentiable ℝ f
@@ -1089,9 +1089,39 @@ QEI.FH.coherentE_eq_physE : ∀ (c : ℝ) (φ H : ℝ → ℝ),
                         -(c / (12 * π)) * ∫ (v : ℝ), deriv k v ^ 2 ∧
                       (QEI.FH.physE (QEI.FH.coherentDensity c k) fun v => g v ^ 2) < 0
 'QEI.FH.exists_cft_density_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.winCutoff : ContDiffBump 0
+'QEI.FH.winCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.winCutoff_scaled_eq_one : ∀ {ℓ : ℝ}, 0 < ℓ → ∀ {v : ℝ}, |v| ≤ ℓ → ↑QEI.FH.winCutoff (v / ℓ) = 1
+'QEI.FH.winCutoff_scaled_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.deriv_winCutoff_scaled_eq_zero : ∀ {ℓ : ℝ},
+  0 < ℓ → ∀ {v : ℝ}, |v| < ℓ → deriv (fun w => ↑QEI.FH.winCutoff (w / ℓ)) v = 0
+'QEI.FH.deriv_winCutoff_scaled_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.integral_deriv_winCutoff_scaled_sq : ∀ {ℓ : ℝ},
+  0 < ℓ → ∫ (v : ℝ), deriv (fun w => ↑QEI.FH.winCutoff (w / ℓ)) v ^ 2 = (∫ (w : ℝ), deriv (↑QEI.FH.winCutoff) w ^ 2) / ℓ
+'QEI.FH.integral_deriv_winCutoff_scaled_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.exists_cft_window_below : ∀ {c : ℝ},
+  0 < c →
+    ∀ {c' : ℝ},
+      c' < c →
+        ∃ k,
+          QEI.FH.Admissible k ∧
+            Nonempty (QEI.FH.CFTQEIHyp c (QEI.FH.physE (QEI.FH.coherentDensity c k))) ∧
+              ∃ g,
+                ContDiff ℝ ∞ g ∧
+                  HasCompactSupport g ∧
+                    (QEI.FH.physE (QEI.FH.coherentDensity c k) fun v => g v ^ 2) <
+                      -(c' / (12 * π)) * ∫ (v : ℝ), deriv g v ^ 2
+'QEI.FH.exists_cft_window_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.qei_fh_window_optimal : ∀ {c : ℝ},
+  0 < c →
+    ∀ {c' : ℝ},
+      c' < c →
+        ¬∀ (E : (ℝ → ℝ) → ℝ) (a : QEI.FH.CFTQEIHyp c E) (g : ℝ → ℝ),
+            ContDiff ℝ ∞ g → HasCompactSupport g → -(c' / (12 * π)) * ∫ (v : ℝ), deriv g v ^ 2 ≤ E fun v => g v ^ 2
+'QEI.FH.qei_fh_window_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 EXIT 0
-SHA256 QEI_Schwarz.lean abac83aa54a386e83615f200f13a8770af4b2691f370f845cc7ee50621f09ba0
-STANDARD_ONLY QEI_Schwarz.lean 84/84
+SHA256 QEI_Schwarz.lean 70fd920ff26ca7fde4759da2bda9c64cbb6c27dc600ac6c2b0a47207a0e91904
+STANDARD_ONLY QEI_Schwarz.lean 90/90
 ===== QEI_CFT.lean  (28 declarations)
 @QEI.multiP : {ι : Type u_1} → {Q : Type u_2} → (K : ℕ) → (Q → ι → ℂ) → Fin K × Q → Fin K × ι → ℂ
 'QEI.multiP' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1239,9 +1269,9 @@ QEI.fe_chiral_const_fourier : ∀ (g : 𝓢(ℝ, ℂ)),
   1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2 = π / 2 * ∫ (ξ : ℝ), ξ ^ 2 * ‖𝓕 (⇑g) ξ‖ ^ 2
 'QEI.fe_chiral_const_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
 EXIT 0
-SHA256 QEI_CFT.lean 0417608758b942831eecd0545b707485de77cac99781c7a607d4e98ae8fc32b4
+SHA256 QEI_CFT.lean bf9de71ef787e0e1ab661f1f494055f57c71c801a87e716ec10c1a83fddad52d
 STANDARD_ONLY QEI_CFT.lean 28/28
-===== QEI_Null.lean  (56 declarations)
+===== QEI_Null.lean  (62 declarations)
 QEI.nullP : ℝ → {N : ℕ} → Unit → QEI.BoxMode N → ℂ
 'QEI.nullP' depends on axioms: [propext, Classical.choice, Quot.sound]
 QEI.nullPv : ℝ → {N : ℕ} → Unit → QEI.BoxMode N → ℂ
@@ -1538,9 +1568,44 @@ QEI.integral_norm_sq_pos : ∀ (a : 𝓢(ℝ, ℂ)), (∃ t, a t ≠ 0) → 0 < 
                 (QEI.dsnecEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) S a g).re ∧
               (QEI.dsnecEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) S a g).re < 0
 'QEI.exists_dsnec_state_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_nullRay_box_1p1 : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A]
+  [StarModule ℂ A] (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (N : ℕ) (M : QEI.CCRModes (QEI.BoxMode N) A) (S : QEI.State A) (v₀ : ℝ),
+          -((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+              (QEI.nullRayEnergy L N M S g v₀).re ∧
+            (QEI.nullRayEnergy L N M S g v₀).im = 0
+'QEI.qei_nullRay_box_1p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.fieldFormAt_nullV : ∀ (L : ℝ) {N : ℕ} (q : Unit) (t x : ℝ),
+  QEI.fieldFormAt (QEI.nullPv L) (QEI.boxNu L) (QEI.boxKc L) q t x =
+    QEI.fieldForm (QEI.nullPv L) (QEI.boxNu L) q (t + x)
+'QEI.fieldFormAt_nullV' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.null_coord_v : ∀ (u v : ℝ), (u + v) / 2 + (v - u) / 2 = v
+'QEI.null_coord_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.nullRayEnergyV : {A : Type u_1} →
+  [inst : Ring A] →
+    [inst_1 : StarRing A] →
+      [inst_2 : Algebra ℂ A] → ℝ → (N : ℕ) → QEI.CCRModes (QEI.BoxMode N) A → QEI.State A → 𝓢(ℝ, ℂ) → ℝ → ℂ
+'QEI.nullRayEnergyV' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.nullRayEnergyV_eq : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] (L : ℝ) (N : ℕ)
+  (M : QEI.CCRModes (QEI.BoxMode N) A) (S : QEI.State A) (g : 𝓢(ℝ, ℂ)) (u₀ : ℝ),
+  QEI.nullRayEnergyV L N M S g u₀ = QEI.nullEnergyV L N M S g
+'QEI.nullRayEnergyV_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_nullRayV_box_1p1 : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A]
+  [StarModule ℂ A] (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (N : ℕ) (M : QEI.CCRModes (QEI.BoxMode N) A) (S : QEI.State A) (u₀ : ℝ),
+          -((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+              (QEI.nullRayEnergyV L N M S g u₀).re ∧
+            (QEI.nullRayEnergyV L N M S g u₀).im = 0
+'QEI.qei_nullRayV_box_1p1' depends on axioms: [propext, Classical.choice, Quot.sound]
 EXIT 0
-SHA256 QEI_Null.lean 48a67c4987c6417edc3308e749634ec7b12badd2a85942e8370b0926608927ee
-STANDARD_ONLY QEI_Null.lean 56/56
+SHA256 QEI_Null.lean 0e3f4290322f21528b4d85653ec2a2e3e6e1083f5278a4f2aa5fb48abdf97481
+STANDARD_ONLY QEI_Null.lean 62/62
 COVERAGE QEI_M1.lean missing: none  (anonymous instances: 3, listed by their generated name)
 COVERAGE QEI_Fourier.lean missing: none  (anonymous instances: 0, listed by their generated name)
 COVERAGE QEI_M2.lean missing: none  (anonymous instances: 0, listed by their generated name)

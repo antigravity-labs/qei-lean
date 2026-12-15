@@ -1,19 +1,18 @@
 /-
-Line 17 — Quantum energy inequalities (QEI), milestone M3 (audit r1: findings 3, 6, 7, 8;
-audit r2: R2-3, R2-4).
-Design: DISENO.md (§Estado r1).  Builds on QEI_M2.  Compile ALONE:  ./compila.sh QEI_M3.lean
+Quantum energy inequalities (QEI), part 3.
+Builds on QEI_M2.  Compile ALONE:  ./compila.sh QEI_M3.lean
 
 What is PROVED here (no `sorry`, no new `axiom`/`opaque`):
-* `box_cnumber_ge` (the missing side of E6, finding 7): for every box length L > 0 and cut-off N,
+* `box_cnumber_ge` (the lower side of `box_cnumber_le`): for every box length L > 0 and cut-off N,
       2∫₀^∞ c_box ≥ (1/4π)∫|g′|² − (2π/L)∫₀^∞ u|𝓕g|² − 2π∫_{(N+1)/L}^∞ u²|𝓕g|².
   With `box_cnumber_le` (QEI_Fourier) the box c-number is now bounded on BOTH sides in Lean.
-* `two_integral_boxC_tendsto` (finding 3a, integrated form): if N(L)/L → ∞ (e.g. N = ⌊L²⌋),
+* `two_integral_boxC_tendsto` (integrated form): if N(L)/L → ∞ (e.g. N = ⌊L²⌋),
       2∫₀^∞ c_box(L, N(L)) → 2∫₀^∞ vacC = (1/4π)∫|g′|²   as L → ∞.
   So the continuum vacuum constant is the LIMIT of the box c-numbers, proved in Lean (this is the
   integrated statement used by the QEI; the pointwise Riemann-sum limit c_box(ξ) → vacC(ξ) is
-  still only numerical, D5).  It is a statement about the c-numbers, NOT about states: the
-  limit L → ∞ of the energy of a state is still not in Lean.
-* A state with NEGATIVE energy (finding 6): `State.conjBy` (ω_B(x) = ω(B*xB)/ω(B*B), a state for
+  still only numerical, `qei_checks.py` D5).  It is a statement about the c-numbers, NOT about
+  states: the limit L → ∞ of the energy of a state is still not in Lean.
+* A state with NEGATIVE energy: `State.conjBy` (ω_B(x) = ω(B*xB)/ω(B*B), a state for
   every state ω and every B with ω(B*B) > 0), the squeezed Fock state B|0⟩ with
   B = 1 + c (a_{k₀}†)², and
   **`box_energy_neg`**: for every real Schwartz window g, box length L > 0 and N ≥ 1 with
@@ -25,10 +24,10 @@ What is PROVED here (no `sorry`, no new `axiom`/`opaque`):
   **`exists_box_state_neg`**: a fully instantiated case — for every N ≥ 1 there are a real
   Schwartz window (a smooth bump, `exists_real_window`), a box length L > 0 and a Fock state with
   −(FE + box correction) ≤ Re E < 0.
-  Size (audit r2, R2-4): |E| = O(1/L²) while the bound is O(1); for gA, L = 10 (D17) E is 10 % of
+  Size: |E| = O(1/L²) while the bound is O(1); for gA, L = 10 (`qei_checks.py` D17) E is 10 % of
   the Lean bound.  This shows that the bound has CONTENT, not that it is nearly attained (the
-  exact infimum over all states, 34 % of the Lean bound, is only numerical: D14 / diseno_m1m2).
-* §3, N → ∞ for STATES (audit r2, R2-3): the box field with ALL modes is a `CCRModes (ℕ × Bool)`;
+  exact infimum over all states, 34 % of the Lean bound, is only numerical: `qei_checks.py` D14).
+* §3, N → ∞ for STATES: the box field with ALL modes is a `CCRModes (ℕ × Bool)`;
   cutting it at |n| ≤ N is restriction along an injective map (`CCRModes.restrict`,
   `boxTrunc`), so `qei_box_1p1_all_modes` gives the SAME bound for every cut-off N,
   `qei_box_1p1_liminf` gives it for liminf_N Re E_N (in EReal) and `qei_box_1p1_of_tendsto` for
@@ -86,7 +85,7 @@ theorem sum_range_ite_ge (N : ℕ) {x : ℝ} (hx : 0 ≤ x) :
     nlinarith
   · simpa using sum_range_ite_ge_aux N hx (not_lt.mp h)
 
-/-- **Box c-number from below** (finding 7; DISENO.md E6): for `L > 0` and every cut-off `N`,
+/-- **Box c-number from below**: for `L > 0` and every cut-off `N`,
 `2∫₀^∞ c_box ≥ (1/4π)∫|g′|² − (2π/L)∫₀^∞ u|𝓕g|² − 2π∫_{(N+1)/L}^∞ u²|𝓕g|²`. -/
 theorem box_cnumber_ge (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) {L : ℝ} (hL : 0 < L)
     (N : ℕ) :
@@ -179,7 +178,7 @@ theorem box_cnumber_ge (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) {L : 
   rw [← hFE]
   linear_combination 2 * hmono
 
-/-- **The box c-numbers converge to the continuum vacuum c-number, integrated** (finding 3a):
+/-- **The box c-numbers converge to the continuum vacuum c-number, integrated**:
 if the cut-off grows faster than the box, `(N(L)+1)/L → ∞`, then
 `2∫₀^∞ c_box(L, N(L)) → 2∫₀^∞ vacC = (1/4π)∫|g′|²` as `L → ∞`.  Both sides proved:
 `box_cnumber_le` (QEI_Fourier) and `box_cnumber_ge`. -/
@@ -505,7 +504,7 @@ theorem eventually_fourier_sq_ne (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = 
     tendsto_const_nhds.div_atTop tendsto_id
   exact ht.eventually hc
 
-/-! ### Restricting a CCR family to some of its modes (audit r2, R2-3) -/
+/-! ### Restricting a CCR family to some of its modes -/
 
 /-- Restriction of a CCR family along an INJECTIVE relabelling `f` of the modes is again a CCR
 family (`δ_{f j, f k} = δ_{j k}`).  Used to cut the box field with ALL modes (`ℕ × Bool`) down to
@@ -667,12 +666,13 @@ theorem sqzEnergy_re_neg (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) {L 
   have h2 : 8 * s * ‖G‖ < 4 := by nlinarith [norm_nonneg G]
   exact mul_neg_of_pos_of_neg hK (by linarith)
 
-/-- **A state of the box field with negative smeared energy** (finding 6).  For a real Schwartz
+/-- **A state of the box field with negative smeared energy**.  For a real Schwartz
 window `g`, a box of length `L > 0` and `N ≥ 1` modes per sign, if `𝓕(g²)(2/L) ≠ 0` there is a
 state of the Fock model (the normalised squeezed vector `(1 + c (a_{+1}†)²)|0⟩`) with
-`Re ∫ g² ⟨:T₀₀:⟩ dt < 0`.  Size (audit r2, R2-4): `|E| = O(1/L²)` (`P² = 1/(4L²)`), while the bound
-is `O(1)`; for gA and L = 10 (D17) E = −0,0153 against the Lean bound −0,1595, i.e. 10 %.  It shows
-that the bound has content, NOT that it is nearly attained (the exact infimum is D14, 34 %). -/
+`Re ∫ g² ⟨:T₀₀:⟩ dt < 0`.  Size: `|E| = O(1/L²)` (`P² = 1/(4L²)`), while the bound
+is `O(1)`; for gA and L = 10 (`qei_checks.py` D17) E = −0,0153 against the Lean bound −0,1595,
+i.e. 10 %.  It shows that the bound has content, NOT that it is nearly attained (the exact
+infimum, `qei_checks.py` D14, is 34 %). -/
 theorem box_energy_neg (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) {L : ℝ} (hL : 0 < L) {N : ℕ}
     (hN : 0 < N) (hF : 𝓕 (fun t => g t ^ 2) (2 / L) ≠ 0) :
     ∃ S : State (Fock.FockAlg (BoxMode N)),
@@ -684,7 +684,7 @@ theorem box_energy_neg (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) {L : 
   rw [h]
   exact sqzEnergy_re_neg g hg hL hF
 
-/-- **The box QEI has content** (finding 6): for every real Schwartz window `g ≢ 0` and `N ≥ 1`,
+/-- **The box QEI has content**: for every real Schwartz window `g ≢ 0` and `N ≥ 1`,
 for all large `L` there is a state of the Fock model with
 `−(1/4π)∫|g′|² − (2π/L)∫₀^∞ u|𝓕g|² ≤ Re E < 0`. -/
 theorem box_energy_neg_eventually (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t)
@@ -726,7 +726,7 @@ theorem exists_box_state_neg {N : ℕ} (hN : 0 < N) :
   exact ⟨g, L, S, hg, hL, h1, h2⟩
 
 
-/-! ## 3. All modes of the box at once: the QEI uniformly in the cut-off (audit r2, R2-3)
+/-! ## 3. All modes of the box at once: the QEI uniformly in the cut-off
 
 The box field with ALL modes is a CCR family indexed by `ℕ × Bool` (`(m, s) ↦ n = ±(m+1)`).
 Cutting the mode sum of `:T₀₀:` at `|n| ≤ N` is restriction along the injective `boxTrunc N`, so

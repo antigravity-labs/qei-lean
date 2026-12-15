@@ -1,13 +1,13 @@
 #!/bin/zsh
-# Line 17 (QEI). Compiles each Lean file ALONE, with nice (the Mac is loaded), appending
+# Quantum energy inequalities (QEI). Compiles each Lean file ALONE, with nice (the Mac is loaded), appending
 # `#check` (signature) and `#print axioms` for every public statement; output in axioms.log.
 # QEI_M2 imports QEI_M1 and QEI_Fourier: their .olean files are first written to .olean/ by
 # compila.sh (one file at a time), and LEAN_PATH points there.
 # Never lake build / update / cache get.
 D="$(cd "$(dirname "$0")" && pwd)"
-# Lake project that provides Mathlib (arbitraje r1, H1 de Lean): $LAKE_DIR if set (relative paths are taken from the
-# caller's directory); otherwise ./lean if Mathlib has been fetched there (`cd lean && lake exe cache get`);
-# otherwise the author's local project ../../JobchainMath.  ./lean and JobchainMath both pin Mathlib fc4f59e5 (v4.36.0).
+# Lake project that provides Mathlib: $LAKE_DIR if set (relative paths are taken from the caller's directory);
+# otherwise ./lean if Mathlib has been fetched there (`cd lean && lake exe cache get`); otherwise a sibling project
+# used during development (path below).  Every Lake project used must pin Mathlib fc4f59e5 (v4.36.0).
 if [[ -n "$LAKE_DIR" ]]; then LD="${LAKE_DIR:A}"
 elif [[ -d "$D/lean/.lake/packages/mathlib" ]]; then LD="$D/lean"
 else LD="$D/../../JobchainMath"; fi
@@ -15,7 +15,7 @@ else LD="$D/../../JobchainMath"; fi
 export LAKE_DIR="$LD"   # compila.sh, called below, uses the same project
 LOG="$D/axioms.log"; : > "$LOG"
 echo "check_axioms.sh  $(date '+%Y-%m-%d %H:%M:%S %Z')" >> "$LOG"
-# Provenance (arbitraje r2, Lean R2-1): hashes of the scripts that produced this log, and the Lean and Mathlib
+# Provenance: hashes of the scripts that produced this log, and the Lean and Mathlib
 # actually used (the toolchain reported by `lake env lean`, the revision pinned by the Lake project's manifest and
 # the revision checked out in its .lake/packages/mathlib).  Only the directory name of the Lake project is logged.
 for s in check_axioms.sh compila.sh coverage_decls.pl; do
@@ -72,7 +72,7 @@ check_file QEI_M1.lean $M1
 
 # Milestones M2/M3: build the oleans the later files import (each file alone, in dependency
 # order; compila.sh records the source SHA of each .olean AND the source/.olean SHAs of its imports,
-# and refuses stale imports), then check.  QEI_M3 is rebuilt too (audit r3, R3-6), so that every
+# and refuses stale imports), then check.  QEI_M3 is rebuilt too, so that every
 # .olean in .olean/ is consistent with the current sources after each run (later files may import M3).
 for F in QEI_M1.lean QEI_Fourier.lean QEI_M2.lean QEI_M3.lean; do
   "$D/compila.sh" "$F" > /dev/null 2>&1 || { echo "olean build FAILED: $F"; echo "OLEAN_FAIL $F" >> "$LOG"; }
@@ -127,7 +127,7 @@ M3=(
 check_file QEI_M3.lean $M3
 
 
-# ---- Extension E1 (DISENO-EXT.md): QEI_Schwarz (only Mathlib, no local import) and QEI_CFT
+# ---- QEI_Schwarz (only Mathlib, no local import) and QEI_CFT
 # (imports QEI_M3, whose .olean was rebuilt above).  The lists contain EVERY theorem/def/structure
 # of the two files; `coverage` below checks it with a grep.
 SCHWARZ=(
@@ -157,6 +157,8 @@ SCHWARZ=(
   QEI.FH.coherentDensity QEI.FH.coherentE_eq_physE QEI.FH.coherentDensity_continuous
   QEI.FH.coherentDensity_hasCompactSupport QEI.FH.coherentDensity_integrable
   QEI.FH.CFTQEIHyp.coherentOfDensity QEI.FH.exists_cft_density_neg
+  QEI.FH.winCutoff QEI.FH.winCutoff_scaled_eq_one QEI.FH.deriv_winCutoff_scaled_eq_zero
+  QEI.FH.integral_deriv_winCutoff_scaled_sq QEI.FH.exists_cft_window_below QEI.FH.qei_fh_window_optimal
 )
 check_file QEI_Schwarz.lean $SCHWARZ
 
@@ -171,7 +173,7 @@ CFT=(
 )
 check_file QEI_CFT.lean $CFT
 
-# ---- Extension E2 (DISENO-EXT.md): QEI_Null imports QEI_CFT.  Rebuild QEI_CFT's .olean first
+# ---- QEI_Null imports QEI_CFT.  Rebuild QEI_CFT's .olean first
 # (compila.sh refuses it if QEI_M3's .olean, rebuilt above, changed), so that every .olean used is
 # consistent with the current sources.  The list contains EVERY theorem/def of QEI_Null.lean
 # (checked by `coverage` below).
@@ -191,10 +193,12 @@ NULL=(
   QEI.fieldFormAt_zero QEI.fieldFormAt_null QEI.null_coord QEI.nullRayEnergy QEI.nullRayEnergy_eq
   QEI.dsnecEnergy QEI.dsnecEnergy_eq
   QEI.integral_sq_of_real QEI.dsnec_box_1p1 QEI.integral_norm_sq_pos QEI.exists_dsnec_state_neg
+  QEI.qei_nullRay_box_1p1 QEI.fieldFormAt_nullV QEI.null_coord_v QEI.nullRayEnergyV
+  QEI.nullRayEnergyV_eq QEI.qei_nullRayV_box_1p1
 )
 check_file QEI_Null.lean $NULL
 
-coverage () {  # $1 = file, rest = list; EVERY declaration must be listed (audit-ext r1, H9):
+coverage () {  # $1 = file, rest = list; EVERY declaration must be listed:
   # names come from coverage_decls.pl (namespace-aware, sees @[...], private/protected/noncomputable
   # and indentation), compared EXACTLY with the fully-qualified names of the list.
   local F="$1"; shift

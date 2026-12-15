@@ -12,7 +12,7 @@
   "N4a int ((sqrt L)')^2 = 1/(8 lambda0^2)": true,
   "N4b FH (sharp) null Lorentzian = -1/(96 pi lambda0^2)": true,
   "N4c chiral FE-type null Lorentzian = -1/(64 pi lambda0^2)": true,
-  "N4d FR95 / FH = 6 and FR95 / FE-type = 4 (same ratios as the timelike case, DISENO E7)": true,
+  "N4d FR95 / FH = 6 and FR95 / FE-type = 4 (same ratios as the timelike case)": true,
   "N4e FE-type / FH = 3/2 (chiral, same as FE/Flanagan)": true,
   "N4f FR95 box null bound (9410043.tex:628-630) -> -1/(16 pi lambda0^2) as L -> oo (independent of alpha)": true,
   "N4g null chiral bound is affine-rescaling invariant: int((sqrt G)')^2 dw = int((sqrt F)')^2 dlam": true,

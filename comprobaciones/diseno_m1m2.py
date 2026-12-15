@@ -1,10 +1,10 @@
-"""Design checks for line 17 (DISENO.md): every identity the Lean milestones M1/M2 will state,
+"""Design checks of the box (QEI_M1, QEI_Fourier, QEI_M2): every identity those Lean files state,
 re-derived independently in Mathlib's Fourier convention
 
     F h (xi) = int h(t) exp(-2 pi i t xi) dt        (Mathlib Real.fourier_real_eq_integral_exp_smul)
 
 Nothing is copied from the papers: the papers' constants are only compared at the end.
-Run (from the line-17 folder):
+Run (from the parent directory of comprobaciones/):
   uv run --with sympy --with mpmath --with numpy python -I comprobaciones/diseno_m1m2.py
 Writes comprobaciones/diseno_m1m2.json; every entry of "checks" must be True.
 """

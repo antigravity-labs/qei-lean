@@ -1,13 +1,14 @@
 /-
-Line 17 — Quantum energy inequalities (QEI), milestone M2: the explicit bounds.
-Design: DISENO.md (§Hitos, M2).  Builds on QEI_M1 (quantum positivity, folding, interface) and
+Quantum energy inequalities (QEI), part 2: the explicit bounds.
+Builds on QEI_M1 (quantum positivity, folding, interface) and
 QEI_Fourier (pure analysis).  Compile ALONE, after those two:  ./compila.sh QEI_M2.lean
 
 What is PROVED here (no `sorry`, no new `axiom`/`opaque`):
 * A finite set of bosonic modes with ANY frequencies `ν_k` and amplitudes `p_{q,k}` (field
   components `q`) — the free field at x = 0 truncated to finitely many modes:
   - `smearForm_x/y_eq_integral`: the smeared operator O_q(ξ) is literally ∫ g(t)e^{2πiξt}X_q(t)dt;
-  - `unsplit` (S1 of Fewster 2012, AEI2012:1239-1252, PROVED for finitely many modes, any linear ω):
+  - `unsplit` (S1 of Fewster 2012, arXiv:1208.5399 §3.4, PROVED for finitely many modes, any
+    linear ω):
         ∫ g(t)² ω(Σ_q :X_q(t)²:) dt = ∫ Σ_q ω(:O_q(ξ)* O_q(ξ):) dξ;
   - `smearForm_neg`: O_q(−ξ) = O_q(ξ)* for real windows (discharges `hO` of M1);
   - `qei_modes`: for EVERY state, E ≥ −2∫₀^∞ Σ_{q,k} |p_{q,k}|² |𝓕g(ν_k+ξ)|² dξ, E real.
@@ -18,8 +19,9 @@ What is PROVED here (no `sorry`, no new `axiom`/`opaque`):
   with NO physical hypothesis (only `CCRModes`, `State`, L > 0, g real Schwartz).  This is a
   QEI of Fewster–Eveson TYPE with an explicit O(1/L) correction, uniform in the cut-off N.  It is
   WEAKER than the Fewster–Eveson bound by that correction, and it is about the truncated field:
-  the limit N → ∞ (field with ALL modes) is in QEI_M3 §3 (audit r2: `qei_box_1p1_all_modes`,
-  `_liminf`, `_of_tendsto`); the limit L → ∞ of the ENERGY is not in Lean.  `qei_box_bound_tendsto` only says that the CONSTANT of the bound tends
+  the limit N → ∞ (field with ALL modes) is in QEI_M3 §3 (`qei_box_1p1_all_modes`,
+  `_liminf`, `_of_tendsto`); the limit L → ∞ of the ENERGY is not in Lean.
+  `qei_box_bound_tendsto` only says that the CONSTANT of the bound tends
   to (1/4π)∫|g′|² (trivial: a/L → 0); the two-sided limit of the box c-number is in QEI_M3.
   `qei_box_1p1_fock` uses the Fock vacuum, where E = 0: it shows non-vacuity, not content
   (a state with E < 0 is in QEI_M3, `box_energy_neg`).
@@ -27,13 +29,13 @@ What is PROVED here (no `sorry`, no new `axiom`/`opaque`):
   `qei_flat_3p1_of_interface` say: IF a complex number E and an even integrable h satisfy the
   named interface `QEIHyp` of M1 (Fewster 2012 steps S1–S3, E = ∫h, h + c ≥ 0 on (0,∞)) with
   the c-number c = `vacC` (resp. `vacC3`), THEN E ≥ −(1/4π)∫|g′|² (resp. −(1/16π²)∫|g″|²),
-  the Fewster–Eveson constants (bound.tex:447-456, 487-492).  `QEIHyp` does NOT relate E to any
+  the Fewster–Eveson constants (arXiv:gr-qc/9805024, §5.1–5.2).  `QEIHyp` does NOT relate E to any
   field or state: the whole quantum content of the continuum statement (that the Minkowski
   free field, with F smooth and restricted to the worldline, satisfies S1–S3 for Hadamard
   states) is a hypothesis, and `vacC`, `vacC3` are DEFINITIONS (S4), not derived in Lean from the
   Minkowski two-point function.  Proving S1–S3 needs the continuum free field (Fock space with
-  unbounded operators, Hadamard states), which Mathlib does not have (DISENO.md §Rutas;
-  fuentes/MATHLIB-CAPACIDAD.md §9).  The only witness of `QEIHyp` with c = vacC is the trivial
+  unbounded operators, Hadamard states), which Mathlib does not have.
+  The only witness of `QEIHyp` with c = vacC is the trivial
   one (h = 0, E = 0, `QEIHyp.vac1p1`): it shows consistency, not that the interface describes the
   Minkowski vacuum.
 -/
@@ -110,13 +112,12 @@ section Modes
 variable {ι A Q : Type*} [Fintype ι] [DecidableEq ι] [Ring A] [StarRing A] [Algebra ℂ A]
   [StarModule ℂ A] [Fintype Q]
 
-/-- Field component at x = 0: `X_q(t) = Σ_k (p_{q,k} e^{−2πiν_k t} a_k + conj p_{q,k} e^{2πiν_k t} a_k†)`
-(DISENO.md, E1). -/
+/-- Field component at x = 0: `X_q(t) = Σ_k (p_{q,k} e^{−2πiν_k t} a_k + conj p_{q,k} e^{2πiν_k t} a_k†)`. -/
 def fieldForm (p : Q → ι → ℂ) (ν : ι → ℝ) (q : Q) (t : ℝ) : LinForm ι :=
   ⟨fun k => p q k * cexpI (-ν k * t), fun k => conj (p q k) * cexpI (ν k * t)⟩
 
 /-- Smeared component `O_q(ξ)`: `x_k = p_{q,k} 𝓕g(ν_k − ξ)`, `y_k = conj p_{q,k} 𝓕g(−ν_k − ξ)`
-(DISENO.md, E2; Fewster's g_α, AEI2012:1245-1260). -/
+(Fewster's g_α, arXiv:1208.5399 §3.4). -/
 def smearForm (g : 𝓢(ℝ, ℂ)) (p : Q → ι → ℂ) (ν : ι → ℝ) (q : Q) (ξ : ℝ) : LinForm ι :=
   ⟨fun k => p q k * 𝓕 (g : ℝ → ℂ) (ν k - ξ), fun k => conj (p q k) * 𝓕 (g : ℝ → ℂ) (-ν k - ξ)⟩
 
@@ -193,7 +194,7 @@ theorem smearForm_y_eq_integral (g : 𝓢(ℝ, ℂ)) (p : Q → ι → ℂ) (ν 
   ring
 
 omit [Fintype ι] [DecidableEq ι] [Fintype Q] in
-/-- For a real window, `O_q(−ξ) = O_q(ξ)*` (DISENO.md, E5; this discharges `hO` of M1). -/
+/-- For a real window, `O_q(−ξ) = O_q(ξ)*` (this discharges `hO` of M1). -/
 theorem smearForm_neg (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) (p : Q → ι → ℂ) (ν : ι → ℝ)
     (q : Q) (ξ : ℝ) : smearForm g p ν q (-ξ) = (smearForm g p ν q ξ).star := by
   have hneg : ∀ u, conj (𝓕 (g : ℝ → ℂ) u) = 𝓕 (g : ℝ → ℂ) (-u) := fun u =>
@@ -302,7 +303,7 @@ def twoPt (M : CCRModes ι A) (S : State A) (j k : ι) (s₁ s₂ : Bool) : ℂ 
 
 omit [StarModule ℂ A] in
 /-- **Unsplitting, PROVED for finitely many modes** (Fewster 2012 step S1,
-fuentes/fewster-2012/AEI2012_arXiv.tex:1239-1252; DISENO.md E4), for ANY state:
+arXiv:1208.5399 §3.4), for ANY state:
 `∫ g(t)² ω(Σ_q :X_q(t)²:) dt = ∫ Σ_q ω(:O_q(ξ)* O_q(ξ):) dξ`, and the right integrand is
 integrable, and so is the left integrand (`energy` is a genuine Lebesgue integral). -/
 theorem unsplit (M : CCRModes ι A) (S : State A) (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t)
@@ -421,7 +422,7 @@ def boxK (L : ℝ) {N : ℕ} (i : BoxMode N) : ℝ := (if i.2 then -1 else 1) * 
 def boxNu (L : ℝ) {N : ℕ} (i : BoxMode N) : ℝ := ((i.1 : ℝ) + 1) / L
 
 /-- Mode function of the field, `u_n(t,x) = (2Lω_n)^{−1/2} e^{−iω_n t + i k_n x}`, so that
-`φ(t,x) = Σ_n (u_n(t,x) a_n + conj u_n(t,x) a_n†)` (DISENO.md, E1). -/
+`φ(t,x) = Σ_n (u_n(t,x) a_n + conj u_n(t,x) a_n†)`. -/
 def boxMode (L : ℝ) {N : ℕ} (i : BoxMode N) (t x : ℝ) : ℂ :=
   ((Real.sqrt (2 * L * boxOmega L i))⁻¹ : ℝ) *
     Complex.exp (↑(-(boxOmega L i * t) + boxK L i * x) * Complex.I)
@@ -498,7 +499,7 @@ theorem boxMode_hasDerivAt_x {L : ℝ} (hL : 0 < L) {N : ℕ} (i : BoxMode N) (t
     (((Real.sqrt (2 * L * boxOmega L i))⁻¹ : ℝ) : ℂ) *
     Complex.exp (↑(-(boxOmega L i * t) + boxK L i * 0) * Complex.I)) * hs
 
-/-- Mode weight: `|p_t|² + |p_x|² = ω_n/(2L) = π|n|/L²` (DISENO.md, E1). -/
+/-- Mode weight: `|p_t|² + |p_x|² = ω_n/(2L) = π|n|/L²`. -/
 theorem box_weight {L : ℝ} (hL : 0 < L) {N : ℕ} (i : BoxMode N) :
     ∑ q, ‖boxP L q i‖ ^ 2 = π * ((i.1 : ℝ) + 1) / L ^ 2 := by
   have hω := boxOmega_pos hL i
@@ -529,7 +530,7 @@ theorem box_cnumber_eq {L : ℝ} (hL : 0 < L) (N : ℕ) (g : 𝓢(ℝ, ℂ))
   ring
 
 /-- **QEI in the box, 1+1, massless, field truncated to N modes per sign — no physical
-hypothesis** (DISENO.md, E6): for every `N`, every realisation `M` of the CCR and every state
+hypothesis**: for every `N`, every realisation `M` of the CCR and every state
 `S`, `∫ g² ⟨:T₀₀:⟩ dt` is real and `≥ −(1/4π)∫|g′|² − (2π/L)∫₀^∞ u|𝓕g(u)|² du`.
 Fewster–Eveson type, weaker than FE by the explicit O(1/L) term; uniform in `N`.  The limit
 N → ∞ is in QEI_M3 §3 (`qei_box_1p1_all_modes`); L → ∞ of the energy is not in Lean.
@@ -573,11 +574,11 @@ theorem qei_box_bound_tendsto (g : 𝓢(ℝ, ℂ)) :
 /-! ## 4. The continuum: Fewster–Eveson from the named interface -/
 
 /-- **Fewster–Eveson constant, 1+1, massless, FROM THE INTERFACE**
-(fuentes/fewster-eveson-1998/bound.tex:447-456).  Analysis only: if `E` and `h` satisfy the named
+(arXiv:gr-qc/9805024, §5.1).  Analysis only: if `E` and `h` satisfy the named
 interface `QEIHyp` (Fewster 2012, S1–S3, all HYPOTHESES) with the c-number `vacC g` (a
 DEFINITION, S4), then `E` is real and `E ≥ −(1/4π)∫|g′|²`.  `QEIHyp` does not mention any field
 or state: that the continuum free field satisfies it is Fewster 2012's theorem
-(AEI2012:1281-1288), cited, not proved. -/
+(arXiv:1208.5399, Thm 3.4), cited, not proved. -/
 theorem qei_flat_1p1_of_interface (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) {E : ℂ}
     (H : QEIHyp E fun ξ => (vacC g ξ : ℂ)) :
     -((1 / (4 * π)) * ∫ t, ‖deriv (g : ℝ → ℂ) t‖ ^ 2) ≤ E.re ∧ E.im = 0 := by
@@ -586,7 +587,7 @@ theorem qei_flat_1p1_of_interface (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) =
   rwa [he] at h
 
 /-- **Fewster–Eveson constant, 3+1, massless, FROM THE INTERFACE**
-(fuentes/fewster-eveson-1998/bound.tex:487-492).  Same caveats as `qei_flat_1p1_of_interface`,
+(arXiv:gr-qc/9805024, §5.2).  Same caveats as `qei_flat_1p1_of_interface`,
 with the c-number `vacC3 g` (a definition): `E ≥ −(1/16π²)∫|g″|²`. -/
 theorem qei_flat_3p1_of_interface (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) {E : ℂ}
     (H : QEIHyp E fun ξ => (vacC3 g ξ : ℂ)) :

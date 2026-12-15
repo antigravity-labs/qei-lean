@@ -9,7 +9,7 @@
   "E_min(M) is non-increasing in M (more modes -> more states): each value is an upper bound on the infimum": true,
   "M = 20 (40 modes) reproduces comprobaciones/diseno_m1m2.json": true,
   "E_min(M) - (Flanagan + Casimir) is positive and decreasing in M (observation; no limit is claimed)": true,
-  "Flanagan + Casimir lies above the full-mode-sum (Fewster-Teo) bound -A/4pi + (pi/6L^2) int g^2 (label corrected in review round 2, physics R2-10)": true
+  "Flanagan + Casimir lies above the full-mode-sum (Fewster-Teo) bound -A/4pi + (pi/6L^2) int g^2": true
  },
  "values": {
   "closed form of F(g_A^2) agrees with direct quadrature (3 points)": 2.2049332610827516e-31,

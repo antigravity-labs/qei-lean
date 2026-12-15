@@ -1,20 +1,20 @@
 /-
-Line 17 — Quantum energy inequalities (QEI), milestone M2, analytic half:
+Quantum energy inequalities (QEI), analysis for part 2:
 Fourier/Plancherel, derivatives and the integrals that turn the quantum positivity of M1 into
-explicit constants.  Design: DISENO.md (§Convención y ecuaciones, E4–E6; §Hitos, M2).
+explicit constants.
 Pure analysis: this file does NOT import QEI_M1 and contains no physics hypothesis.
 
-Convention (Mathlib): `𝓕 h ξ = ∫ exp(−2πitξ) h(t) dt`, ξ in cycles (DISENO.md §Convención).
+Convention (Mathlib): `𝓕 h ξ = ∫ exp(−2πitξ) h(t) dt`, ξ in cycles.
 Windows `g : 𝓢(ℝ, ℂ)` are real-valued (`∀ t, conj (g t) = g t`); the sampling function is `g²`.
 
 What is PROVED here (no `sorry`, no new `axiom`/`opaque`):
 * `fourier_neg_of_real`:  𝓕g(−ξ) = conj 𝓕g(ξ) for real g.
 * `fourier_modulate`:  𝓕(e^{2πict} g)(ξ) = 𝓕g(ξ − c).
-* `integral_conj_fourier_shift` (modulated Parseval, DISENO E4):
+* `integral_conj_fourier_shift` (modulated Parseval):
       ∫ conj 𝓕g(a−ξ) · 𝓕g(b−ξ) dξ = 𝓕(g²)(b − a).
 * `integral_norm_sq_deriv`, `integral_norm_sq_deriv2` (Plancherel with derivatives):
       ∫|g′|² = ∫(2πξ)²|𝓕g|²,   ∫|g″|² = ∫(2πξ)⁴|𝓕g|².
-* `integral_Ioi_Ioi_pow` (Tonelli/Fubini for the c-number, DISENO E6):
+* `integral_Ioi_Ioi_pow` (Tonelli/Fubini for the c-number):
       ∫₀^∞∫₀^∞ κⁿ φ(κ+ξ) dκ dξ = (1/(n+1)) ∫₀^∞ u^{n+1} φ(u) du.
 * `two_integral_vacC` (1+1, massless):  2∫₀^∞ vacC = (1/4π)∫|g′|²   (Fewster–Eveson constant).
 * `two_integral_vacC3` (3+1, massless): 2∫₀^∞ vacC3 = (1/16π²)∫|g″|²  (Fewster–Eveson 4D).
@@ -25,7 +25,7 @@ What is PROVED here (no `sorry`, no new `axiom`/`opaque`):
   DEFINITIONS (Fewster 2012 step S4), not derived from the Minkowski two-point function.
 * `flanagan_integrand`: only the pointwise identity (f′)²/f = 4(g′)² for f = g², g ≠ 0
   (it rewrites FE's bound in Flanagan's variables; it is NOT Flanagan's optimal bound).
-* `box_cnumber_le` (box of length L, N modes per sign, DISENO E6):
+* `box_cnumber_le` (box of length L, N modes per sign):
       2∫₀^∞ c_box ≤ (1/4π)∫|g′|² + (2π/L)∫₀^∞ u|𝓕g(u)|² du.
 
 Compile ALONE, with nice (the machine is loaded):  ./compila.sh QEI_Fourier.lean
@@ -87,7 +87,7 @@ theorem modulate_apply (g : 𝓢(ℝ, ℂ)) (c t : ℝ) :
     modulate g c t = Complex.exp (↑(2 * π * c * t) * Complex.I) * g t := by
   rw [modulate, smulLeftCLM_apply_apply (hasTemperateGrowth_modulation c), smul_eq_mul]
 
-/-- **Modulated Parseval** (DISENO.md, E4; checked in `comprobaciones/diseno_m1m2.json`, M2b):
+/-- **Modulated Parseval** (checked numerically in `comprobaciones/diseno_m1m2.py`, M2b):
 for a real Schwartz window, `∫ conj 𝓕g(a−ξ) · 𝓕g(b−ξ) dξ = 𝓕(g²)(b − a)`. -/
 theorem integral_conj_fourier_shift (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) (a b : ℝ) :
     ∫ ξ, conj (𝓕 (g : ℝ → ℂ) (a - ξ)) * 𝓕 (g : ℝ → ℂ) (b - ξ)
@@ -220,7 +220,7 @@ theorem setIntegral_Ioi_comp_add (G : ℝ → ℝ) (c : ℝ) :
   ext κ
   simp only [indicator, mem_Ioi, lt_add_iff_pos_left]
 
-/-- **Tonelli step of the c-number** (DISENO.md, E6; checked in `diseno_m1m2.json`):
+/-- **Tonelli step of the c-number** (checked numerically in `comprobaciones/diseno_m1m2.py`):
 for continuous `φ ≥ 0` with `u^{n+1} φ(u)` integrable on `(0, ∞)`,
 `∫₀^∞ (∫₀^∞ κⁿ φ(κ+ξ) dκ) dξ = (1/(n+1)) ∫₀^∞ u^{n+1} φ(u) du`, and the inner integral is
 integrable in `ξ` on `(0, ∞)`. -/
@@ -329,7 +329,7 @@ theorem two_pi_sq_integral_Ioi_pow4 (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t)
   field_simp
 
 /-- **Minkowski vacuum c-number, 1+1, massless** (Fewster 2012 step S4,
-fuentes/fewster-2012/AEI2012_arXiv.tex:1373-1389, in Mathlib's convention; DISENO.md E6):
+arXiv:1208.5399, §3.5, in Mathlib's convention):
 `vacC g ξ = 2π ∫₀^∞ κ |𝓕g(κ+ξ)|² dκ`.  A DEFINITION (not derived in Lean from the two-point
 function).  Its pointwise relation to the box c-number `boxC` (Riemann sum with κ = m/L) is only
 numerical (`qei_checks.py`, D5); the integrated two-sided limit `2∫boxC → 2∫vacC` is proved in
@@ -353,7 +353,7 @@ theorem vacC3_nonneg (g : 𝓢(ℝ, ℂ)) (ξ : ℝ) : 0 ≤ vacC3 g ξ := by
   refine mul_nonneg (by positivity) (setIntegral_nonneg measurableSet_Ioi fun κ hκ => ?_)
   exact mul_nonneg (pow_nonneg (le_of_lt hκ) 3) (sq_nonneg _)
 
-/-- **The Fewster–Eveson constant in 1+1** (DISENO.md, E6):
+/-- **The Fewster–Eveson constant in 1+1** (arXiv:gr-qc/9805024, §5.1):
 `vacC` is integrable on `(0,∞)` and `2 ∫₀^∞ vacC = (1/4π) ∫ |g′|²`. -/
 theorem two_integral_vacC (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) :
     IntegrableOn (vacC g) (Ioi 0) ∧
@@ -367,7 +367,7 @@ theorem two_integral_vacC (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) :
   norm_num
   ring
 
-/-- **The Fewster–Eveson constant in 3+1** (fuentes/fewster-eveson-1998/bound.tex:487-492):
+/-- **The Fewster–Eveson constant in 3+1** (arXiv:gr-qc/9805024, §5.2):
 `vacC3` is integrable on `(0,∞)` and `2 ∫₀^∞ vacC3 = (1/16π²) ∫ |g″|²`. -/
 theorem two_integral_vacC3 (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) :
     IntegrableOn (vacC3 g) (Ioi 0) ∧
@@ -412,14 +412,14 @@ theorem sum_range_ite_le (N : ℕ) {x : ℝ} (hx : 0 ≤ x) :
       simp only [h, ↓reduceIte, add_zero]
       exact ih
 
-/-- **Box c-number** (DISENO.md, E6): periodic box of length `L`, modes `n = ±(m+1)`,
+/-- **Box c-number**: periodic box of length `L`, modes `n = ±(m+1)`,
 `m < N`, frequency `ν = (m+1)/L` (cycles), weight `Σ_Q |p_Q|² = π(m+1)/L²` for each sign:
 `boxC g L N ξ = Σ_{m<N} 2π(m+1)/L² · |𝓕g((m+1)/L + ξ)|²`. -/
 def boxC (g : 𝓢(ℝ, ℂ)) (L : ℝ) (N : ℕ) (ξ : ℝ) : ℝ :=
   ∑ m ∈ Finset.range N, 2 * π * ((m : ℝ) + 1) / L ^ 2 * ‖𝓕 (g : ℝ → ℂ) (((m : ℝ) + 1) / L + ξ)‖ ^ 2
 
 /-- **Explicit bound for the box c-number**, uniform in the number of modes `N`
-(DISENO.md, E6):  `2∫₀^∞ c_box ≤ (1/4π)∫|g′|² + (2π/L)∫₀^∞ u|𝓕g(u)|² du`. -/
+:  `2∫₀^∞ c_box ≤ (1/4π)∫|g′|² + (2π/L)∫₀^∞ u|𝓕g(u)|² du`. -/
 theorem box_cnumber_le (g : 𝓢(ℝ, ℂ)) (hg : ∀ t, conj (g t) = g t) {L : ℝ} (hL : 0 < L)
     (N : ℕ) :
     IntegrableOn (boxC g L N) (Ioi 0) ∧
@@ -529,7 +529,7 @@ theorem vacC3_eq_integral_R3 (g : 𝓢(ℝ, ℂ)) (ξ : ℝ) :
 
 /-- Change of variables only (NOT Flanagan's bound): for `f = g²`, `(f′)²/f = 4(g′)²` wherever
 `g ≠ 0`; hence FE's `(1/4π)∫(g′)²` reads `(1/16π)∫(f′)²/f` on the support
-(Fewster–Eveson bound.tex:454-456).  Flanagan's optimal constant 1/24π is not proved in Lean. -/
+(Fewster–Eveson 1998, arXiv:gr-qc/9805024, §5.1).  Flanagan's optimal constant 1/24π is not proved in Lean. -/
 theorem flanagan_integrand {g : ℝ → ℝ} {t : ℝ} (hd : DifferentiableAt ℝ g t) (h0 : g t ≠ 0) :
     deriv (fun s => g s ^ 2) t ^ 2 / g t ^ 2 = 4 * deriv g t ^ 2 := by
   have h2 : HasDerivAt (fun s => g s ^ 2) (deriv g t * g t + g t * deriv g t) t := by

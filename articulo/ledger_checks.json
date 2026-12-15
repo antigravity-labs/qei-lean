@@ -74,5 +74,5 @@
  },
  "n_checks": 30,
  "all_true": true,
- "note": "independent of qei_checks.py and of the Lean proofs; see articulo/LEDGER.md"
+ "note": "independent of qei_checks.py and of the Lean proofs"
 }

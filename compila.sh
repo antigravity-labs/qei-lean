@@ -1,12 +1,12 @@
 #!/bin/zsh
-# Line 17: compile ONE Lean file alone (with nice), writing its .olean to .olean/ so that later
+# Compile ONE Lean file alone (with nice), writing its .olean to .olean/ so that later
 # files can `import` it (QEI_M2 imports QEI_M1 and QEI_Fourier; QEI_M3 imports QEI_M2).
 # Never lake build/update/cache.
 #
 # Stale-olean guard.
-#  - audit r1, finding 10: next to each .olean we store the SHA-256 of the source it was built from
+#  - next to each .olean we store the SHA-256 of the source it was built from
 #    (.olean/X.src.sha256).
-#  - audit r3, R3-6: we ALSO store, in .olean/X.deps, one line per local import
+#  - we ALSO store, in .olean/X.deps, one line per local import
 #        <import> <SHA-256 of its source> <SHA-256 of its .olean>
 #    as they were when X.olean was built.
 #  Before compiling a file, every local `import QEI_*`, and recursively everything it imports, must
@@ -16,9 +16,9 @@
 #  merely regenerated) .olean of one of its imports is refused, not silently used.
 # Usage: ./compila.sh QEI_Fourier.lean
 D="$(cd "$(dirname "$0")" && pwd)"
-# Lake project that provides Mathlib (arbitraje r1, H1 de Lean): $LAKE_DIR if set (relative paths are taken from the
-# caller's directory); otherwise ./lean if Mathlib has been fetched there (`cd lean && lake exe cache get`);
-# otherwise the author's local project ../../JobchainMath.  ./lean and JobchainMath both pin Mathlib fc4f59e5 (v4.36.0).
+# Lake project that provides Mathlib: $LAKE_DIR if set (relative paths are taken from the caller's directory);
+# otherwise ./lean if Mathlib has been fetched there (`cd lean && lake exe cache get`); otherwise a sibling project
+# used during development (path below).  Every Lake project used must pin Mathlib fc4f59e5 (v4.36.0).
 if [[ -n "$LAKE_DIR" ]]; then LD="${LAKE_DIR:A}"
 elif [[ -d "$D/lean/.lake/packages/mathlib" ]]; then LD="$D/lean"
 else LD="$D/../../JobchainMath"; fi
@@ -41,7 +41,7 @@ verify () {  # $1 = module name (e.g. QEI_M2); returns 0 if its .olean and its w
     return 1
   fi
   if [[ ! -f "$DEPS" ]]; then
-    echo "NO DEPS RECORD: .olean/$IMP.deps missing (built before audit r3, R3-6). Run ./compila.sh $IMP.lean first." >&2
+    echo "NO DEPS RECORD: .olean/$IMP.deps missing (built by an older compila.sh). Run ./compila.sh $IMP.lean first." >&2
     return 1
   fi
   local DEP DSRC DOL

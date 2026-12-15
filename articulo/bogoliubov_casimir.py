@@ -1,22 +1,22 @@
-"""Ronda 1 de arbitraje (física H3, editor 8): convergencia del mínimo exacto de la caja y comparación con
-Flanagan + término de Casimir.  NADA de esto está en Lean: es una observación numérica.
+"""Convergence of the exact minimum of the box energy and comparison with Flanagan + the Casimir term.
+NONE of this is in Lean: it is a numerical observation.
 
-Misma construcción que comprobaciones/diseno_m1m2.py:199-240 (forma cuadrática H_g = sum_q int g^2 :X_q^2:,
-transformación de Bogoliubov), con F(g_A^2) en forma cerrada (SymPy, convención de Mathlib
-F h(xi) = int h(t) e^{-2 pi i t xi} dt), para la ventana g_A(t) = (1 + t/2) e^{-t^2/2} y L = 10.
+Same construction as comprobaciones/diseno_m1m2.py:199-240 (quadratic form H_g = sum_q int g^2 :X_q^2:,
+Bogoliubov transformation), with F(g_A^2) in closed form (SymPy, Mathlib's convention
+F h(xi) = int h(t) e^{-2 pi i t xi} dt), for the window g_A(t) = (1 + t/2) e^{-t^2/2} and L = 10.
 
-Para |n| <= M (2M modos), E_min(M) = 1/2 sum(eps_+) - 1/2 tr A es el mínimo de la energía sobre los estados de la caja
-truncada.  Todo estado de la caja truncada es un estado de una caja con más modos (producto con el vacío de los
-modos añadidos), así que E_min(M) no crece con M y cada valor es una COTA SUPERIOR del ínfimo sobre todos los
-estados de la caja (comprobado: la sucesión es monótona).
+For |n| <= M (2M modes), E_min(M) = 1/2 sum(eps_+) - 1/2 tr A is the minimum of the energy over the states of the
+truncated box.  Every state of the truncated box is a state of a box with more modes (product with the vacuum of the
+added modes), so E_min(M) does not increase with M and each value is an UPPER BOUND on the infimum over all states
+of the box (checked: the sequence is monotone).
 
-Se compara con:
-  Flanagan (continuo, vacío de Minkowski):   -A/6pi,  A = int g_A'^2 = 11 sqrt(pi)/16
-  término de Casimir (cambio de referencia):  (pi/6L^2) int g_A^2,  int g_A^2 = 9 sqrt(pi)/8
-No se afirma que E_min(M) -> -A/6pi + (pi/6L^2) int g^2: solo se registran las diferencias.
+Compared with:
+  Flanagan (continuum, Minkowski vacuum):        -A/6pi,  A = int g_A'^2 = 11 sqrt(pi)/16
+  Casimir term (change of reference state):      (pi/6L^2) int g_A^2,  int g_A^2 = 9 sqrt(pi)/8
+It is NOT claimed that E_min(M) -> -A/6pi + (pi/6L^2) int g^2: only the differences are recorded.
 
-Uso (desde la carpeta de la línea 17):  nice -n 10 .venv/bin/python -I articulo/bogoliubov_casimir.py
-Escribe articulo/bogoliubov_casimir.json; todas las entradas de "checks" deben ser True.
+Run (from the parent directory of articulo/):  python3 -I articulo/bogoliubov_casimir.py
+Writes articulo/bogoliubov_casimir.json; every entry of "checks" must be True.
 """
 import json
 import pathlib
@@ -122,7 +122,7 @@ chk("M = 20 (40 modes) reproduces comprobaciones/diseno_m1m2.json", abs(rows[20]
 gaps = [rows[M]["E_min - (Flanagan + Casimir)"] for M in Ms]
 chk("E_min(M) - (Flanagan + Casimir) is positive and decreasing in M (observation; no limit is claimed)",
     all(g > 0 for g in gaps) and all(gaps[i + 1] < gaps[i] for i in range(len(gaps) - 1)), gaps)
-chk("Flanagan + Casimir lies above the full-mode-sum (Fewster-Teo) bound -A/4pi + (pi/6L^2) int g^2 (label corrected in review round 2, physics R2-10)",
+chk("Flanagan + Casimir lies above the full-mode-sum (Fewster-Teo) bound -A/4pi + (pi/6L^2) int g^2",
     target > -(A_f / (4 * np.pi)) + cas)
 
 values["L"] = Lv

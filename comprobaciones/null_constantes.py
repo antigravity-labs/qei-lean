@@ -1,12 +1,12 @@
-"""Independent re-derivation of the constants quoted in fuentes/ext-null/ESTRUCTURA-NULL.md
-(line 17, extension E2: null QEI in 1+1 and DSNEC).
+"""Independent re-derivation of the constants of the literature quoted in the author's notes
+(extension E2: null QEI in 1+1 and DSNEC).
 
 Convention of the Lean base (Mathlib): Fh(xi) = int e^{-2 pi i t xi} h(t) dt, xi in cycles.
 Papers use e^{+-i k x}; for real windows |Fh| is even, so only 2 pi factors matter.
 
 Nothing is copied from the papers except the *claims* being checked (marked file:line,
-relative to fuentes/). Run (from the line-17 folder):
-  .venv/bin/python -I comprobaciones/null_constantes.py
+relative to fuentes/). Run (from the parent directory of comprobaciones/):
+  python3 -I comprobaciones/null_constantes.py
 Writes comprobaciones/null_constantes.json; every entry must be True.
 """
 import json
@@ -108,7 +108,7 @@ FEc = -I_sqrtL / (8 * sp.pi)      # chiral FE-type (N2)
 FR = -1 / (16 * sp.pi * lam0p**2)  # FR95 9410043.tex:653-655 (null), quoted again PRDqnei.tex:235-237
 chk("N4b FH (sharp) null Lorentzian = -1/(96 pi lambda0^2)", sp.simplify(FH + 1 / (96 * sp.pi * lam0p**2)) == 0)
 chk("N4c chiral FE-type null Lorentzian = -1/(64 pi lambda0^2)", sp.simplify(FEc + 1 / (64 * sp.pi * lam0p**2)) == 0)
-chk("N4d FR95 / FH = 6 and FR95 / FE-type = 4 (same ratios as the timelike case, DISENO E7)",
+chk("N4d FR95 / FH = 6 and FR95 / FE-type = 4 (same ratios as the timelike case)",
     sp.simplify(FR / FH) == 6 and sp.simplify(FR / FEc) == 4)
 chk("N4e FE-type / FH = 3/2 (chiral, same as FE/Flanagan)", sp.simplify(FEc / FH) == sp.Rational(3, 2))
 # FR95 box null bound 9410043.tex:628-630 -> L -> oo gives :653-655

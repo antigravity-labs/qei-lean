@@ -1,13 +1,13 @@
-"""Independent checks (SymPy / mpmath) for the E1 literature note fuentes/ext-cft/ESTRUCTURA-FH.md.
+"""Independent checks (SymPy / mpmath) of the Fewster-Hollands constants (extension E1; author's literature note).
 
 Fewster & Hollands 2005 (math-ph/0412028, Rev. Math. Phys. 17, 577), file
 fuentes/ext-cft/fewster-hollands-2005/cft_RMP_v2.tex (cited as FH:line).
 
-Conventions of the base (DISENO.md): Mathlib Fourier  F g(xi) = int exp(-2 pi i t xi) g(t) dt,
+Conventions of the box: Mathlib Fourier  F g(xi) = int exp(-2 pi i t xi) g(t) dt,
 window f = g^2 with g real. Test window gA = (1 + t/2) exp(-t^2/2) (real, NOT even, changes sign
 at t = -2), plus a Gaussian. Nothing here is copied from a Lean proof.
 
-Run:  .venv/bin/python -I comprobaciones/ext_cft_fh.py   ->  comprobaciones/ext_cft_fh.json
+Run:  python3 -I comprobaciones/ext_cft_fh.py   ->  comprobaciones/ext_cft_fh.json
 """
 import json
 import os
@@ -138,7 +138,7 @@ record("F6 int g'^2 = 4 pi^2 int xi^2 |F g|^2 (Mathlib convention; gA and Gaussi
 
 # --- F7. Constants: FH with c_L=c_R=1 (FH:1578-1582) vs base FE; chiral pieces ----------------
 # FH static worldline: -(c_L+c_R)/(12 pi) int (d sqrt G)^2, G = g^2  -> (c_L=c_R=1) -(1/6pi) int g'^2
-# Base (DISENO E6): 2 int_0^inf vacC = (1/4pi) int g'^2 = pi int xi^2 |Fg|^2.
+# Box: 2 int_0^inf vacC = (1/4pi) int g'^2 = pi int xi^2 |Fg|^2.
 # Chiral FE-method c-number: vacC splits evenly over the 2 chiralities, so per chirality
 # 2 int_0^inf (vacC/2) = pi int_0^inf u^2 |Fg|^2 = (pi/2) int_R u^2|Fg|^2 = (1/8pi) int g'^2.
 ok7 = True

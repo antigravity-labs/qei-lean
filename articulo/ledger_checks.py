@@ -1,4 +1,4 @@
-"""Ledger checks for the line-17 article (articulo/LEDGER.md, section "Convenciones y traducciones").
+"""Translation checks for the paper (conventions and translations of the author's working notes).
 
 Purpose: verify, independently of the Lean proofs and of qei_checks.py, that every Lean bound
 (written in Mathlib's Fourier convention) is the SAME number as the bound in the form used by the
@@ -12,8 +12,8 @@ Routes are deliberately different from qei_checks.py: the papers' forms are comp
 FE98 transform directly; the Lean c-numbers vacC, vacC3 are integrated as DOUBLE integrals
 (kappa, xi) with mpmath, without the Tonelli formula that the Lean proof uses.
 
-Run (from the line-17 folder; the Mac may be loaded):
-  nice -n 10 .venv/bin/python -I articulo/ledger_checks.py
+Run (from the parent directory of articulo/):
+  python3 -I articulo/ledger_checks.py
 Writes articulo/ledger_checks.json; every entry of "checks" must be True.
 """
 import json
@@ -282,7 +282,7 @@ chk("N2 X_u = (X_t - X_x)/sqrt2 = d_u phi and X_v = (X_t + X_x)/sqrt2 = d_v phi 
                     - (sp.Symbol("a") - sp.Symbol("b")) / 2) == 0)
 
 out = {"checks": checks, "values": values, "n_checks": len(checks), "all_true": all(checks.values()),
-       "note": "independent of qei_checks.py and of the Lean proofs; see articulo/LEDGER.md"}
+       "note": "independent of qei_checks.py and of the Lean proofs"}
 p = pathlib.Path(__file__).with_suffix(".json")
 p.write_text(json.dumps(out, indent=1, ensure_ascii=False))
 print(f"{sum(checks.values())}/{len(checks)} True -> {p}")

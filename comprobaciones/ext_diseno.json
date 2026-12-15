@@ -1,0 +1,33 @@
+{
+ "checks": {
+  "X1 V'=1/k^2  =>  {V,v} = -2 k''/k  (FH:536-538 with H=k^2)": true,
+  "X2 int k^2 {V_k} = 2 int k'^2  (k = 1 + 0.7 bump; FH:544-548)": true,
+  "X3 int k'^2 + int k^2 phi''/phi = int phi^2((k/phi)')^2 >= 0  (ground-state substitution)": true,
+  "X4 witness E_phi(beta^2) < 0, kappa=1.0: int beta^2 beta''/(kappa+beta) = -int beta'^2 beta(2k+b)/(k+b)^2": true,
+  "X4 witness E_phi(beta^2) < 0, kappa=0.2: int beta^2 beta''/(kappa+beta) = -int beta'^2 beta(2k+b)/(k+b)^2": true,
+  "X5 E_k(k^2) = -(c/12pi) int k'^2 (bound attained inside the interface; FH:557-558)": true,
+  "X6 FH Lemma 4.2 (horizontal dilation): matching = 0, split of int (sqrt H)'^2, <= int g'^2, eps/s -> 0": true,
+  "X6b 1/H-correction (proposed for Lean): matching = 0 exactly, H > 0, split of int (sqrt H)'^2, extra term O(eps)": true,
+  "X6c admissible non-constant k: k^-2 = 1 + a beta' (|a beta'| <= 1/2): matching = 0, int k'^2 > 0": true,
+  "X7 K=2 bosons: same c-number (K boxC) but block-diagonal != naive observable in |00>+c|11>": true,
+  "X8 nullP right (k=+w): d_u amplitude, |nullP|^2 = w/(2L) = pi(m+1)/L^2 (right) / 0 (left)": true,
+  "X8 nullP left (k=-w): d_u amplitude, |nullP|^2 = w/(2L) = pi(m+1)/L^2 (right) / 0 (left)": true,
+  "X8b amplitude identity p_t p_t' + p_x p_x' = p_u p_u' + p_v p_v' (=> T00 = T_uu + T_vv, F5)": true,
+  "X9 right-mover phase at (t,x)=((u+v)/2,(v-u)/2) is -w u (no v); |d(t,x)/d(u,v)| = 1/2 (2111.05772/DSNEC.tex:148)": true,
+  "X10 3+1 null c-number of the positivity method ~ Lambda_perp^2 (single average); finite with a second average": true
+ },
+ "values": {
+  "X2 int k^2 {V_k} = 2 int k'^2  (k = 1 + 0.7 bump; FH:544-548)": "0.401395319537715 vs 0.401395319537715",
+  "X3 int k'^2 + int k^2 phi''/phi = int phi^2((k/phi)')^2 >= 0  (ground-state substitution)": "0.16484493924353 vs 0.16484493924353",
+  "X4 witness E_phi(beta^2) < 0, kappa=1.0: int beta^2 beta''/(kappa+beta) = -int beta'^2 beta(2k+b)/(k+b)^2": "-0.0977948405362",
+  "X4 witness E_phi(beta^2) < 0, kappa=0.2: int beta^2 beta''/(kappa+beta) = -int beta'^2 beta(2k+b)/(k+b)^2": "-0.252983813399",
+  "X5 E_k(k^2) = -(c/12pi) int k'^2 (bound attained inside the interface; FH:557-558)": "-0.200697659768857",
+  "X6 FH Lemma 4.2 (horizontal dilation): matching = 0, split of int (sqrt H)'^2, <= int g'^2, eps/s -> 0": "eps=0.1: match=5.57e-31, s=2.5506058, int g^2g'^2/(g^2+eps)=0.08517593043, eps/s=0.0392064; eps=0.01: match=-4.45e-31, s=5.1766474, int g^2g'^2/(g^2+eps)=0.2459269071, eps/s=0.00193175; eps=0.001: match=1.29e-29, s=6.2832333, int g^2g'^2/(g^2+eps)=0.3581460968, eps/s=0.000159154; int g'^2=0.4095870608",
+  "X6b 1/H-correction (proposed for Lean): matching = 0 exactly, H > 0, split of int (sqrt H)'^2, extra term O(eps)": "eps=0.1: match=-1.38e-31, D=0.66735569, extra=0.013165 <= 0.207775; eps=0.01: match=-9.5e-30, D=1.3544488, extra=0.00361845 <= 0.0207775; eps=0.001: match=-7.45e-29, D=1.6439826, extra=0.000463481 <= 0.00207775",
+  "X6c admissible non-constant k: k^-2 = 1 + a beta' (|a beta'| <= 1/2): matching = 0, int k'^2 > 0": "match=-4.46e-38, int k'^2=1.726477776",
+  "X7 K=2 bosons: same c-number (K boxC) but block-diagonal != naive observable in |00>+c|11>": "E_block=0.294513, E_naive=-0.385133",
+  "X10 3+1 null c-number of the positivity method ~ Lambda_perp^2 (single average); finite with a second average": "single: pi*Lambda**2; double: pi**(3/2)*s/2"
+ },
+ "n_checks": 15,
+ "all_true": true
+}

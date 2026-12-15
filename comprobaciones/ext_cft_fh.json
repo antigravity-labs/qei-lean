@@ -1,0 +1,66 @@
+{
+ "checks": {
+  "F1 {V,v} = V'''/V' - 3/2 (V''/V')^2 = -2 sqrt(V') (1/sqrt(V'))''  (FH:521-523)": true,
+  "F2 V'=1/H  =>  {V,v} = -2 H^(-1/2) (sqrt H)''  (FH:537-538)": true,
+  "F3 Flanagan Delta(v) = (1/24pi){V,v} for 4 test maps (=> chiral free boson has c=1 in FH:516)": true,
+  "F4a (rho*rho)(K) = K^3/(96 pi^2)": true,
+  "F4b central term 2(W^2(D)-W^2(-D)) = -(i/24pi) delta''' = FH (Tcomm) with c = 1": true,
+  "F5 (1/2)(phi_t^2+phi_x^2) = phi_u^2 + phi_v^2  (T_R = :phi_u^2:, base X_Q = d_Q phi/sqrt2)": true,
+  "F6 int g'^2 = 4 pi^2 int xi^2 |F g|^2 (Mathlib convention; gA and Gaussian)": true,
+  "F7 FE=(1/4pi)int g'^2=pi int xi^2|Fg|^2; FH(c_L=c_R=1)=(1/6pi)int g'^2=(2pi/3)int xi^2|Fg|^2; ratio 2/3; chiral FE-method = 1/(8pi) vs FH chiral 1/(12pi)": true,
+  "F8 FH (distrder) with G = gA^2: int (d sqrt G)^2 = int gA'^2 (numeric, kink at t=-2)": true,
+  "F9 IBP of anomaly, H = gA^2 + 0.1: -(1/24pi) int H{V,v} = -(1/12pi) int (sqrt H)'^2": true,
+  "F9 IBP of anomaly, H = gA^2 + 0.01: -(1/24pi) int H{V,v} = -(1/12pi) int (sqrt H)'^2": true,
+  "F10 FH Lemma (lem:xine): the eta-correction makes V' = 1/H Moebius (v/eps+alpha) at both ends": true,
+  "F11 N copies: FE-type constant N/(4pi) vs FH (c_L+c_R)/(12pi) = N/(6pi); ratio 2/3 for all N": true,
+  "F12 (consistency) box inf (gA, L=10, 40 modes) >= -(1/6pi) int gA'^2 (FH c=1, continuum)": true
+ },
+ "values": {
+  "F3 generic limit": "(a1*a3/24 - a2**2/16)/(pi*a1**2)",
+  "F4a (rho*rho)(K) = K^3/(96 pi^2)": "K**3/(96*pi**2)",
+  "F4b central term 2(W^2(D)-W^2(-D)) = -(i/24pi) delta''' = FH (Tcomm) with c = 1": "[1]",
+  "int gA'^2": "11*sqrt(pi)/16",
+  "int gG'^2": "sqrt(pi)/2",
+  "F6 gA 4pi^2 int xi^2|Fg|^2": "11*sqrt(pi)/16",
+  "F6 gG 4pi^2 int xi^2|Fg|^2": "sqrt(pi)/2",
+  "F7 gA: FE, FH(c=1 both), chiral-FE": [
+   "11/(64*sqrt(pi))",
+   "11/(96*sqrt(pi))",
+   "11/(128*sqrt(pi))"
+  ],
+  "F7 gG: FE, FH(c=1 both), chiral-FE": [
+   "1/(8*sqrt(pi))",
+   "1/(12*sqrt(pi))",
+   "1/(16*sqrt(pi))"
+  ],
+  "F8 FH (distrder) with G = gA^2: int (d sqrt G)^2 = int gA'^2 (numeric, kink at t=-2)": [
+   "1.2185620224975422688",
+   "1.2185620224975422688"
+  ],
+  "F9 IBP of anomaly, H = gA^2 + 0.1: -(1/24pi) int H{V,v} = -(1/12pi) int (sqrt H)'^2": [
+   "-0.0224965514585369499",
+   "-0.0224965514585369499"
+  ],
+  "F9 IBP of anomaly, H = gA^2 + 0.01: -(1/24pi) int H{V,v} = -(1/12pi) int (sqrt H)'^2": [
+   "-0.0299167843064011592",
+   "-0.0299167843064011592"
+  ],
+  "F10 eps=0.5: int(1/H - 1/eps)": "0.0",
+  "F10 eps=0.05: int(1/H - 1/eps)": "-1.5777e-30",
+  "F10 eta amplitude, peak": [
+   "17.7229076",
+   "0.3246063756"
+  ],
+  "F12 (consistency) box inf (gA, L=10, 40 modes) >= -(1/6pi) int gA'^2 (FH c=1, continuum)": {
+   "inf_box": "-0.054156922",
+   "FH_c1": "-0.064646723",
+   "FE": "-0.096970085",
+   "inf/FH": "0.83774",
+   "FH/FE": "0.66667"
+  }
+ },
+ "summary": {
+  "n_checks": 14,
+  "n_true": 14
+ }
+}

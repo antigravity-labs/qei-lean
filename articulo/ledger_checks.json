@@ -1,0 +1,78 @@
+{
+ "checks": {
+  "C0 Mathlib convention: F[exp(-pi t^2)](xi) = exp(-pi xi^2)": true,
+  "C1 FE98 transform = Mathlib transform at w/2pi (gA): hat g(w) = F g(w/2pi)": true,
+  "C2 |F g|^2 is even for real g (gA; Lean fourier_neg_of_real)": true,
+  "W1 int gA'^2 = 11 sqrt(pi)/16, int gA''^2 = 39 sqrt(pi)/32, int gA^2 = 9 sqrt(pi)/8": true,
+  "W2 Plancherel with derivatives, Mathlib (Lean integral_norm_sq_deriv/_deriv2): int g'^2 = int (2 pi xi)^2 |Fg|^2, int g''^2 = int (2 pi xi)^4 |Fg|^2 (gA)": true,
+  "W3 C(gA) = int_0^inf u |F gA(u)|^2 du = 5/(16 pi) exactly, so the box correction (2pi/L) C(gA) is 1/16 at L = 10": true,
+  "T1 1+1: FE98 literal (1/4pi^2) int_0^inf u^2 |hat g|^2 = (1/4pi) int g'^2 (gA)": true,
+  "T2 3+1: FE98 literal (1/16pi^3) int_0^inf u^4 |hat g|^2 = (1/16pi^2) int g''^2 (gA)": true,
+  "T3 Lean constants in Mathlib frequencies: (1/4pi) int g'^2 = pi int xi^2|Fg|^2 = 2pi int_0^inf xi^2|Fg|^2; (1/16pi^2) int g''^2 = pi^2 int xi^4 |Fg|^2 (gA)": true,
+  "T4 Lean two_integral_vacC: 2 int_0^inf vacC (double quadrature) = (1/4pi) int g'^2 (gA)": true,
+  "T5 Lean two_integral_vacC3: 2 int_0^inf vacC3 (double quadrature) = (1/16pi^2) int g''^2 (gA)": true,
+  "T6 null c-number vacC/2 gives (1/8pi) int g'^2 = (pi/2) int xi^2|Fg|^2 (Lean fe_chiral_const_fourier, qei_null_1p1_of_interface); FH (1/12pi) int g'^2 = (pi/3) int xi^2|Fg|^2 (Lean fh_const_fourier) (gA)": true,
+  "T7 box terms in the FE98 convention (gA, L = 10, N = 3): (2pi/L) int_0^inf u|Fg(u)|^2 du = (1/(2 pi L)) int_0^inf w |hat g(w)|^2 dw, and the cut-off tail of box_cnumber_ge 2pi int_{(N+1)/L}^inf u^2|Fg|^2 = (1/4pi^2) int_{2pi(N+1)/L}^inf w^2 |hat g|^2": true,
+  "F1 pointwise (f')^2/f = 4 g'^2 for f = g^2 where g != 0 (generic g; Lean flanagan_integrand)": true,
+  "F2 the same identity integrated for gA (zero at t = -2, where both integrands are 0): int (f')^2/f = 4 int gA'^2": true,
+  "F3 Flanagan -(1/24pi) int f'^2/f = -(1/6pi) int g'^2; FE98 -(1/16pi) int f'^2/f = -(1/4pi) int g'^2; Flanagan/FE = 2/3; FH static c_L = c_R = 1: 2/(12pi) = 1/(6pi) = Flanagan; chiral FE-type/FH = 3/2": true,
+  "G1 Gaussian (g^2 = normal density, width sigma): int g'^2 = 1/(4 sigma^2), FE -1/(16 pi sigma^2), Flanagan -1/(24 pi sigma^2), FH chiral -c/(48 pi sigma^2), null FE-type -1/(32 pi sigma^2), FE 3+1 -3/(256 pi^2 sigma^4), box correction (2pi/L) int_0^inf u|Fg|^2 = 1/(sqrt(8 pi) sigma L)": true,
+  "G2 Lorentzian f = tau/(pi(t^2+tau^2)) (sqrt f is not Schwartz: constants only, outside the Lean theorems): int f'^2/f = 1/(2 tau^2); FE -1/(32 pi tau^2), Flanagan -1/(48 pi tau^2), FR95 (9410043.tex:539-546) -1/(8 pi tau^2); FR95/FE = 4, FR95/Flanagan = 6": true,
+  "B1 boxP weight: |p_t|^2 + |p_x|^2 = omega/(2L) = pi|n|/L^2 (Lean box_weight); null weight |(p_t - p_x)/sqrt2|^2 = pi|n|/L^2 for right movers, 0 for left movers (Lean null_weight)": true,
+  "B2 normalisation: int_0^L (1/2)(phi_t^2 + phi_x^2) dx = sum_n omega_n |alpha_n|^2 (modes n = 1, -1, 2): T00 = :X_t^2: + :X_x^2: with X = d phi/sqrt2 is the canonical energy density, hbar = c = 1": true,
+  "B3 floor bound behind box_cnumber_le: floor(x)(floor(x)+1) <= x^2 + x and > x^2 - x for x > 0 (gives 2 int boxC <= 2pi int_0^inf u^2 phi + (2pi/L) int_0^inf u phi, and 2pi int_0^inf u^2 phi = (1/4pi) int g'^2)": true,
+  "B4 gA, L = 10: FE - corr <= 2 int boxC(N = inf) <= FE + corr, and 2 int boxC(N = inf) = FE - (pi/6L^2) int g^2 to 1e-7 (Casimir; independent mode sum, not the json)": true,
+  "B5 Casimir: (1/2) sum_{n != 0} omega_n = (2pi/L) zeta(-1) = -pi/(6L); density -pi/(6L^2)": true,
+  "B6 Euler-Maclaurin: F'(0)/12 with F(u) = 4pi u int_u^inf |Fg|^2 equals (pi/6) int g^2 (gA, exact)": true,
+  "S1 squeezed witness (Lean sqzEnergy, sqzCoef, sqzAmp, n = +1), gA, L = 10: Re E < 0, Im E = 0, -(FE + corr) <= Re E; the same number is the T_uu energy and >= -(FE/2 + corr/2)": true,
+  "H1 Schwarzian of V' = k^{-2}: {V,v} = V'''/V' - (3/2)(V''/V')^2 = -2 k''/k (generic k > 0; Lean schwarzian_reparam)": true,
+  "H2 k^2 {V,v} = -2 k k'' (so, after IBP with k' of compact support, int k^2{V} = 2 int k'^2) and -(c/24pi) * 2 int k'^2 = -(c/12pi) int k'^2 (Lean integral_sq_mul_schwarzian, qei_fh_regularised)": true,
+  "H3 coherent profile (Lean qei_fh_attained): int k^2 (k''/k) = int k k'' = -int k'^2 when k' has compact support, from the symbolic IBP identity d(k k')/dv = k'^2 + k k''": true,
+  "N1 (t, x) = ((u+v)/2, (v-u)/2): t - x = u, t + x = v, |d(t,x)/d(u,v)| = 1/2 (Lean dsnecEnergy integrates du dv; in the measure dt dx the DSNEC bound is halved; FFK DSNEC.tex:148)": true,
+  "N2 X_u = (X_t - X_x)/sqrt2 = d_u phi and X_v = (X_t + X_x)/sqrt2 = d_v phi with X = d phi/sqrt2, d_u = (d_t - d_x)/2; T00 = X_t^2 + X_x^2 = X_u^2 + X_v^2 (amplitude identity)": true
+ },
+ "values": {
+  "W1 int gA'^2 = 11 sqrt(pi)/16, int gA''^2 = 39 sqrt(pi)/32, int gA^2 = 9 sqrt(pi)/8": [
+   "11*sqrt(pi)/16",
+   "39*sqrt(pi)/32",
+   "9*sqrt(pi)/8"
+  ],
+  "W3 C(gA) = int_0^inf u |F gA(u)|^2 du = 5/(16 pi) exactly, so the box correction (2pi/L) C(gA) is 1/16 at L = 10": "5/(16*pi)",
+  "T1 1+1: FE98 literal (1/4pi^2) int_0^inf u^2 |hat g|^2 = (1/4pi) int g'^2 (gA)": "11/(64*sqrt(pi))",
+  "T2 3+1: FE98 literal (1/16pi^3) int_0^inf u^4 |hat g|^2 = (1/16pi^2) int g''^2 (gA)": "39/(512*pi**(3/2))",
+  "T4 Lean two_integral_vacC: 2 int_0^inf vacC (double quadrature) = (1/4pi) int g'^2 (gA)": "0.0969700846722706 vs 0.0969700846722706",
+  "T5 Lean two_integral_vacC3: 2 int_0^inf vacC3 (double quadrature) = (1/16pi^2) int g''^2 (gA)": "0.0136794878181279 vs 0.0136794878181279",
+  "T7 box terms in the FE98 convention (gA, L = 10, N = 3): (2pi/L) int_0^inf u|Fg(u)|^2 du = (1/(2 pi L)) int_0^inf w |hat g(w)|^2 dw, and the cut-off tail of box_cnumber_ge 2pi int_{(N+1)/L}^inf u^2|Fg|^2 = (1/4pi^2) int_{2pi(N+1)/L}^inf w^2 |hat g|^2": "0.0625 ; tail 0.00110388397023",
+  "G1 Gaussian (g^2 = normal density, width sigma): int g'^2 = 1/(4 sigma^2), FE -1/(16 pi sigma^2), Flanagan -1/(24 pi sigma^2), FH chiral -c/(48 pi sigma^2), null FE-type -1/(32 pi sigma^2), FE 3+1 -3/(256 pi^2 sigma^4), box correction (2pi/L) int_0^inf u|Fg|^2 = 1/(sqrt(8 pi) sigma L)": {
+   "int g'^2": "\\frac{1}{4 \\sigma^{2}}",
+   "int g''^2": "\\frac{3}{16 \\sigma^{4}}",
+   "FE 1+1": "- \\frac{1}{16 \\pi \\sigma^{2}}",
+   "Flanagan": "- \\frac{1}{24 \\pi \\sigma^{2}}",
+   "FH chiral, c": "- \\frac{c}{48 \\pi \\sigma^{2}}",
+   "null FE-type": "- \\frac{1}{32 \\pi \\sigma^{2}}",
+   "FE 3+1": "- \\frac{3}{256 \\pi^{2} \\sigma^{4}}",
+   "box correction": "\\frac{\\sqrt{2}}{4 \\sqrt{\\pi} L \\sigma}"
+  },
+  "G2 Lorentzian f = tau/(pi(t^2+tau^2)) (sqrt f is not Schwartz: constants only, outside the Lean theorems): int f'^2/f = 1/(2 tau^2); FE -1/(32 pi tau^2), Flanagan -1/(48 pi tau^2), FR95 (9410043.tex:539-546) -1/(8 pi tau^2); FR95/FE = 4, FR95/Flanagan = 6": {
+   "FE 1+1": "- \\frac{1}{32 \\pi \\tau^{2}}",
+   "Flanagan": "- \\frac{1}{48 \\pi \\tau^{2}}",
+   "FR95": "- \\frac{1}{8 \\pi \\tau^{2}}"
+  },
+  "B4 gA, L = 10: FE - corr <= 2 int boxC(N = inf) <= FE + corr, and 2 int boxC(N = inf) = FE - (pi/6L^2) int g^2 to 1e-7 (Casimir; independent mode sum, not the json)": {
+   "2 int boxC(N=inf)": "0.0865294696587",
+   "FE": "0.0969700846723",
+   "corr (2pi/L) int u|Fg|^2": "0.0625",
+   "FE - (pi/6L^2) int g^2": "0.0865294696782",
+   "Lean bound FE + corr": "0.159470084672"
+  },
+  "S1 squeezed witness (Lean sqzEnergy, sqzCoef, sqzAmp, n = +1), gA, L = 10: Re E < 0, Im E = 0, -(FE + corr) <= Re E; the same number is the T_uu energy and >= -(FE/2 + corr/2)": {
+   "E": "-0.0152858931003",
+   "P^2 = pi/(2L^2)": "5.29e-23",
+   "Lean T00 bound": "-0.159470084672",
+   "Lean T_uu bound": "-0.0797350423361"
+  }
+ },
+ "n_checks": 30,
+ "all_true": true,
+ "note": "independent of qei_checks.py and of the Lean proofs; see articulo/LEDGER.md"
+}

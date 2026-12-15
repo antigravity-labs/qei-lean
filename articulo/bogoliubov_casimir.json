@@ -1,0 +1,68 @@
+{
+ "n_checks": 8,
+ "all_true": true,
+ "checks": {
+  "closed form of F(g_A^2) agrees with direct quadrature (3 points)": true,
+  "int g_A'^2 = 11 sqrt(pi)/16 and int g_A^2 = 9 sqrt(pi)/8": true,
+  "F(g_A^2)(0) = int g_A^2": true,
+  "H_g is bounded below for every truncation (M positive semidefinite, real symplectic spectrum)": true,
+  "E_min(M) is non-increasing in M (more modes -> more states): each value is an upper bound on the infimum": true,
+  "M = 20 (40 modes) reproduces comprobaciones/diseno_m1m2.json": true,
+  "E_min(M) - (Flanagan + Casimir) is positive and decreasing in M (observation; no limit is claimed)": true,
+  "Flanagan + Casimir lies above the full-mode-sum (Fewster-Teo) bound -A/4pi + (pi/6L^2) int g^2 (label corrected in review round 2, physics R2-10)": true
+ },
+ "values": {
+  "closed form of F(g_A^2) agrees with direct quadrature (3 points)": 2.2049332610827516e-31,
+  "E_min(M) is non-increasing in M (more modes -> more states): each value is an upper bound on the infimum": [
+   -0.0540588716829129,
+   -0.054156921833175886,
+   -0.05417477439326035,
+   -0.05418279034664408
+  ],
+  "M = 20 (40 modes) reproduces comprobaciones/diseno_m1m2.json": [
+   -0.054156921833175886,
+   -0.05415692183315457
+  ],
+  "E_min(M) - (Flanagan + Casimir) is positive and decreasing in M (observation; no limit is claimed)": [
+   0.0001472364378747315,
+   4.918628761174659e-05,
+   3.133372752728292e-05,
+   2.331777414354974e-05
+  ],
+  "L": 10.0,
+  "Flanagan -A/6pi": -0.06464672311484708,
+  "Casimir term (pi/6L^2) int g^2": 0.01044061499405945,
+  "Flanagan + Casimir": -0.05420610812078763,
+  "E_min - Flanagan (Casimir-unshifted gap), M = 20": 0.010489801281671193,
+  "rows": {
+   "10": {
+    "modes": 20,
+    "E_min": -0.0540588716829129,
+    "E_min - (Flanagan + Casimir)": 0.0001472364378747315,
+    "min eigenvalue of M (>= 0: H_g bounded below)": 8.156082722786747e-08,
+    "max |Im eps|": 7.372955937727695e-16
+   },
+   "20": {
+    "modes": 40,
+    "E_min": -0.054156921833175886,
+    "E_min - (Flanagan + Casimir)": 4.918628761174659e-05,
+    "min eigenvalue of M (>= 0: H_g bounded below)": 5.9118827541821426e-09,
+    "max |Im eps|": 2.220446049250313e-15
+   },
+   "30": {
+    "modes": 60,
+    "E_min": -0.05417477439326035,
+    "E_min - (Flanagan + Casimir)": 3.133372752728292e-05,
+    "min eigenvalue of M (>= 0: H_g bounded below)": 2.946240628696866e-09,
+    "max |Im eps|": 2.094882376498536e-15
+   },
+   "40": {
+    "modes": 80,
+    "E_min": -0.05418279034664408,
+    "E_min - (Flanagan + Casimir)": 2.331777414354974e-05,
+    "min eigenvalue of M (>= 0: H_g bounded below)": 2.3755135493039557e-09,
+    "max |Im eps|": 4.3871905504011296e-15
+   }
+  }
+ }
+}

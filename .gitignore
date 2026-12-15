@@ -1,0 +1,7 @@
+.lake/
+.olean/
+.check_tmp.*/
+axioms.rerun.log
+.axioms_check*.lean
+__pycache__/
+.DS_Store

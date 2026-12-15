@@ -1,0 +1,1551 @@
+check_axioms.sh  2026-12-15 10:56:41 CET
+SCRIPT_SHA256 check_axioms.sh 995375a04c97c36d79d9a8ddd574ffb97329a17fc3f0d57c678fab799fb931c1
+SCRIPT_SHA256 compila.sh 8dfb2b3ecb0920bc900e67c9bdb16c9190458120ad18153c13af507f63c01357
+SCRIPT_SHA256 coverage_decls.pl 98fee805c2f205b9bfd3c643647bdae0407ead7b1af211d50fd1bfe2f71d7310
+LAKE_PROJECT JobchainMath
+LEAN_VERSION Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+MATHLIB_MANIFEST_REV fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+MATHLIB_CHECKOUT_REV fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+===== QEI_M1.lean  (83 declarations)
+QEI.CCRModes : (ι : Type u_1) → (A : Type u_2) → [DecidableEq ι] → [inst : Ring A] → [StarRing A] → Type (max u_1 u_2)
+'QEI.CCRModes' does not depend on any axioms
+QEI.State : (A : Type u_1) → [inst : Ring A] → [StarRing A] → [Algebra ℂ A] → Type u_1
+'QEI.State' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.LinForm : Type u_1 → Type u_1
+'QEI.LinForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.LinForm.star : {ι : Type u_1} → QEI.LinForm ι → QEI.LinForm ι
+'QEI.LinForm.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.LinForm.star_x : ∀ {ι : Type u_1} (u : QEI.LinForm ι) (k : ι), u.star.x k = (starRingEnd ℂ) (u.y k)
+'QEI.LinForm.star_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.LinForm.star_y : ∀ {ι : Type u_1} (u : QEI.LinForm ι) (k : ι), u.star.y k = (starRingEnd ℂ) (u.x k)
+'QEI.LinForm.star_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.LinForm.star_star : ∀ {ι : Type u_1} (u : QEI.LinForm ι), u.star.star = u
+'QEI.LinForm.star_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.CCRModes.toAlg : {ι : Type u_1} →
+  {A : Type u_2} →
+    [Fintype ι] →
+      [inst : DecidableEq ι] →
+        [inst_1 : Ring A] → [inst_2 : StarRing A] → [Algebra ℂ A] → QEI.CCRModes ι A → QEI.LinForm ι → A
+'QEI.CCRModes.toAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.CCRModes.nord : {ι : Type u_1} →
+  {A : Type u_2} →
+    [Fintype ι] →
+      [inst : DecidableEq ι] →
+        [inst_1 : Ring A] → [inst_2 : StarRing A] → [Algebra ℂ A] → QEI.CCRModes ι A → QEI.LinForm ι → QEI.LinForm ι → A
+'QEI.CCRModes.nord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.CCRModes.ccr' : ∀ {ι : Type u_1} {A : Type u_2} [inst : DecidableEq ι] [inst_1 : Ring A] [inst_2 : StarRing A]
+  (M : QEI.CCRModes ι A) (j k : ι), M.a j * star (M.a k) = star (M.a k) * M.a j + if j = k then 1 else 0
+'QEI.CCRModes.ccr'' depends on axioms: [propext]
+@QEI.CCRModes.star_comm : ∀ {ι : Type u_1} {A : Type u_2} [inst : DecidableEq ι] [inst_1 : Ring A] [inst_2 : StarRing A]
+  (M : QEI.CCRModes ι A) (j k : ι), star (M.a j) * star (M.a k) = star (M.a k) * star (M.a j)
+'QEI.CCRModes.star_comm' does not depend on any axioms
+@QEI.CCRModes.toAlg_star : ∀ {ι : Type u_1} {A : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Ring A]
+  [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] [StarModule ℂ A] (M : QEI.CCRModes ι A) (u : QEI.LinForm ι),
+  star (M.toAlg u) = M.toAlg u.star
+'QEI.CCRModes.toAlg_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.CCRModes.mul_eq_nord_add : ∀ {ι : Type u_1} {A : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Ring A] [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] (M : QEI.CCRModes ι A) (u v : QEI.LinForm ι),
+  M.toAlg u * M.toAlg v = M.nord u v + (∑ k, u.x k * v.y k) • 1
+'QEI.CCRModes.mul_eq_nord_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.CCRModes.nord_comm : ∀ {ι : Type u_1} {A : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Ring A]
+  [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] (M : QEI.CCRModes ι A) (u v : QEI.LinForm ι), M.nord u v = M.nord v u
+'QEI.CCRModes.nord_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.CCRModes.state_nord_ge : ∀ {ι : Type u_1} {A : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Ring A] [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] [StarModule ℂ A] (M : QEI.CCRModes ι A)
+  (S : QEI.State A) (u : QEI.LinForm ι), 0 ≤ S.ω (M.nord u.star u) + ↑(∑ k, ‖u.y k‖ ^ 2)
+'QEI.CCRModes.state_nord_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.CCRModes.nord_even_of_star : ∀ {ι : Type u_1} {A : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Ring A] [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] (M : QEI.CCRModes ι A) {O : ℝ → QEI.LinForm ι},
+  (∀ (ξ : ℝ), O (-ξ) = (O ξ).star) → ∀ (ξ : ℝ), M.nord (O (-ξ)).star (O (-ξ)) = M.nord (O ξ).star (O ξ)
+'QEI.CCRModes.nord_even_of_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.fold_half_line : ∀ {h c : ℝ → ℂ},
+  Integrable h volume →
+    (∀ (ξ : ℝ), h (-ξ) = h ξ) →
+      (∀ ξ > 0, 0 ≤ h ξ + c ξ) → IntegrableOn c (Ioi 0) volume → 0 ≤ (∫ (ξ : ℝ), h ξ) + 2 * ∫ (ξ : ℝ) in Ioi 0, c ξ
+'QEI.fold_half_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.QEIHyp : ℂ → (ℝ → ℂ) → Type
+'QEI.QEIHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_of_hyp : ∀ {E : ℂ} {c : ℝ → ℂ} (H : QEI.QEIHyp E c),
+  IntegrableOn c (Ioi 0) volume → 0 ≤ E + 2 * ∫ (ξ : ℝ) in Ioi 0, c ξ
+'QEI.qei_of_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_of_hyp_real : ∀ {E : ℂ} {r : ℝ → ℝ} (H : QEI.QEIHyp E fun ξ => ↑(r ξ)),
+  IntegrableOn r (Ioi 0) volume → -(2 * ∫ (ξ : ℝ) in Ioi 0, r ξ) ≤ E.re ∧ E.im = 0
+'QEI.qei_of_hyp_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.QEIHyp.trivial : {c : ℝ → ℂ} → (∀ ξ > 0, 0 ≤ c ξ) → QEI.QEIHyp 0 c
+'QEI.QEIHyp.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.QEIHyp.ofModes : {ι : Type u_1} →
+  {A : Type u_2} →
+    [inst : Fintype ι] →
+      [inst_1 : DecidableEq ι] →
+        [inst_2 : Ring A] →
+          [inst_3 : StarRing A] →
+            [inst_4 : Algebra ℂ A] →
+              [StarModule ℂ A] →
+                (M : QEI.CCRModes ι A) →
+                  (S : QEI.State A) →
+                    (O : ℝ → QEI.LinForm ι) →
+                      (∀ (ξ : ℝ), O (-ξ) = (O ξ).star) →
+                        Integrable (fun ξ => S.ω (M.nord (O ξ).star (O ξ))) volume →
+                          QEI.QEIHyp (∫ (ξ : ℝ), S.ω (M.nord (O ξ).star (O ξ))) fun ξ => ↑(∑ k, ‖(O ξ).y k‖ ^ 2)
+'QEI.QEIHyp.ofModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_finite_modes_of_unsplit : ∀ {ι : Type u_1} {A : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Ring A] [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] [StarModule ℂ A] (M : QEI.CCRModes ι A)
+  (S : QEI.State A) (O : ℝ → QEI.LinForm ι),
+  (∀ (ξ : ℝ), O (-ξ) = (O ξ).star) →
+    Integrable (fun ξ => S.ω (M.nord (O ξ).star (O ξ))) volume →
+      IntegrableOn (fun ξ => ∑ k, ‖(O ξ).y k‖ ^ 2) (Ioi 0) volume →
+        ∀ {E : ℂ},
+          E = ∫ (ξ : ℝ), S.ω (M.nord (O ξ).star (O ξ)) →
+            -(2 * ∫ (ξ : ℝ) in Ioi 0, ∑ k, ‖(O ξ).y k‖ ^ 2) ≤ E.re ∧ E.im = 0
+'QEI.qei_finite_modes_of_unsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.comm_pow_of_ccr : ∀ {R : Type u_1} [inst : Ring R] [inst_1 : Algebra ℝ R] {a b : R},
+  a * b - b * a = 1 → ∀ (n : ℕ), a * b ^ (n + 1) - b ^ (n + 1) * a = (↑n + 1) • b ^ n
+'QEI.comm_pow_of_ccr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.no_bounded_ccr : ∀ {R : Type u_1} [inst : NormedRing R] [NormedAlgebra ℝ R] [NormOneClass R] (a b : R),
+  a * b - b * a ≠ 1
+'QEI.no_bounded_ccr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.CCRModes.isEmpty_of_normed : ∀ {ι : Type u_1} [inst : DecidableEq ι] {B : Type u_2} [inst_1 : NormedRing B]
+  [inst_2 : StarRing B] [NormedAlgebra ℝ B] [NormOneClass B] (M : QEI.CCRModes ι B), IsEmpty ι
+'QEI.CCRModes.isEmpty_of_normed' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.zeroModes : QEI.CCRModes Empty ℂ
+'QEI.zeroModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.scalarState : QEI.State ℂ
+'QEI.scalarState' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.Fock.V : Type u_1 → Type u_1
+'QEI.Fock.V' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.IsAdj : {κ : Type u_1} → Module.End ℂ (QEI.Fock.V κ) → Module.End ℂ (QEI.Fock.V κ) → Prop
+'QEI.Fock.IsAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.apply_eq_sum : ∀ {κ : Type u_1} (f : Module.End ℂ (QEI.Fock.V κ)) (v : QEI.Fock.V κ) (m : κ → ℕ),
+  (f v) m = Finsupp.sum v fun n c => c * (f (Finsupp.single n 1)) m
+'QEI.Fock.apply_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.IsAdj.symm : ∀ {κ : Type u_1} {f g : Module.End ℂ (QEI.Fock.V κ)}, QEI.Fock.IsAdj f g → QEI.Fock.IsAdj g f
+'QEI.Fock.IsAdj.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.IsAdj.unique : ∀ {κ : Type u_1} {f g₁ g₂ : Module.End ℂ (QEI.Fock.V κ)},
+  QEI.Fock.IsAdj f g₁ → QEI.Fock.IsAdj f g₂ → g₁ = g₂
+'QEI.Fock.IsAdj.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.IsAdj.add : ∀ {κ : Type u_1} {f₁ g₁ f₂ g₂ : Module.End ℂ (QEI.Fock.V κ)},
+  QEI.Fock.IsAdj f₁ g₁ → QEI.Fock.IsAdj f₂ g₂ → QEI.Fock.IsAdj (f₁ + f₂) (g₁ + g₂)
+'QEI.Fock.IsAdj.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.IsAdj.smul : ∀ {κ : Type u_1} {f g : Module.End ℂ (QEI.Fock.V κ)},
+  QEI.Fock.IsAdj f g → ∀ (c : ℂ), QEI.Fock.IsAdj (c • f) ((starRingEnd ℂ) c • g)
+'QEI.Fock.IsAdj.smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.IsAdj.mul : ∀ {κ : Type u_1} {f₁ g₁ f₂ g₂ : Module.End ℂ (QEI.Fock.V κ)},
+  QEI.Fock.IsAdj f₁ g₁ → QEI.Fock.IsAdj f₂ g₂ → QEI.Fock.IsAdj (f₁ * f₂) (g₂ * g₁)
+'QEI.Fock.IsAdj.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.isAdj_one : ∀ {κ : Type u_1}, QEI.Fock.IsAdj 1 1
+'QEI.Fock.isAdj_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.isAdj_algebraMap : ∀ {κ : Type u_1} (c : ℂ),
+  QEI.Fock.IsAdj ((algebraMap ℂ (Module.End ℂ (QEI.Fock.V κ))) c)
+    ((algebraMap ℂ (Module.End ℂ (QEI.Fock.V κ))) ((starRingEnd ℂ) c))
+'QEI.Fock.isAdj_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.Fock.adjSubalg : (κ : Type u_1) → Subalgebra ℂ (Module.End ℂ (QEI.Fock.V κ))
+'QEI.Fock.adjSubalg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.mem_adjSubalg : ∀ {κ : Type u_1} {f : Module.End ℂ (QEI.Fock.V κ)},
+  f ∈ QEI.Fock.adjSubalg κ ↔ ∃ g, QEI.Fock.IsAdj f g
+'QEI.Fock.mem_adjSubalg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.Fock.FockAlg : Type u_1 → Type u_1
+'QEI.Fock.FockAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.ringAux : {κ : Type u_1} → Ring ↥(QEI.Fock.adjSubalg κ)
+'QEI.Fock.FockAlg.ringAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.instRing : {κ : Type u_1} → Ring (QEI.Fock.FockAlg κ)
+'QEI.Fock.FockAlg.instRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.val : {κ : Type u_1} → QEI.Fock.FockAlg κ → Module.End ℂ (QEI.Fock.V κ)
+'QEI.Fock.FockAlg.val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.mk : {κ : Type u_1} →
+  (f : Module.End ℂ (QEI.Fock.V κ)) → (∃ g, QEI.Fock.IsAdj f g) → QEI.Fock.FockAlg κ
+'QEI.Fock.FockAlg.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.val_mem : ∀ {κ : Type u_1} (x : QEI.Fock.FockAlg κ), ∃ g, QEI.Fock.IsAdj x.val g
+'QEI.Fock.FockAlg.val_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.ext : ∀ {κ : Type u_1} {x y : QEI.Fock.FockAlg κ}, x.val = y.val → x = y
+'QEI.Fock.FockAlg.ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.val_mk : ∀ {κ : Type u_1} (f : Module.End ℂ (QEI.Fock.V κ)) (h : ∃ g, QEI.Fock.IsAdj f g),
+  (QEI.Fock.FockAlg.mk f h).val = f
+'QEI.Fock.FockAlg.val_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.val_mul : ∀ {κ : Type u_1} (x y : QEI.Fock.FockAlg κ), (x * y).val = x.val * y.val
+'QEI.Fock.FockAlg.val_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.val_add : ∀ {κ : Type u_1} (x y : QEI.Fock.FockAlg κ), (x + y).val = x.val + y.val
+'QEI.Fock.FockAlg.val_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.val_sub : ∀ {κ : Type u_1} (x y : QEI.Fock.FockAlg κ), (x - y).val = x.val - y.val
+'QEI.Fock.FockAlg.val_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.val_one : ∀ {κ : Type u_1}, QEI.Fock.FockAlg.val 1 = 1
+'QEI.Fock.FockAlg.val_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.val_zero : ∀ {κ : Type u_1}, QEI.Fock.FockAlg.val 0 = 0
+'QEI.Fock.FockAlg.val_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.isAdj_val_algebraMap : ∀ {κ : Type u_1} (c : ℂ),
+  ∃ g, QEI.Fock.IsAdj ((algebraMap ℂ (Module.End ℂ (QEI.Fock.V κ))) c) g
+'QEI.Fock.FockAlg.isAdj_val_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.algMap : {κ : Type u_1} → ℂ →+* QEI.Fock.FockAlg κ
+'QEI.Fock.FockAlg.algMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.instAlgebra : {κ : Type u_1} → Algebra ℂ (QEI.Fock.FockAlg κ)
+'QEI.Fock.FockAlg.instAlgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.FockAlg.val_smul : ∀ {κ : Type u_1} (c : ℂ) (x : QEI.Fock.FockAlg κ), (c • x).val = c • x.val
+'QEI.Fock.FockAlg.val_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.adj : {κ : Type u_1} → QEI.Fock.FockAlg κ → Module.End ℂ (QEI.Fock.V κ)
+'QEI.Fock.adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.isAdj_adj : ∀ {κ : Type u_1} (x : QEI.Fock.FockAlg κ), QEI.Fock.IsAdj x.val (QEI.Fock.adj x)
+'QEI.Fock.isAdj_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.adj_eq : ∀ {κ : Type u_1} {x : QEI.Fock.FockAlg κ} {g : Module.End ℂ (QEI.Fock.V κ)},
+  QEI.Fock.IsAdj x.val g → QEI.Fock.adj x = g
+'QEI.Fock.adj_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.val_star : ∀ {κ : Type u_1} (x : QEI.Fock.FockAlg κ), (star x).val = QEI.Fock.adj x
+'QEI.Fock.val_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.instStarFockAlg : {κ : Type u_1} → Star (QEI.Fock.FockAlg κ)
+'QEI.Fock.instStarFockAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.instStarRingFockAlg : {κ : Type u_1} → StarRing (QEI.Fock.FockAlg κ)
+'QEI.Fock.instStarRingFockAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.instStarModuleComplexFockAlg : ∀ {κ : Type u_1}, StarModule ℂ (QEI.Fock.FockAlg κ)
+'QEI.Fock.instStarModuleComplexFockAlg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.Fock.rt : ℕ → ℂ
+'QEI.Fock.rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.Fock.rt_mul_rt : ∀ (m : ℕ), QEI.Fock.rt m * QEI.Fock.rt m = ↑m
+'QEI.Fock.rt_mul_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.Fock.rt_zero : QEI.Fock.rt 0 = 0
+'QEI.Fock.rt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.Fock.rt_one : QEI.Fock.rt 1 = 1
+'QEI.Fock.rt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.Fock.conj_rt : ∀ (m : ℕ), (starRingEnd ℂ) (QEI.Fock.rt m) = QEI.Fock.rt m
+'QEI.Fock.conj_rt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.annih : {κ : Type u_1} → [DecidableEq κ] → κ → Module.End ℂ (QEI.Fock.V κ)
+'QEI.Fock.annih' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.creat : {κ : Type u_1} → [DecidableEq κ] → κ → Module.End ℂ (QEI.Fock.V κ)
+'QEI.Fock.creat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.annih_single : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ) (n : κ → ℕ) (c : ℂ),
+  (QEI.Fock.annih k) (Finsupp.single n c) = Finsupp.single (Function.update n k (n k - 1)) (c * QEI.Fock.rt (n k))
+'QEI.Fock.annih_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.creat_single : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ) (n : κ → ℕ) (c : ℂ),
+  (QEI.Fock.creat k) (Finsupp.single n c) = Finsupp.single (Function.update n k (n k + 1)) (c * QEI.Fock.rt (n k + 1))
+'QEI.Fock.creat_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.isAdj_annih : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ),
+  QEI.Fock.IsAdj (QEI.Fock.annih k) (QEI.Fock.creat k)
+'QEI.Fock.isAdj_annih' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.annih_creat_comm : ∀ {κ : Type u_1} [inst : DecidableEq κ] (j k : κ),
+  QEI.Fock.annih j * QEI.Fock.creat k - QEI.Fock.creat k * QEI.Fock.annih j = if j = k then 1 else 0
+'QEI.Fock.annih_creat_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.annih_comm : ∀ {κ : Type u_1} [inst : DecidableEq κ] (j k : κ),
+  QEI.Fock.annih j * QEI.Fock.annih k = QEI.Fock.annih k * QEI.Fock.annih j
+'QEI.Fock.annih_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.fockA : {κ : Type u_1} → [DecidableEq κ] → κ → QEI.Fock.FockAlg κ
+'QEI.Fock.fockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.val_fockA : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ), (QEI.Fock.fockA k).val = QEI.Fock.annih k
+'QEI.Fock.val_fockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.val_star_fockA : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ),
+  (star (QEI.Fock.fockA k)).val = QEI.Fock.creat k
+'QEI.Fock.val_star_fockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.Fock.fockModes : (κ : Type u_1) → [inst : DecidableEq κ] → QEI.CCRModes κ (QEI.Fock.FockAlg κ)
+'QEI.Fock.fockModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.Fock.vacuum : (κ : Type u_1) → QEI.State (QEI.Fock.FockAlg κ)
+'QEI.Fock.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.vacuum_a_astar : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ),
+  (QEI.Fock.vacuum κ).ω ((QEI.Fock.fockModes κ).a k * star ((QEI.Fock.fockModes κ).a k)) = 1
+'QEI.Fock.vacuum_a_astar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.state_nord_ge_fock : ∀ {κ : Type u_1} [inst : Fintype κ] [inst_1 : DecidableEq κ] (u : QEI.LinForm κ),
+  0 ≤ (QEI.Fock.vacuum κ).ω ((QEI.Fock.fockModes κ).nord u.star u) + ↑(∑ k, ‖u.y k‖ ^ 2)
+'QEI.Fock.state_nord_ge_fock' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+SHA256 QEI_M1.lean 5f2019d7b16ea4ca11d2a49709837421d29e0a8f5408bc4caa272e9f6695f713
+STANDARD_ONLY QEI_M1.lean 83/83
+===== QEI_Fourier.lean  (32 declarations)
+@QEI.fourier_neg_of_real : ∀ {g : ℝ → ℂ},
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) → ∀ (ξ : ℝ), 𝓕 g (-ξ) = (starRingEnd ℂ) (𝓕 g ξ)
+'QEI.fourier_neg_of_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.norm_fourier_neg_of_real : ∀ {g : ℝ → ℂ},
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) → ∀ (ξ : ℝ), ‖𝓕 g (-ξ)‖ = ‖𝓕 g ξ‖
+'QEI.norm_fourier_neg_of_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.fourier_modulate : ∀ (g : ℝ → ℂ) (c ξ : ℝ),
+  𝓕 (fun t => Complex.exp (↑(2 * π * c * t) * Complex.I) * g t) ξ = 𝓕 g (ξ - c)
+'QEI.fourier_modulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.hasTemperateGrowth_modulation : ∀ (c : ℝ),
+  Function.HasTemperateGrowth fun t => Complex.exp (↑(2 * π * c * t) * Complex.I)
+'QEI.hasTemperateGrowth_modulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.modulate : 𝓢(ℝ, ℂ) → ℝ → 𝓢(ℝ, ℂ)
+'QEI.modulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.modulate_apply : ∀ (g : 𝓢(ℝ, ℂ)) (c t : ℝ), (QEI.modulate g c) t = Complex.exp (↑(2 * π * c * t) * Complex.I) * g t
+'QEI.modulate_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.integral_conj_fourier_shift : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ (a b : ℝ), ∫ (ξ : ℝ), (starRingEnd ℂ) (𝓕 (⇑g) (a - ξ)) * 𝓕 (⇑g) (b - ξ) = 𝓕 (fun t => g t ^ 2) (b - a)
+'QEI.integral_conj_fourier_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.integral_norm_sq_deriv : ∀ (f : 𝓢(ℝ, ℂ)),
+  ∫ (x : ℝ), ‖deriv (⇑f) x‖ ^ 2 = ∫ (ξ : ℝ), (2 * π * ξ) ^ 2 * ‖𝓕 (⇑f) ξ‖ ^ 2
+'QEI.integral_norm_sq_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.fourier_deriv_apply : ∀ (f : 𝓢(ℝ, ℂ)) (ξ : ℝ), 𝓕 (deriv ⇑f) ξ = 2 * ↑π * Complex.I * ↑ξ * 𝓕 (⇑f) ξ
+'QEI.fourier_deriv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.integral_norm_sq_deriv2 : ∀ (f : 𝓢(ℝ, ℂ)),
+  ∫ (x : ℝ), ‖deriv (deriv ⇑f) x‖ ^ 2 = ∫ (ξ : ℝ), (2 * π * ξ) ^ 4 * ‖𝓕 (⇑f) ξ‖ ^ 2
+'QEI.integral_norm_sq_deriv2' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.integrable_pow_mul_norm_sq : ∀ (f : 𝓢(ℝ, ℂ)) (n : ℕ), Integrable (fun ξ => ξ ^ n * ‖f ξ‖ ^ 2) volume
+'QEI.integrable_pow_mul_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.integrable_pow_mul_norm_sq_fourier : ∀ (g : 𝓢(ℝ, ℂ)) (n : ℕ), Integrable (fun ξ => ξ ^ n * ‖𝓕 (⇑g) ξ‖ ^ 2) volume
+'QEI.integrable_pow_mul_norm_sq_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.integrable_norm_sq_fourier : ∀ (g : 𝓢(ℝ, ℂ)), Integrable (fun ξ => ‖𝓕 (⇑g) ξ‖ ^ 2) volume
+'QEI.integrable_norm_sq_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.continuous_norm_sq_fourier : ∀ (g : 𝓢(ℝ, ℂ)), Continuous fun ξ => ‖𝓕 (⇑g) ξ‖ ^ 2
+'QEI.continuous_norm_sq_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.integral_of_even : ∀ {ψ : ℝ → ℝ}, (∀ (u : ℝ), ψ (-u) = ψ u) → ∫ (u : ℝ), ψ u = 2 * ∫ (u : ℝ) in Ioi 0, ψ u
+'QEI.integral_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.setIntegral_Ioi_comp_add : ∀ (G : ℝ → ℝ) (c : ℝ), ∫ (κ : ℝ) in Ioi 0, G (κ + c) = ∫ (u : ℝ) in Ioi c, G u
+'QEI.setIntegral_Ioi_comp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.integral_Ioi_Ioi_pow : ∀ {φ : ℝ → ℝ},
+  Continuous φ →
+    (∀ (u : ℝ), 0 ≤ φ u) →
+      ∀ (n : ℕ),
+        IntegrableOn (fun u => u ^ (n + 1) * φ u) (Ioi 0) volume →
+          IntegrableOn (fun ξ => ∫ (κ : ℝ) in Ioi 0, κ ^ n * φ (κ + ξ)) (Ioi 0) volume ∧
+            ∫ (ξ : ℝ) (κ : ℝ) in Ioi 0, κ ^ n * φ (κ + ξ) = 1 / (↑n + 1) * ∫ (u : ℝ) in Ioi 0, u ^ (n + 1) * φ u
+'QEI.integral_Ioi_Ioi_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.two_pi_integral_Ioi_sq : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    2 * π * ∫ (u : ℝ) in Ioi 0, u ^ 2 * ‖𝓕 (⇑g) u‖ ^ 2 = 1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2
+'QEI.two_pi_integral_Ioi_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.two_pi_sq_integral_Ioi_pow4 : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    2 * π ^ 2 * ∫ (u : ℝ) in Ioi 0, u ^ 4 * ‖𝓕 (⇑g) u‖ ^ 2 = 1 / (16 * π ^ 2) * ∫ (t : ℝ), ‖deriv (deriv ⇑g) t‖ ^ 2
+'QEI.two_pi_sq_integral_Ioi_pow4' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.vacC : 𝓢(ℝ, ℂ) → ℝ → ℝ
+'QEI.vacC' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.vacC3 : 𝓢(ℝ, ℂ) → ℝ → ℝ
+'QEI.vacC3' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.vacC_nonneg : ∀ (g : 𝓢(ℝ, ℂ)) (ξ : ℝ), 0 ≤ QEI.vacC g ξ
+'QEI.vacC_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.vacC3_nonneg : ∀ (g : 𝓢(ℝ, ℂ)) (ξ : ℝ), 0 ≤ QEI.vacC3 g ξ
+'QEI.vacC3_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.two_integral_vacC : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    IntegrableOn (QEI.vacC g) (Ioi 0) volume ∧
+      2 * ∫ (ξ : ℝ) in Ioi 0, QEI.vacC g ξ = 1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2
+'QEI.two_integral_vacC' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.two_integral_vacC3 : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    IntegrableOn (QEI.vacC3 g) (Ioi 0) volume ∧
+      2 * ∫ (ξ : ℝ) in Ioi 0, QEI.vacC3 g ξ = 1 / (16 * π ^ 2) * ∫ (t : ℝ), ‖deriv (deriv ⇑g) t‖ ^ 2
+'QEI.two_integral_vacC3' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.sum_range_add_one : ∀ (K : ℕ), ∑ m ∈ Finset.range K, (↑m + 1) = ↑K * (↑K + 1) / 2
+'QEI.sum_range_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.sum_range_ite_le : ∀ (N : ℕ) {x : ℝ},
+  0 ≤ x → (∑ m ∈ Finset.range N, if ↑m + 1 < x then ↑m + 1 else 0) ≤ x * (x + 1) / 2
+'QEI.sum_range_ite_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.boxC : 𝓢(ℝ, ℂ) → ℝ → ℕ → ℝ → ℝ
+'QEI.boxC' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.box_cnumber_le : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (N : ℕ),
+          IntegrableOn (QEI.boxC g L N) (Ioi 0) volume ∧
+            2 * ∫ (ξ : ℝ) in Ioi 0, QEI.boxC g L N ξ ≤
+              (1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2
+'QEI.box_cnumber_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.vacC_eq_integral_R1 : ∀ (g : 𝓢(ℝ, ℂ)) (ξ : ℝ), QEI.vacC g ξ = ∫ (κ : ℝ), π * |κ| * ‖𝓕 (⇑g) (|κ| + ξ)‖ ^ 2
+'QEI.vacC_eq_integral_R1' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.vacC3_eq_integral_R3 : ∀ (g : 𝓢(ℝ, ℂ)) (ξ : ℝ),
+  QEI.vacC3 g ξ = ∫ (κ : EuclideanSpace ℝ (Fin 3)), π * ‖κ‖ * ‖𝓕 (⇑g) (‖κ‖ + ξ)‖ ^ 2
+'QEI.vacC3_eq_integral_R3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.flanagan_integrand : ∀ {g : ℝ → ℝ} {t : ℝ},
+  DifferentiableAt ℝ g t → g t ≠ 0 → deriv (fun s => g s ^ 2) t ^ 2 / g t ^ 2 = 4 * deriv g t ^ 2
+'QEI.flanagan_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+SHA256 QEI_Fourier.lean 290d4c6c61f888f3245e8bb0b6f4abd1baa5374341fb6c2e87ba82faa4f699ea
+STANDARD_ONLY QEI_Fourier.lean 32/32
+===== QEI_M2.lean  (47 declarations)
+@QEI.QEIHyp.ofModesSum : {ι : Type u_1} →
+  {A : Type u_2} →
+    {Q : Type u_3} →
+      [inst : Fintype ι] →
+        [inst_1 : DecidableEq ι] →
+          [inst_2 : Ring A] →
+            [inst_3 : StarRing A] →
+              [inst_4 : Algebra ℂ A] →
+                [StarModule ℂ A] →
+                  [inst_6 : Fintype Q] →
+                    (M : QEI.CCRModes ι A) →
+                      (S : QEI.State A) →
+                        (O : Q → ℝ → QEI.LinForm ι) →
+                          (∀ (q : Q) (ξ : ℝ), O q (-ξ) = (O q ξ).star) →
+                            Integrable (fun ξ => ∑ q, S.ω (M.nord (O q ξ).star (O q ξ))) volume →
+                              QEI.QEIHyp (∫ (ξ : ℝ), ∑ q, S.ω (M.nord (O q ξ).star (O q ξ))) fun ξ =>
+                                ↑(∑ q, ∑ k, ‖(O q ξ).y k‖ ^ 2)
+'QEI.QEIHyp.ofModesSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.cexpI : ℝ → ℂ
+'QEI.cexpI' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.norm_cexpI : ∀ (s : ℝ), ‖QEI.cexpI s‖ = 1
+'QEI.norm_cexpI' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.conj_cexpI : ∀ (s : ℝ), (starRingEnd ℂ) (QEI.cexpI s) = QEI.cexpI (-s)
+'QEI.conj_cexpI' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.continuous_cexpI_mul : ∀ (f : ℝ), Continuous fun t => QEI.cexpI (f * t)
+'QEI.continuous_cexpI_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.LinForm.coef : {ι : Type u_1} → QEI.LinForm ι → Bool → ι → ℂ
+'QEI.LinForm.coef' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.amp : {ι : Type u_1} → (ι → ℂ) → Bool → ι → ℂ
+'QEI.amp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.frq : {ι : Type u_1} → (ι → ℝ) → Bool → ι → ℝ
+'QEI.frq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.fieldForm : {ι : Type u_1} → {Q : Type u_2} → (Q → ι → ℂ) → (ι → ℝ) → Q → ℝ → QEI.LinForm ι
+'QEI.fieldForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.smearForm : {ι : Type u_1} → {Q : Type u_2} → 𝓢(ℝ, ℂ) → (Q → ι → ℂ) → (ι → ℝ) → Q → ℝ → QEI.LinForm ι
+'QEI.smearForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.energy : {ι : Type u_1} →
+  {A : Type u_2} →
+    {Q : Type u_3} →
+      [Fintype ι] →
+        [inst : DecidableEq ι] →
+          [inst_1 : Ring A] →
+            [inst_2 : StarRing A] →
+              [inst_3 : Algebra ℂ A] →
+                [Fintype Q] → QEI.CCRModes ι A → QEI.State A → 𝓢(ℝ, ℂ) → (Q → ι → ℂ) → (ι → ℝ) → ℂ
+'QEI.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.fieldForm_star : ∀ {ι : Type u_1} {Q : Type u_2} (p : Q → ι → ℂ) (ν : ι → ℝ) (q : Q) (t : ℝ),
+  (QEI.fieldForm p ν q t).star = QEI.fieldForm p ν q t
+'QEI.fieldForm_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.fieldForm_coef : ∀ {ι : Type u_1} {Q : Type u_2} (p : Q → ι → ℂ) (ν : ι → ℝ) (q : Q) (t : ℝ) (s : Bool) (k : ι),
+  (QEI.fieldForm p ν q t).coef s k = QEI.amp (p q) s k * QEI.cexpI (QEI.frq ν s k * t)
+'QEI.fieldForm_coef' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.smearForm_coef : ∀ {ι : Type u_1} {Q : Type u_2} (g : 𝓢(ℝ, ℂ)) (p : Q → ι → ℂ) (ν : ι → ℝ) (q : Q) (ξ : ℝ)
+  (s : Bool) (k : ι), (QEI.smearForm g p ν q ξ).coef s k = QEI.amp (p q) s k * 𝓕 (⇑g) (-QEI.frq ν s k - ξ)
+'QEI.smearForm_coef' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.smearForm_star_coef : ∀ {ι : Type u_1} {Q : Type u_2} (g : 𝓢(ℝ, ℂ)) (p : Q → ι → ℂ) (ν : ι → ℝ) (q : Q) (ξ : ℝ)
+  (s : Bool) (k : ι),
+  (QEI.smearForm g p ν q ξ).star.coef s k = QEI.amp (p q) s k * (starRingEnd ℂ) (𝓕 (⇑g) (QEI.frq ν s k - ξ))
+'QEI.smearForm_star_coef' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.smearForm_x_eq_integral : ∀ {ι : Type u_1} {Q : Type u_2} (g : 𝓢(ℝ, ℂ)) (p : Q → ι → ℂ) (ν : ι → ℝ) (q : Q) (ξ : ℝ)
+  (k : ι), (QEI.smearForm g p ν q ξ).x k = ∫ (t : ℝ), g t * QEI.cexpI (ξ * t) * (QEI.fieldForm p ν q t).x k
+'QEI.smearForm_x_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.smearForm_y_eq_integral : ∀ {ι : Type u_1} {Q : Type u_2} (g : 𝓢(ℝ, ℂ)) (p : Q → ι → ℂ) (ν : ι → ℝ) (q : Q) (ξ : ℝ)
+  (k : ι), (QEI.smearForm g p ν q ξ).y k = ∫ (t : ℝ), g t * QEI.cexpI (ξ * t) * (QEI.fieldForm p ν q t).y k
+'QEI.smearForm_y_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.smearForm_neg : ∀ {ι : Type u_1} {Q : Type u_2} (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ (p : Q → ι → ℂ) (ν : ι → ℝ) (q : Q) (ξ : ℝ), QEI.smearForm g p ν q (-ξ) = (QEI.smearForm g p ν q ξ).star
+'QEI.smearForm_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.omega_nord_eq : ∀ {ι : Type u_1} {A : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Ring A]
+  [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] (M : QEI.CCRModes ι A) (S : QEI.State A) (u v : QEI.LinForm ι),
+  S.ω (M.nord u v) =
+    ∑ j,
+      ∑ k,
+        ∑ s₁,
+          ∑ s₂,
+            u.coef s₁ j * v.coef s₂ k *
+              S.ω
+                (match s₁, s₂ with
+                | false, false => M.a j * M.a k
+                | false, true => star (M.a k) * M.a j
+                | true, false => star (M.a j) * M.a k
+                | true, true => star (M.a j) * star (M.a k))
+'QEI.omega_nord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.pair_time : ∀ (g : 𝓢(ℝ, ℂ)) (a₁ a₂ : ℂ) (f₁ f₂ : ℝ),
+  ∫ (t : ℝ), g t ^ 2 * (a₁ * QEI.cexpI (f₁ * t) * (a₂ * QEI.cexpI (f₂ * t))) =
+    a₁ * a₂ * 𝓕 (fun t => g t ^ 2) (-(f₁ + f₂))
+'QEI.pair_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.integrable_pair_time : ∀ (g : 𝓢(ℝ, ℂ)) (a₁ a₂ : ℂ) (f₁ f₂ : ℝ),
+  Integrable (fun t => g t ^ 2 * (a₁ * QEI.cexpI (f₁ * t) * (a₂ * QEI.cexpI (f₂ * t)))) volume
+'QEI.integrable_pair_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.pair_freq : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ (a₁ a₂ : ℂ) (f₁ f₂ : ℝ),
+      ∫ (ξ : ℝ), a₁ * (starRingEnd ℂ) (𝓕 (⇑g) (f₁ - ξ)) * (a₂ * 𝓕 (⇑g) (-f₂ - ξ)) =
+        a₁ * a₂ * 𝓕 (fun t => g t ^ 2) (-(f₁ + f₂))
+'QEI.pair_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.integrable_pair_freq : ∀ (g : 𝓢(ℝ, ℂ)) (a₁ a₂ : ℂ) (f₁ f₂ : ℝ),
+  Integrable (fun ξ => a₁ * (starRingEnd ℂ) (𝓕 (⇑g) (f₁ - ξ)) * (a₂ * 𝓕 (⇑g) (-f₂ - ξ))) volume
+'QEI.integrable_pair_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.twoPt : {ι : Type u_1} →
+  {A : Type u_2} →
+    [inst : DecidableEq ι] →
+      [inst_1 : Ring A] →
+        [inst_2 : StarRing A] → [inst_3 : Algebra ℂ A] → QEI.CCRModes ι A → QEI.State A → ι → ι → Bool → Bool → ℂ
+'QEI.twoPt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.unsplit : ∀ {ι : Type u_1} {A : Type u_2} {Q : Type u_3} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Ring A] [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] [inst_5 : Fintype Q] (M : QEI.CCRModes ι A)
+  (S : QEI.State A) (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ (p : Q → ι → ℂ) (ν : ι → ℝ),
+      Integrable (fun t => g t ^ 2 * S.ω (∑ q, M.nord (QEI.fieldForm p ν q t) (QEI.fieldForm p ν q t))) volume ∧
+        Integrable (fun ξ => ∑ q, S.ω (M.nord (QEI.smearForm g p ν q ξ).star (QEI.smearForm g p ν q ξ))) volume ∧
+          QEI.energy M S g p ν = ∫ (ξ : ℝ), ∑ q, S.ω (M.nord (QEI.smearForm g p ν q ξ).star (QEI.smearForm g p ν q ξ))
+'QEI.unsplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_modes : ∀ {ι : Type u_1} {A : Type u_2} {Q : Type u_3} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Ring A] [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] [StarModule ℂ A] [inst_6 : Fintype Q]
+  (M : QEI.CCRModes ι A) (S : QEI.State A) (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ (p : Q → ι → ℂ) (ν : ι → ℝ),
+      -(2 * ∫ (ξ : ℝ) in Ioi 0, ∑ q, ∑ k, ‖(QEI.smearForm g p ν q ξ).y k‖ ^ 2) ≤ (QEI.energy M S g p ν).re ∧
+        (QEI.energy M S g p ν).im = 0
+'QEI.qei_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.smearForm_cnumber : ∀ {ι : Type u_1} {Q : Type u_2} [inst : Fintype ι] [inst_1 : Fintype Q] (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ (p : Q → ι → ℂ) (ν : ι → ℝ) (ξ : ℝ),
+      ∑ q, ∑ k, ‖(QEI.smearForm g p ν q ξ).y k‖ ^ 2 = ∑ k, (∑ q, ‖p q k‖ ^ 2) * ‖𝓕 (⇑g) (ν k + ξ)‖ ^ 2
+'QEI.smearForm_cnumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.BoxMode : ℕ → Type
+'QEI.BoxMode' does not depend on any axioms
+QEI.boxOmega : ℝ → {N : ℕ} → QEI.BoxMode N → ℝ
+'QEI.boxOmega' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.boxK : ℝ → {N : ℕ} → QEI.BoxMode N → ℝ
+'QEI.boxK' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.boxNu : ℝ → {N : ℕ} → QEI.BoxMode N → ℝ
+'QEI.boxNu' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.boxMode : ℝ → {N : ℕ} → QEI.BoxMode N → ℝ → ℝ → ℂ
+'QEI.boxMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.boxP : ℝ → {N : ℕ} → Bool → QEI.BoxMode N → ℂ
+'QEI.boxP' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.boxOmega_pos : ∀ {L : ℝ}, 0 < L → ∀ {N : ℕ} (i : QEI.BoxMode N), 0 < QEI.boxOmega L i
+'QEI.boxOmega_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.boxNu_eq : ∀ (L : ℝ), L ≠ 0 → ∀ {N : ℕ} (i : QEI.BoxMode N), QEI.boxNu L i = QEI.boxOmega L i / (2 * π)
+'QEI.boxNu_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.boxMode_hasDerivAt_t : ∀ {L : ℝ},
+  0 < L →
+    ∀ {N : ℕ} (i : QEI.BoxMode N) (t : ℝ),
+      HasDerivAt (fun t => QEI.boxMode L i t 0) (↑√2 * (QEI.boxP L false i * QEI.cexpI (-QEI.boxNu L i * t))) t
+'QEI.boxMode_hasDerivAt_t' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.boxMode_hasDerivAt_x : ∀ {L : ℝ},
+  0 < L →
+    ∀ {N : ℕ} (i : QEI.BoxMode N) (t : ℝ),
+      HasDerivAt (fun x => QEI.boxMode L i t x) (↑√2 * (QEI.boxP L true i * QEI.cexpI (-QEI.boxNu L i * t))) 0
+'QEI.boxMode_hasDerivAt_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.box_weight : ∀ {L : ℝ}, 0 < L → ∀ {N : ℕ} (i : QEI.BoxMode N), ∑ q, ‖QEI.boxP L q i‖ ^ 2 = π * (↑↑i.1 + 1) / L ^ 2
+'QEI.box_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.boxEnergy : {A : Type u_1} →
+  [inst : Ring A] →
+    [inst_1 : StarRing A] →
+      [inst_2 : Algebra ℂ A] → ℝ → (N : ℕ) → QEI.CCRModes (QEI.BoxMode N) A → QEI.State A → 𝓢(ℝ, ℂ) → ℂ
+'QEI.boxEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.box_cnumber_eq : ∀ {L : ℝ},
+  0 < L →
+    ∀ (N : ℕ) (g : 𝓢(ℝ, ℂ)),
+      (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+        ∀ (ξ : ℝ), ∑ q, ∑ k, ‖(QEI.smearForm g (QEI.boxP L) (QEI.boxNu L) q ξ).y k‖ ^ 2 = QEI.boxC g L N ξ
+'QEI.box_cnumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_box_1p1 : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]
+  (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (N : ℕ) (M : QEI.CCRModes (QEI.BoxMode N) A) (S : QEI.State A),
+          -((1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+              (QEI.boxEnergy L N M S g).re ∧
+            (QEI.boxEnergy L N M S g).im = 0
+'QEI.qei_box_1p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.qei_box_1p1_fock : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (N : ℕ),
+          -((1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+            (QEI.boxEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) (QEI.Fock.vacuum (QEI.BoxMode N)) g).re
+'QEI.qei_box_1p1_fock' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.qei_box_bound_tendsto : ∀ (g : 𝓢(ℝ, ℂ)),
+  Tendsto (fun L => (1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2)
+    atTop (𝓝 (1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2))
+'QEI.qei_box_bound_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.qei_flat_1p1_of_interface : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {E : ℂ} (H : QEI.QEIHyp E fun ξ => ↑(QEI.vacC g ξ)),
+      -(1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) ≤ E.re ∧ E.im = 0
+'QEI.qei_flat_1p1_of_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.qei_flat_3p1_of_interface : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {E : ℂ} (H : QEI.QEIHyp E fun ξ => ↑(QEI.vacC3 g ξ)),
+      -(1 / (16 * π ^ 2) * ∫ (t : ℝ), ‖deriv (deriv ⇑g) t‖ ^ 2) ≤ E.re ∧ E.im = 0
+'QEI.qei_flat_3p1_of_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.QEIHyp.vac1p1 : (g : 𝓢(ℝ, ℂ)) → QEI.QEIHyp 0 fun ξ => ↑(QEI.vacC g ξ)
+'QEI.QEIHyp.vac1p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.QEIHyp.vac3p1 : (g : 𝓢(ℝ, ℂ)) → QEI.QEIHyp 0 fun ξ => ↑(QEI.vacC3 g ξ)
+'QEI.QEIHyp.vac3p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+SHA256 QEI_M2.lean c7dff85d410f525376a69bb9c3811b17fce91cfb9fa97ff53c021d646d2c82b2
+STANDARD_ONLY QEI_M2.lean 47/47
+===== QEI_M3.lean  (55 declarations)
+QEI.sum_range_ite_ge_aux : ∀ (N : ℕ) {x : ℝ},
+  0 ≤ x → x ≤ ↑N + 1 → x * (x - 1) / 2 ≤ ∑ m ∈ Finset.range N, if ↑m + 1 < x then ↑m + 1 else 0
+'QEI.sum_range_ite_ge_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.sum_range_ite_ge : ∀ (N : ℕ) {x : ℝ},
+  0 ≤ x →
+    (x * (x - 1) / 2 - if ↑N + 1 < x then x ^ 2 / 2 else 0) ≤ ∑ m ∈ Finset.range N, if ↑m + 1 < x then ↑m + 1 else 0
+'QEI.sum_range_ite_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.box_cnumber_ge : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (N : ℕ),
+          ((1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) - 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) -
+              2 * π * ∫ (u : ℝ) in Ioi ((↑N + 1) / L), u ^ 2 * ‖𝓕 (⇑g) u‖ ^ 2 ≤
+            2 * ∫ (ξ : ℝ) in Ioi 0, QEI.boxC g L N ξ
+'QEI.box_cnumber_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.two_integral_boxC_tendsto : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ (Nf : ℝ → ℕ),
+      Tendsto (fun L => (↑(Nf L) + 1) / L) atTop atTop →
+        Tendsto (fun L => 2 * ∫ (ξ : ℝ) in Ioi 0, QEI.boxC g L (Nf L) ξ) atTop
+          (𝓝 (2 * ∫ (ξ : ℝ) in Ioi 0, QEI.vacC g ξ))
+'QEI.two_integral_boxC_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.cutoff_sq_tendsto : Tendsto (fun L => (↑⌊L ^ 2⌋₊ + 1) / L) atTop atTop
+'QEI.cutoff_sq_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.State.conjBy : {A : Type u_1} →
+  [inst : Ring A] →
+    [inst_1 : StarRing A] →
+      [inst_2 : Algebra ℂ A] → (S : QEI.State A) → (B : A) → (r : ℝ) → 0 < r → S.ω (star B * B) = ↑r → QEI.State A
+'QEI.State.conjBy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.State.conjBy_apply : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A]
+  (S : QEI.State A) (B : A) (r : ℝ) (hr : 0 < r) (hB : S.ω (star B * B) = ↑r) (x : A),
+  (S.conjBy B r hr hB).ω x = ↑r⁻¹ * S.ω (star B * x * B)
+'QEI.State.conjBy_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.creat_apply_zero : ∀ {κ : Type u_1} [inst : DecidableEq κ] (j : κ) (w : QEI.Fock.V κ),
+  ((QEI.Fock.creat j) w) 0 = 0
+'QEI.Fock.creat_apply_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.vacuum_mul_fockA : ∀ {κ : Type u_1} [inst : DecidableEq κ] (z : QEI.Fock.FockAlg κ) (j : κ),
+  (QEI.Fock.vacuum κ).ω (z * QEI.Fock.fockA j) = 0
+'QEI.Fock.vacuum_mul_fockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.vacuum_star_fockA_mul : ∀ {κ : Type u_1} [inst : DecidableEq κ] (z : QEI.Fock.FockAlg κ) (j : κ),
+  (QEI.Fock.vacuum κ).ω (star (QEI.Fock.fockA j) * z) = 0
+'QEI.Fock.vacuum_star_fockA_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.fockA_comm : ∀ {κ : Type u_1} [inst : DecidableEq κ] (j l : κ),
+  QEI.Fock.fockA j * QEI.Fock.fockA l = QEI.Fock.fockA l * QEI.Fock.fockA j
+'QEI.Fock.fockA_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.star_fockA_comm : ∀ {κ : Type u_1} [inst : DecidableEq κ] (j l : κ),
+  star (QEI.Fock.fockA j) * star (QEI.Fock.fockA l) = star (QEI.Fock.fockA l) * star (QEI.Fock.fockA j)
+'QEI.Fock.star_fockA_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.fockA_comm_star : ∀ {κ : Type u_1} [inst : DecidableEq κ] {j k : κ},
+  j ≠ k → QEI.Fock.fockA j * star (QEI.Fock.fockA k) = star (QEI.Fock.fockA k) * QEI.Fock.fockA j
+'QEI.Fock.fockA_comm_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.sqz : {κ : Type u_1} → [DecidableEq κ] → κ → ℂ → QEI.Fock.FockAlg κ
+'QEI.Fock.sqz' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.fockA_mul_sqz : ∀ {κ : Type u_1} [inst : DecidableEq κ] {j k : κ},
+  j ≠ k → ∀ (c : ℂ), QEI.Fock.fockA j * QEI.Fock.sqz k c = QEI.Fock.sqz k c * QEI.Fock.fockA j
+'QEI.Fock.fockA_mul_sqz' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.star_sqz_mul_star_fockA : ∀ {κ : Type u_1} [inst : DecidableEq κ] {j k : κ},
+  j ≠ k →
+    ∀ (c : ℂ), star (QEI.Fock.sqz k c) * star (QEI.Fock.fockA j) = star (QEI.Fock.fockA j) * star (QEI.Fock.sqz k c)
+'QEI.Fock.star_sqz_mul_star_fockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.kill_right : ∀ {κ : Type u_1} [inst : DecidableEq κ] {j k : κ},
+  j ≠ k →
+    ∀ (c : ℂ) (y : QEI.Fock.FockAlg κ),
+      (QEI.Fock.vacuum κ).ω (star (QEI.Fock.sqz k c) * (y * QEI.Fock.fockA j) * QEI.Fock.sqz k c) = 0
+'QEI.Fock.kill_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.kill_left : ∀ {κ : Type u_1} [inst : DecidableEq κ] {j k : κ},
+  j ≠ k →
+    ∀ (c : ℂ) (y : QEI.Fock.FockAlg κ),
+      (QEI.Fock.vacuum κ).ω (star (QEI.Fock.sqz k c) * (star (QEI.Fock.fockA j) * y) * QEI.Fock.sqz k c) = 0
+'QEI.Fock.kill_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.pairOp : {κ : Type u_1} → [DecidableEq κ] → κ → κ → Bool → Bool → QEI.Fock.FockAlg κ
+'QEI.Fock.pairOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.sqz_pair_offdiag : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ) (c : ℂ) {j l : κ},
+  ¬(j = k ∧ l = k) →
+    ∀ (s₁ s₂ : Bool), (QEI.Fock.vacuum κ).ω (star (QEI.Fock.sqz k c) * QEI.Fock.pairOp j l s₁ s₂ * QEI.Fock.sqz k c) = 0
+'QEI.Fock.sqz_pair_offdiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.update_zero_eq_zero_iff : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ) (n : ℕ),
+  Function.update 0 k n = 0 ↔ n = 0
+'QEI.Fock.update_zero_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.val_sqz_vac : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ) (c : ℂ),
+  (QEI.Fock.sqz k c).val (Finsupp.single 0 1) =
+    Finsupp.single 0 1 + Finsupp.single (Function.update 0 k 2) (c * QEI.Fock.rt 2)
+'QEI.Fock.val_sqz_vac' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.star_sqz : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ) (c : ℂ),
+  star (QEI.Fock.sqz k c) = 1 + (starRingEnd ℂ) c • (QEI.Fock.fockA k * QEI.Fock.fockA k)
+'QEI.Fock.star_sqz' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.sqz_norm : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ) (c : ℂ),
+  (QEI.Fock.vacuum κ).ω (star (QEI.Fock.sqz k c) * QEI.Fock.sqz k c) = 1 + 2 * ((starRingEnd ℂ) c * c)
+'QEI.Fock.sqz_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.Fock.sqzDiag : ℂ → Bool → Bool → ℂ
+'QEI.Fock.sqzDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.sqz_pair_diag : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ) (c : ℂ) (s₁ s₂ : Bool),
+  (QEI.Fock.vacuum κ).ω (star (QEI.Fock.sqz k c) * QEI.Fock.pairOp k k s₁ s₂ * QEI.Fock.sqz k c) =
+    QEI.Fock.sqzDiag c s₁ s₂
+'QEI.Fock.sqz_pair_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.twoPt_conjBy_sqz : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ) (c : ℂ) (r : ℝ) (hr : 0 < r)
+  (hB : (QEI.Fock.vacuum κ).ω (star (QEI.Fock.sqz k c) * QEI.Fock.sqz k c) = ↑r) (j l : κ) (s₁ s₂ : Bool),
+  QEI.twoPt (QEI.Fock.fockModes κ) ((QEI.Fock.vacuum κ).conjBy (QEI.Fock.sqz k c) r hr hB) j l s₁ s₂ =
+    ↑r⁻¹ * (QEI.Fock.vacuum κ).ω (star (QEI.Fock.sqz k c) * QEI.Fock.pairOp j l s₁ s₂ * QEI.Fock.sqz k c)
+'QEI.Fock.twoPt_conjBy_sqz' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.energy_eq_sum : ∀ {ι : Type u_1} {A : Type u_2} {Q : Type u_3} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Ring A] [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] [inst_5 : Fintype Q] (M : QEI.CCRModes ι A)
+  (S : QEI.State A) (g : 𝓢(ℝ, ℂ)) (p : Q → ι → ℂ) (ν : ι → ℝ),
+  QEI.energy M S g p ν =
+    ∑ q,
+      ∑ j,
+        ∑ k,
+          ∑ s₁,
+            ∑ s₂,
+              QEI.amp (p q) s₁ j * QEI.amp (p q) s₂ k * 𝓕 (fun t => g t ^ 2) (-(QEI.frq ν s₁ j + QEI.frq ν s₂ k)) *
+                QEI.twoPt M S j k s₁ s₂
+'QEI.energy_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.sqWin : 𝓢(ℝ, ℂ) → 𝓢(ℝ, ℂ)
+'QEI.sqWin' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.sqWin_apply : ∀ (g : 𝓢(ℝ, ℂ)) (t : ℝ), (QEI.sqWin g) t = g t ^ 2
+'QEI.sqWin_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.continuous_fourier_sq : ∀ (g : 𝓢(ℝ, ℂ)), Continuous (𝓕 fun t => g t ^ 2)
+'QEI.continuous_fourier_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.fourier_sq_zero_ne : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) → (∃ t, g t ≠ 0) → 𝓕 (fun t => g t ^ 2) 0 ≠ 0
+'QEI.fourier_sq_zero_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.eventually_fourier_sq_ne : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) → (∃ t, g t ≠ 0) → ∀ᶠ (L : ℝ) in atTop, 𝓕 (fun t => g t ^ 2) (2 / L) ≠ 0
+'QEI.eventually_fourier_sq_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.box_energy_neg : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ {N : ℕ},
+          0 < N →
+            𝓕 (fun t => g t ^ 2) (2 / L) ≠ 0 → ∃ S, (QEI.boxEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) S g).re < 0
+'QEI.box_energy_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.box_energy_neg_eventually : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    (∃ t, g t ≠ 0) →
+      ∀ {N : ℕ},
+        0 < N →
+          ∀ᶠ (L : ℝ) in atTop,
+            ∃ S,
+              -((1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+                  (QEI.boxEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) S g).re ∧
+                (QEI.boxEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) S g).re < 0
+'QEI.box_energy_neg_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.exists_real_window : ∃ g, (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) ∧ ∃ t, g t ≠ 0
+'QEI.exists_real_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.exists_box_state_neg : ∀ {N : ℕ},
+  0 < N →
+    ∃ g L S,
+      (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) ∧
+        0 < L ∧
+          -((1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+              (QEI.boxEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) S g).re ∧
+            (QEI.boxEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) S g).re < 0
+'QEI.exists_box_state_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.CCRModes.restrict : {A : Type u_1} →
+  [inst : Ring A] →
+    [inst_1 : StarRing A] →
+      {ι : Type u_2} →
+        {κ : Type u_3} →
+          [inst_2 : DecidableEq ι] →
+            [inst_3 : DecidableEq κ] → QEI.CCRModes κ A → (f : ι → κ) → Function.Injective f → QEI.CCRModes ι A
+'QEI.CCRModes.restrict' depends on axioms: [propext]
+@QEI.CCRModes.restrict_id : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] {ι : Type u_2}
+  [inst_2 : DecidableEq ι] (M : QEI.CCRModes ι A), M.restrict id ⋯ = M
+'QEI.CCRModes.restrict_id' depends on axioms: [propext]
+@QEI.twoPt_restrict : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] {ι : Type u_2}
+  {κ : Type u_3} [inst_3 : DecidableEq ι] [inst_4 : DecidableEq κ] (M : QEI.CCRModes κ A) (f : ι → κ)
+  (hf : Function.Injective f) (S : QEI.State A) (j k : ι) (s₁ s₂ : Bool),
+  QEI.twoPt (M.restrict f hf) S j k s₁ s₂ = QEI.twoPt M S (f j) (f k) s₁ s₂
+'QEI.twoPt_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.sqzState : {κ : Type u_1} → [DecidableEq κ] → κ → ℂ → QEI.State (QEI.Fock.FockAlg κ)
+'QEI.Fock.sqzState' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.Fock.twoPt_sqzState : ∀ {κ : Type u_1} [inst : DecidableEq κ] (k : κ) (c : ℂ) (j l : κ) (s₁ s₂ : Bool),
+  QEI.twoPt (QEI.Fock.fockModes κ) (QEI.Fock.sqzState k c) j l s₁ s₂ =
+    ↑(1 + 2 * ‖c‖ ^ 2)⁻¹ *
+      (QEI.Fock.vacuum κ).ω (star (QEI.Fock.sqz k c) * QEI.Fock.pairOp j l s₁ s₂ * QEI.Fock.sqz k c)
+'QEI.Fock.twoPt_sqzState' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.sqzCoef : 𝓢(ℝ, ℂ) → ℝ → ℂ
+'QEI.sqzCoef' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.sqzAmp : ℝ → ℝ
+'QEI.sqzAmp' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.sqzEnergy : 𝓢(ℝ, ℂ) → ℝ → ℂ → ℂ
+'QEI.sqzEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.box_energy_sqz_eq : ∀ (g : 𝓢(ℝ, ℂ)) {L : ℝ} {N : ℕ} (hN : 0 < N) {κ : Type u_1} [inst : DecidableEq κ]
+  (e : QEI.BoxMode N → κ) (he : Function.Injective e) (c : ℂ),
+  QEI.boxEnergy L N ((QEI.Fock.fockModes κ).restrict e he) (QEI.Fock.sqzState (e (⟨0, hN⟩, false)) c) g =
+    QEI.sqzEnergy g L c
+'QEI.box_energy_sqz_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.sqzEnergy_re_neg : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ}, 0 < L → 𝓕 (fun t => g t ^ 2) (2 / L) ≠ 0 → (QEI.sqzEnergy g L (QEI.sqzCoef g L)).re < 0
+'QEI.sqzEnergy_re_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.boxTrunc : (N : ℕ) → QEI.BoxMode N → ℕ × Bool
+'QEI.boxTrunc' does not depend on any axioms
+QEI.boxTrunc_injective : ∀ (N : ℕ), Function.Injective (QEI.boxTrunc N)
+'QEI.boxTrunc_injective' depends on axioms: [propext]
+@QEI.boxEnergyAll : {A : Type u_1} →
+  [inst : Ring A] →
+    [inst_1 : StarRing A] → [inst_2 : Algebra ℂ A] → ℝ → QEI.CCRModes (ℕ × Bool) A → QEI.State A → 𝓢(ℝ, ℂ) → ℕ → ℂ
+'QEI.boxEnergyAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_box_1p1_all_modes : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A]
+  [StarModule ℂ A] (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (M : QEI.CCRModes (ℕ × Bool) A) (S : QEI.State A) (N : ℕ),
+          -((1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+              (QEI.boxEnergyAll L M S g N).re ∧
+            (QEI.boxEnergyAll L M S g N).im = 0
+'QEI.qei_box_1p1_all_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_box_1p1_liminf : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]
+  (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (M : QEI.CCRModes (ℕ × Bool) A) (S : QEI.State A),
+          ↑(-((1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2)) ≤
+            liminf (fun N => ↑(QEI.boxEnergyAll L M S g N).re) atTop
+'QEI.qei_box_1p1_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_box_1p1_of_tendsto : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A]
+  [StarModule ℂ A] (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (M : QEI.CCRModes (ℕ × Bool) A) (S : QEI.State A) {E : ℂ},
+          Tendsto (QEI.boxEnergyAll L M S g) atTop (𝓝 E) →
+            -((1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+                E.re ∧
+              E.im = 0
+'QEI.qei_box_1p1_of_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.box_all_modes_sqz : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        𝓕 (fun t => g t ^ 2) (2 / L) ≠ 0 →
+          (∀ (N : ℕ),
+              0 < N →
+                QEI.boxEnergyAll L (QEI.Fock.fockModes (ℕ × Bool)) (QEI.Fock.sqzState (0, false) (QEI.sqzCoef g L)) g
+                    N =
+                  QEI.sqzEnergy g L (QEI.sqzCoef g L)) ∧
+            Tendsto
+                (QEI.boxEnergyAll L (QEI.Fock.fockModes (ℕ × Bool)) (QEI.Fock.sqzState (0, false) (QEI.sqzCoef g L)) g)
+                atTop (𝓝 (QEI.sqzEnergy g L (QEI.sqzCoef g L))) ∧
+              -((1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+                  (QEI.sqzEnergy g L (QEI.sqzCoef g L)).re ∧
+                (QEI.sqzEnergy g L (QEI.sqzCoef g L)).re < 0
+'QEI.box_all_modes_sqz' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.exists_all_modes_state_neg : ∃ g L S E,
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) ∧
+    0 < L ∧
+      Tendsto (QEI.boxEnergyAll L (QEI.Fock.fockModes (ℕ × Bool)) S g) atTop (𝓝 E) ∧
+        -((1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤ E.re ∧
+          E.re < 0
+'QEI.exists_all_modes_state_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+SHA256 QEI_M3.lean d33ce7fd263abaca58c6811e37871d7ee0713cf0ae93c75c2a7358fd6efbd91b
+STANDARD_ONLY QEI_M3.lean 55/55
+===== QEI_Schwarz.lean  (84 declarations)
+@QEI.FH.contDiff_deriv_of_smooth : ∀ {f : ℝ → ℝ}, ContDiff ℝ ∞ f → ContDiff ℝ ∞ (deriv f)
+'QEI.FH.contDiff_deriv_of_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.differentiable_of_smooth : ∀ {f : ℝ → ℝ}, ContDiff ℝ ∞ f → Differentiable ℝ f
+'QEI.FH.differentiable_of_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.integral_deriv_eq_zero : ∀ {f : ℝ → ℝ}, ContDiff ℝ ∞ f → HasCompactSupport f → ∫ (v : ℝ), deriv f v = 0
+'QEI.FH.integral_deriv_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.integral_mul_deriv_deriv : ∀ {k : ℝ → ℝ},
+  ContDiff ℝ ∞ k → HasCompactSupport (deriv k) → ∫ (v : ℝ), k v * deriv (deriv k) v = -∫ (v : ℝ), deriv k v ^ 2
+'QEI.FH.integral_mul_deriv_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.schwarzian : (ℝ → ℝ) → ℝ → ℝ
+'QEI.FH.schwarzian' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.reparam : (ℝ → ℝ) → ℝ → ℝ
+'QEI.FH.reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.deriv_reparam : ∀ {k : ℝ → ℝ},
+  Continuous k → (∀ (v : ℝ), 0 < k v) → deriv (QEI.FH.reparam k) = fun v => (k v)⁻¹ ^ 2
+'QEI.FH.deriv_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.hasDerivAt_inv_sq : ∀ {k : ℝ → ℝ},
+  Differentiable ℝ k → (∀ (v : ℝ), 0 < k v) → ∀ (v : ℝ), HasDerivAt (fun v => (k v)⁻¹ ^ 2) (-2 * deriv k v / k v ^ 3) v
+'QEI.FH.hasDerivAt_inv_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.hasDerivAt_W1 : ∀ {k : ℝ → ℝ},
+  ContDiff ℝ ∞ k →
+    (∀ (v : ℝ), 0 < k v) →
+      ∀ (v : ℝ),
+        HasDerivAt (fun v => -2 * deriv k v / k v ^ 3) (-2 * deriv (deriv k) v / k v ^ 3 + 6 * deriv k v ^ 2 / k v ^ 4)
+          v
+'QEI.FH.hasDerivAt_W1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.schwarzian_reparam : ∀ {k : ℝ → ℝ},
+  ContDiff ℝ ∞ k →
+    (∀ (v : ℝ), 0 < k v) → ∀ (v : ℝ), QEI.FH.schwarzian (QEI.FH.reparam k) v = -2 * deriv (deriv k) v / k v
+'QEI.FH.schwarzian_reparam' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.Admissible : (ℝ → ℝ) → Prop
+'QEI.FH.Admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.Admissible.smooth : ∀ {k : ℝ → ℝ}, QEI.FH.Admissible k → ContDiff ℝ ∞ k
+'QEI.FH.Admissible.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.Admissible.pos : ∀ {k : ℝ → ℝ}, QEI.FH.Admissible k → ∀ (v : ℝ), 0 < k v
+'QEI.FH.Admissible.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.Admissible.deriv_hasCompactSupport : ∀ {k : ℝ → ℝ}, QEI.FH.Admissible k → HasCompactSupport (deriv k)
+'QEI.FH.Admissible.deriv_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.Admissible.integrable_deriv_sq : ∀ {k : ℝ → ℝ}, QEI.FH.Admissible k → Integrable (fun v => deriv k v ^ 2) volume
+'QEI.FH.Admissible.integrable_deriv_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.integral_sq_mul_schwarzian : ∀ {k : ℝ → ℝ},
+  QEI.FH.Admissible k → ∫ (v : ℝ), k v ^ 2 * QEI.FH.schwarzian (QEI.FH.reparam k) v = 2 * ∫ (v : ℝ), deriv k v ^ 2
+'QEI.FH.integral_sq_mul_schwarzian' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.CFTQEIHyp : ℝ → ((ℝ → ℝ) → ℝ) → Type
+'QEI.FH.CFTQEIHyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.qei_fh_regularised : ∀ {c : ℝ} {E : (ℝ → ℝ) → ℝ} (H : QEI.FH.CFTQEIHyp c E) {k : ℝ → ℝ},
+  QEI.FH.Admissible k → -(c / (12 * π)) * ∫ (v : ℝ), deriv k v ^ 2 ≤ E fun v => k v ^ 2
+'QEI.FH.qei_fh_regularised' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.exists_bump : ∃ β, tsupport β ⊆ Icc (-1) 1 ∧ HasCompactSupport β ∧ ContDiff ℝ ∞ β ∧ range β ⊆ Icc 0 1 ∧ β 0 = 1
+'QEI.FH.exists_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.bump : ℝ → ℝ
+'QEI.FH.bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.bump_tsupport : tsupport QEI.FH.bump ⊆ Icc (-1) 1
+'QEI.FH.bump_tsupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.bump_hasCompactSupport : HasCompactSupport QEI.FH.bump
+'QEI.FH.bump_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.bump_smooth : ContDiff ℝ ∞ QEI.FH.bump
+'QEI.FH.bump_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.bump_mem : ∀ (v : ℝ), QEI.FH.bump v ∈ Icc 0 1
+'QEI.FH.bump_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.bump_nonneg : ∀ (v : ℝ), 0 ≤ QEI.FH.bump v
+'QEI.FH.bump_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.bump_zero : QEI.FH.bump 0 = 1
+'QEI.FH.bump_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.bump_eq_zero : ∀ {v : ℝ}, v ∉ Icc (-1) 1 → QEI.FH.bump v = 0
+'QEI.FH.bump_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.deriv_bump_eq_zero : ∀ {v : ℝ}, v ∉ Icc (-1) 1 → deriv QEI.FH.bump v = 0
+'QEI.FH.deriv_bump_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.integral_bump_pos : 0 < ∫ (v : ℝ), QEI.FH.bump v
+'QEI.FH.integral_bump_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.plateau : ℝ → ℝ
+'QEI.FH.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.plateau_smooth : ContDiff ℝ ∞ QEI.FH.plateau
+'QEI.FH.plateau_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.plateau_nonneg : ∀ (v : ℝ), 0 ≤ QEI.FH.plateau v
+'QEI.FH.plateau_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.integral_plateau : ∫ (v : ℝ), QEI.FH.plateau v = 1
+'QEI.FH.integral_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.plateau_eq_zero : ∀ {v : ℝ}, v ∉ Icc (-1) 1 → QEI.FH.plateau v = 0
+'QEI.FH.plateau_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.deriv_plateau_eq_zero : ∀ {v : ℝ}, v ∉ Icc (-1) 1 → deriv QEI.FH.plateau v = 0
+'QEI.FH.deriv_plateau_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.plateau_hasCompactSupport : HasCompactSupport QEI.FH.plateau
+'QEI.FH.plateau_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.integrable_plateau : Integrable QEI.FH.plateau volume
+'QEI.FH.integrable_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.integrable_deriv_plateau_sq : Integrable (fun v => deriv QEI.FH.plateau v ^ 2) volume
+'QEI.FH.integrable_deriv_plateau_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.regD : (ℝ → ℝ) → ℝ → ℝ
+'QEI.FH.regD' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.regW : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ
+'QEI.FH.regW' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.regK : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ
+'QEI.FH.regK' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.regEta : (ℝ → ℝ) → ℝ → ℝ → ℝ
+'QEI.FH.regEta' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regD_nonneg : ∀ {g : ℝ → ℝ} {ε : ℝ}, 0 < ε → 0 ≤ QEI.FH.regD g ε
+'QEI.FH.regD_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.hasCompactSupport_ratio : ∀ {g : ℝ → ℝ} {ε : ℝ},
+  HasCompactSupport g → HasCompactSupport fun v => g v ^ 2 / (g v ^ 2 + ε)
+'QEI.FH.hasCompactSupport_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.integrable_ratio : ∀ {g : ℝ → ℝ} {ε : ℝ},
+  Continuous g → HasCompactSupport g → 0 < ε → Integrable (fun v => g v ^ 2 / (g v ^ 2 + ε)) volume
+'QEI.FH.integrable_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regD_le : ∀ {g : ℝ → ℝ} {ε : ℝ},
+  Continuous g → HasCompactSupport g → 0 < ε → QEI.FH.regD g ε ≤ volume.real (tsupport g)
+'QEI.FH.regD_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regW_pos : ∀ {g : ℝ → ℝ} {ε : ℝ}, 0 < ε → ∀ (n v : ℝ), 0 < QEI.FH.regW g ε n v
+'QEI.FH.regW_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regW_smooth : ∀ {g : ℝ → ℝ} {ε : ℝ}, ContDiff ℝ ∞ g → 0 < ε → ∀ (n : ℝ), ContDiff ℝ ∞ (QEI.FH.regW g ε n)
+'QEI.FH.regW_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regK_smooth : ∀ {g : ℝ → ℝ} {ε : ℝ}, ContDiff ℝ ∞ g → 0 < ε → ∀ (n : ℝ), ContDiff ℝ ∞ (QEI.FH.regK g ε n)
+'QEI.FH.regK_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regK_pos : ∀ {g : ℝ → ℝ} {ε : ℝ}, 0 < ε → ∀ (n v : ℝ), 0 < QEI.FH.regK g ε n v
+'QEI.FH.regK_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regK_inv_sq : ∀ {g : ℝ → ℝ} {ε : ℝ}, 0 < ε → ∀ (n v : ℝ), (QEI.FH.regK g ε n v)⁻¹ ^ 2 = QEI.FH.regW g ε n v
+'QEI.FH.regK_inv_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regK_sq : ∀ {g : ℝ → ℝ} {ε : ℝ}, 0 < ε → ∀ (n v : ℝ), QEI.FH.regK g ε n v ^ 2 = (QEI.FH.regW g ε n v)⁻¹
+'QEI.FH.regK_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regK_admissible : ∀ {g : ℝ → ℝ} {ε : ℝ},
+  ContDiff ℝ ∞ g → HasCompactSupport g → 0 < ε → ∀ (n : ℝ), QEI.FH.Admissible (QEI.FH.regK g ε n)
+'QEI.FH.regK_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regK_deriv_sq_le : ∀ {g : ℝ → ℝ} {ε : ℝ},
+  ContDiff ℝ ∞ g →
+    0 < ε →
+      ∀ (n : ℝ),
+        (∀ (v : ℝ), v - n ∈ Icc (-1) 1 → v ∉ tsupport g) →
+          ∀ (v : ℝ),
+            deriv (QEI.FH.regK g ε n) v ^ 2 ≤
+              deriv g v ^ 2 + ε * QEI.FH.regD g ε ^ 2 / 4 * deriv QEI.FH.plateau (v - n) ^ 2
+'QEI.FH.regK_deriv_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regK_sq_eq : ∀ {g : ℝ → ℝ} {ε : ℝ},
+  0 < ε →
+    ∀ (n : ℝ),
+      (∀ (v : ℝ), v - n ∈ Icc (-1) 1 → v ∉ tsupport g) →
+        ∀ (v : ℝ), QEI.FH.regK g ε n v ^ 2 = g v ^ 2 + ε - ε * QEI.FH.regEta g ε (v - n)
+'QEI.FH.regK_sq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regEta_continuous : ∀ {g : ℝ → ℝ} {ε : ℝ}, 0 < ε → Continuous (QEI.FH.regEta g ε)
+'QEI.FH.regEta_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regEta_hasCompactSupport : ∀ {g : ℝ → ℝ} {ε : ℝ}, HasCompactSupport (QEI.FH.regEta g ε)
+'QEI.FH.regEta_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.regEta_abs_le_one : ∀ {g : ℝ → ℝ} {ε : ℝ}, 0 < ε → ∀ (v : ℝ), |QEI.FH.regEta g ε v| ≤ 1
+'QEI.FH.regEta_abs_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.qei_fh_window : ∀ {c : ℝ} {E : (ℝ → ℝ) → ℝ} (H : QEI.FH.CFTQEIHyp c E) {g : ℝ → ℝ},
+  ContDiff ℝ ∞ g → HasCompactSupport g → -(c / (12 * π)) * ∫ (v : ℝ), deriv g v ^ 2 ≤ E fun v => g v ^ 2
+'QEI.FH.qei_fh_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.qei_fh_static : ∀ {cL cR : ℝ} {EL ER : (ℝ → ℝ) → ℝ} (HL : QEI.FH.CFTQEIHyp cL EL) (HR : QEI.FH.CFTQEIHyp cR ER)
+  {g : ℝ → ℝ},
+  ContDiff ℝ ∞ g →
+    HasCompactSupport g →
+      -((cL + cR) / (12 * π)) * ∫ (v : ℝ), deriv g v ^ 2 ≤ (EL fun v => g v ^ 2) + ER fun v => g v ^ 2
+'QEI.FH.qei_fh_static' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.qei_fh_gap_fe : ∀ {c : ℝ} {E : (ℝ → ℝ) → ℝ} (H : QEI.FH.CFTQEIHyp c E) {g : ℝ → ℝ},
+  ContDiff ℝ ∞ g →
+    HasCompactSupport g → 0 < ∫ (v : ℝ), deriv g v ^ 2 → -(c / (8 * π)) * ∫ (v : ℝ), deriv g v ^ 2 < E fun v => g v ^ 2
+'QEI.FH.qei_fh_gap_fe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.CFTQEIHyp.trivial : {c : ℝ} → 0 < c → QEI.FH.CFTQEIHyp c fun x => 0
+'QEI.FH.CFTQEIHyp.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.coherentE : ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ
+'QEI.FH.coherentE' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.continuous_ratio : ∀ {φ : ℝ → ℝ},
+  ContDiff ℝ ∞ φ → (∀ (v : ℝ), 0 < φ v) → Continuous fun v => deriv (deriv φ) v / φ v
+'QEI.FH.continuous_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.hasCompactSupport_ratio2 : ∀ {φ : ℝ → ℝ},
+  HasCompactSupport (deriv φ) → HasCompactSupport fun v => deriv (deriv φ) v / φ v
+'QEI.FH.hasCompactSupport_ratio2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.integrable_mul_ratio : ∀ {φ : ℝ → ℝ},
+  ContDiff ℝ ∞ φ →
+    (∀ (v : ℝ), 0 < φ v) →
+      HasCompactSupport (deriv φ) →
+        ∀ {F : ℝ → ℝ}, Continuous F → Integrable (fun v => F v * (deriv (deriv φ) v / φ v)) volume
+'QEI.FH.integrable_mul_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.ground_state_nonneg : ∀ {φ : ℝ → ℝ},
+  ContDiff ℝ ∞ φ →
+    (∀ (v : ℝ), 0 < φ v) →
+      HasCompactSupport (deriv φ) →
+        ∀ {k : ℝ → ℝ},
+          QEI.FH.Admissible k → 0 ≤ (∫ (v : ℝ), k v ^ 2 * (deriv (deriv φ) v / φ v)) + ∫ (v : ℝ), deriv k v ^ 2
+'QEI.FH.ground_state_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.CFTQEIHyp.coherent : {φ : ℝ → ℝ} →
+  {c : ℝ} →
+    0 < c →
+      ContDiff ℝ ∞ φ → (∀ (v : ℝ), 0 < φ v) → HasCompactSupport (deriv φ) → QEI.FH.CFTQEIHyp c (QEI.FH.coherentE c φ)
+'QEI.FH.CFTQEIHyp.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.qei_fh_attained : ∀ (c : ℝ) {k : ℝ → ℝ},
+  QEI.FH.Admissible k → (QEI.FH.coherentE c k fun v => k v ^ 2) = -(c / (12 * π)) * ∫ (v : ℝ), deriv k v ^ 2
+'QEI.FH.qei_fh_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.exists_admissible_nonconst : ∃ k, QEI.FH.Admissible k ∧ 0 < ∫ (v : ℝ), deriv k v ^ 2
+'QEI.FH.exists_admissible_nonconst' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.exists_cft_interface_neg : ∀ {c : ℝ},
+  0 < c →
+    ∃ k,
+      QEI.FH.Admissible k ∧
+        Nonempty (QEI.FH.CFTQEIHyp c (QEI.FH.coherentE c k)) ∧
+          ∃ g,
+            ContDiff ℝ ∞ g ∧
+              HasCompactSupport g ∧
+                (QEI.FH.coherentE c k fun v => g v ^ 2) = -(c / (12 * π)) * ∫ (v : ℝ), deriv k v ^ 2 ∧
+                  (QEI.FH.coherentE c k fun v => g v ^ 2) < 0
+'QEI.FH.exists_cft_interface_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.qei_fh_const_optimal : ∀ {c : ℝ},
+  0 < c →
+    ∀ {c' : ℝ},
+      c' < c →
+        ¬∀ (E : (ℝ → ℝ) → ℝ) (a : QEI.FH.CFTQEIHyp c E) (k : ℝ → ℝ),
+            QEI.FH.Admissible k → -(c' / (12 * π)) * ∫ (v : ℝ), deriv k v ^ 2 ≤ E fun v => k v ^ 2
+'QEI.FH.qei_fh_const_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.physE : (ℝ → ℝ) → (ℝ → ℝ) → ℝ
+'QEI.FH.physE' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.physE_lineal : ∀ {T : ℝ → ℝ},
+  Integrable T volume →
+    ∀ {F G : ℝ → ℝ},
+      Continuous F →
+        Continuous G →
+          (∃ C, ∀ (v : ℝ), |F v| ≤ C) →
+            (∃ C, ∀ (v : ℝ), |G v| ≤ C) →
+              ∀ (b : ℝ), QEI.FH.physE T (F + b • G) = QEI.FH.physE T F + b * QEI.FH.physE T G
+'QEI.FH.physE_lineal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.physE_decay : ∀ {T : ℝ → ℝ},
+  Integrable T volume →
+    ∀ {η : ℝ → ℝ},
+      Continuous η → HasCompactSupport η → Tendsto (fun n => QEI.FH.physE T fun v => η (v - ↑n)) atTop (𝓝 0)
+'QEI.FH.physE_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.CFTQEIHyp.ofDensity : {c : ℝ} →
+  0 < c →
+    {T : ℝ → ℝ} →
+      Integrable T volume →
+        (Ptrans : (ℝ → ℝ) → ℝ) →
+          (∀ (k : ℝ → ℝ),
+              QEI.FH.Admissible k →
+                (QEI.FH.physE T fun v => k v ^ 2) =
+                  Ptrans k - c / (24 * π) * ∫ (v : ℝ), k v ^ 2 * QEI.FH.schwarzian (QEI.FH.reparam k) v) →
+            (∀ (k : ℝ → ℝ), QEI.FH.Admissible k → 0 ≤ Ptrans k) → QEI.FH.CFTQEIHyp c (QEI.FH.physE T)
+'QEI.FH.CFTQEIHyp.ofDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.physE_not_lineal_all : ¬∀ (F G : ℝ → ℝ),
+    Continuous F →
+      Continuous G →
+        ∀ (b : ℝ),
+          QEI.FH.physE (fun v => (1 + v ^ 2)⁻¹) (F + b • G) =
+            QEI.FH.physE (fun v => (1 + v ^ 2)⁻¹) F + b * QEI.FH.physE (fun v => (1 + v ^ 2)⁻¹) G
+'QEI.FH.physE_not_lineal_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.coherentDensity : ℝ → (ℝ → ℝ) → ℝ → ℝ
+'QEI.FH.coherentDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.FH.coherentE_eq_physE : ∀ (c : ℝ) (φ H : ℝ → ℝ),
+  QEI.FH.coherentE c φ H = QEI.FH.physE (QEI.FH.coherentDensity c φ) H
+'QEI.FH.coherentE_eq_physE' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.coherentDensity_continuous : ∀ {c : ℝ} {φ : ℝ → ℝ},
+  ContDiff ℝ ∞ φ → (∀ (v : ℝ), 0 < φ v) → Continuous (QEI.FH.coherentDensity c φ)
+'QEI.FH.coherentDensity_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.coherentDensity_hasCompactSupport : ∀ {c : ℝ} {φ : ℝ → ℝ},
+  HasCompactSupport (deriv φ) → HasCompactSupport (QEI.FH.coherentDensity c φ)
+'QEI.FH.coherentDensity_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.coherentDensity_integrable : ∀ {c : ℝ} {φ : ℝ → ℝ},
+  ContDiff ℝ ∞ φ → (∀ (v : ℝ), 0 < φ v) → HasCompactSupport (deriv φ) → Integrable (QEI.FH.coherentDensity c φ) volume
+'QEI.FH.coherentDensity_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.CFTQEIHyp.coherentOfDensity : {c : ℝ} →
+  0 < c →
+    {φ : ℝ → ℝ} →
+      ContDiff ℝ ∞ φ →
+        (∀ (v : ℝ), 0 < φ v) →
+          HasCompactSupport (deriv φ) → QEI.FH.CFTQEIHyp c (QEI.FH.physE (QEI.FH.coherentDensity c φ))
+'QEI.FH.CFTQEIHyp.coherentOfDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.FH.exists_cft_density_neg : ∀ {c : ℝ},
+  0 < c →
+    ∃ k,
+      QEI.FH.Admissible k ∧
+        Continuous (QEI.FH.coherentDensity c k) ∧
+          HasCompactSupport (QEI.FH.coherentDensity c k) ∧
+            Nonempty (QEI.FH.CFTQEIHyp c (QEI.FH.physE (QEI.FH.coherentDensity c k))) ∧
+              ∃ g,
+                ContDiff ℝ ∞ g ∧
+                  HasCompactSupport g ∧
+                    (QEI.FH.physE (QEI.FH.coherentDensity c k) fun v => g v ^ 2) =
+                        -(c / (12 * π)) * ∫ (v : ℝ), deriv k v ^ 2 ∧
+                      (QEI.FH.physE (QEI.FH.coherentDensity c k) fun v => g v ^ 2) < 0
+'QEI.FH.exists_cft_density_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+SHA256 QEI_Schwarz.lean abac83aa54a386e83615f200f13a8770af4b2691f370f845cc7ee50621f09ba0
+STANDARD_ONLY QEI_Schwarz.lean 84/84
+===== QEI_CFT.lean  (28 declarations)
+@QEI.multiP : {ι : Type u_1} → {Q : Type u_2} → (K : ℕ) → (Q → ι → ℂ) → Fin K × Q → Fin K × ι → ℂ
+'QEI.multiP' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.multiNu : {ι : Type u_1} → (K : ℕ) → (ι → ℝ) → Fin K × ι → ℝ
+'QEI.multiNu' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.amp_multiP : ∀ {ι : Type u_1} {Q : Type u_2} (K : ℕ) (p : Q → ι → ℂ) (b b' : Fin K) (q : Q) (j : ι) (s : Bool),
+  QEI.amp (QEI.multiP K p (b, q)) s (b', j) = if b = b' then QEI.amp (p q) s j else 0
+'QEI.amp_multiP' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.frq_multiNu : ∀ {ι : Type u_1} (K : ℕ) (ν : ι → ℝ) (b : Fin K) (j : ι) (s : Bool),
+  QEI.frq (QEI.multiNu K ν) s (b, j) = QEI.frq ν s j
+'QEI.frq_multiNu' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.sum_multi_collapse : ∀ {ι : Type u_1} {Q : Type u_2} [inst : Fintype ι] (K : ℕ) (p : Q → ι → ℂ) (b : Fin K) (q : Q)
+  (X : Fin K × ι → Fin K × ι → Bool → Bool → ℂ),
+  ∑ bj,
+      ∑ bk,
+        ∑ s₁, ∑ s₂, QEI.amp (QEI.multiP K p (b, q)) s₁ bj * (QEI.amp (QEI.multiP K p (b, q)) s₂ bk * X bj bk s₁ s₂) =
+    ∑ j, ∑ k, ∑ s₁, ∑ s₂, QEI.amp (p q) s₁ j * (QEI.amp (p q) s₂ k * X (b, j) (b, k) s₁ s₂)
+'QEI.sum_multi_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.energy_multi_eq_sum : ∀ {ι : Type u_1} {Q : Type u_2} {A : Type u_3} [inst : Ring A] [inst_1 : StarRing A]
+  [inst_2 : Algebra ℂ A] [inst_3 : Fintype ι] [inst_4 : DecidableEq ι] [inst_5 : Fintype Q] (K : ℕ)
+  (M : QEI.CCRModes (Fin K × ι) A) (S : QEI.State A) (g : 𝓢(ℝ, ℂ)) (p : Q → ι → ℂ) (ν : ι → ℝ),
+  QEI.energy M S g (QEI.multiP K p) (QEI.multiNu K ν) = ∑ b, QEI.energy (M.restrict (Prod.mk b) ⋯) S g p ν
+'QEI.energy_multi_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.multi_cnumber : ∀ {ι : Type u_1} {Q : Type u_2} [inst : Fintype ι] [inst_1 : Fintype Q] (K : ℕ) (g : 𝓢(ℝ, ℂ))
+  (p : Q → ι → ℂ) (ν : ι → ℝ) (ξ : ℝ),
+  ∑ bq, ∑ bk, ‖(QEI.smearForm g (QEI.multiP K p) (QEI.multiNu K ν) bq ξ).y bk‖ ^ 2 =
+    ↑K * ∑ q, ∑ k, ‖(QEI.smearForm g p ν q ξ).y k‖ ^ 2
+'QEI.multi_cnumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.boxEnergyK : {A : Type u_1} →
+  [inst : Ring A] →
+    [inst_1 : StarRing A] →
+      [inst_2 : Algebra ℂ A] → ℝ → (N K : ℕ) → QEI.CCRModes (Fin K × QEI.BoxMode N) A → QEI.State A → 𝓢(ℝ, ℂ) → ℂ
+'QEI.boxEnergyK' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.boxEnergyK_eq_sum : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] (L : ℝ) (N K : ℕ)
+  (M : QEI.CCRModes (Fin K × QEI.BoxMode N) A) (S : QEI.State A) (g : 𝓢(ℝ, ℂ)),
+  QEI.boxEnergyK L N K M S g = ∑ b, QEI.boxEnergy L N (M.restrict (Prod.mk b) ⋯) S g
+'QEI.boxEnergyK_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_box_1p1_K : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]
+  (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (N K : ℕ) (M : QEI.CCRModes (Fin K × QEI.BoxMode N) A) (S : QEI.State A),
+          -(↑K * ((1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + 2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2)) ≤
+              (QEI.boxEnergyK L N K M S g).re ∧
+            (QEI.boxEnergyK L N K M S g).im = 0
+'QEI.qei_box_1p1_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.chiralP : ℝ → {N : ℕ} → Unit → QEI.BoxMode N → ℂ
+'QEI.chiralP' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.chiralP_left : ∀ (L : ℝ) {N : ℕ} (u : Unit) (i : QEI.BoxMode N), i.2 = true → QEI.chiralP L u i = 0
+'QEI.chiralP_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.chiralP_right : ∀ (L : ℝ) {N : ℕ} (u : Unit) (i : QEI.BoxMode N),
+  i.2 = false → QEI.chiralP L u i = -(Complex.I * ↑(QEI.boxOmega L i) * ↑(√(2 * L * QEI.boxOmega L i))⁻¹)
+'QEI.chiralP_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.chiralP_weight : ∀ {L : ℝ},
+  0 < L →
+    ∀ {N : ℕ} (u : Unit) (i : QEI.BoxMode N),
+      ‖QEI.chiralP L u i‖ ^ 2 = if i.2 = true then 0 else π * (↑↑i.1 + 1) / L ^ 2
+'QEI.chiralP_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.chiral_cnumber_eq : ∀ {L : ℝ},
+  0 < L →
+    ∀ (N : ℕ) (g : 𝓢(ℝ, ℂ)),
+      (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+        ∀ (ξ : ℝ), ∑ q, ∑ k, ‖(QEI.smearForm g (QEI.chiralP L) (QEI.boxNu L) q ξ).y k‖ ^ 2 = QEI.boxC g L N ξ / 2
+'QEI.chiral_cnumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.nullEnergyK : {A : Type u_1} →
+  [inst : Ring A] →
+    [inst_1 : StarRing A] →
+      [inst_2 : Algebra ℂ A] → ℝ → (N K : ℕ) → QEI.CCRModes (Fin K × QEI.BoxMode N) A → QEI.State A → 𝓢(ℝ, ℂ) → ℂ
+'QEI.nullEnergyK' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.nullEnergyK_eq_sum : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] (L : ℝ)
+  (N K : ℕ) (M : QEI.CCRModes (Fin K × QEI.BoxMode N) A) (S : QEI.State A) (g : 𝓢(ℝ, ℂ)),
+  QEI.nullEnergyK L N K M S g = ∑ b, QEI.energy (M.restrict (Prod.mk b) ⋯) S g (QEI.chiralP L) (QEI.boxNu L)
+'QEI.nullEnergyK_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_null_box_1p1_K : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]
+  (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (N K : ℕ) (M : QEI.CCRModes (Fin K × QEI.BoxMode N) A) (S : QEI.State A),
+          -(↑K * ((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2)) ≤
+              (QEI.nullEnergyK L N K M S g).re ∧
+            (QEI.nullEnergyK L N K M S g).im = 0
+'QEI.qei_null_box_1p1_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.energy_eq_zero_of_twoPt : ∀ {ι : Type u_1} {Q : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Fintype Q] {A : Type u_3} [inst_3 : Ring A] [inst_4 : StarRing A] [inst_5 : Algebra ℂ A]
+  (M : QEI.CCRModes ι A) (S : QEI.State A) (g : 𝓢(ℝ, ℂ)) (p : Q → ι → ℂ) (ν : ι → ℝ),
+  (∀ (j k : ι) (s₁ s₂ : Bool), QEI.twoPt M S j k s₁ s₂ = 0) → QEI.energy M S g p ν = 0
+'QEI.energy_eq_zero_of_twoPt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.energy_sqz_single : ∀ {ι : Type u_1} {Q : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Fintype Q] {κ : Type u_3} [inst_3 : DecidableEq κ] (e : ι → κ) (he : Function.Injective e) (k₀ : ι) (c : ℂ)
+  (g : 𝓢(ℝ, ℂ)) (p : Q → ι → ℂ) (ν : ι → ℝ),
+  QEI.energy ((QEI.Fock.fockModes κ).restrict e he) (QEI.Fock.sqzState (e k₀) c) g p ν =
+    ∑ q,
+      ∑ s₁,
+        ∑ s₂,
+          QEI.amp (p q) s₁ k₀ * QEI.amp (p q) s₂ k₀ * 𝓕 (fun t => g t ^ 2) (-(QEI.frq ν s₁ k₀ + QEI.frq ν s₂ k₀)) *
+            (↑(1 + 2 * ‖c‖ ^ 2)⁻¹ * QEI.Fock.sqzDiag c s₁ s₂)
+'QEI.energy_sqz_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.energy_multi_sqz : ∀ {ι : Type u_1} {Q : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Fintype Q]
+  (K : ℕ) (p : Q → ι → ℂ) (ν : ι → ℝ) (g : 𝓢(ℝ, ℂ)) (b₀ : Fin K) (k₀ : ι) (c : ℂ),
+  QEI.energy (QEI.Fock.fockModes (Fin K × ι)) (QEI.Fock.sqzState (b₀, k₀) c) g (QEI.multiP K p) (QEI.multiNu K ν) =
+    QEI.energy ((QEI.Fock.fockModes (Fin K × ι)).restrict (Prod.mk b₀) ⋯) (QEI.Fock.sqzState (b₀, k₀) c) g p ν
+'QEI.energy_multi_sqz' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.boxEnergyK_sqz : ∀ (g : 𝓢(ℝ, ℂ)) (L : ℝ) {N K : ℕ} (hN : 0 < N) (b₀ : Fin K) (c : ℂ),
+  QEI.boxEnergyK L N K (QEI.Fock.fockModes (Fin K × QEI.BoxMode N)) (QEI.Fock.sqzState (b₀, ⟨0, hN⟩, false) c) g =
+    QEI.sqzEnergy g L c
+'QEI.boxEnergyK_sqz' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.null_energy_sqz_single : ∀ (g : 𝓢(ℝ, ℂ)) (L : ℝ) {N : ℕ} (hN : 0 < N) {κ : Type u_1} [inst : DecidableEq κ]
+  (e : QEI.BoxMode N → κ) (he : Function.Injective e) (c : ℂ),
+  QEI.energy ((QEI.Fock.fockModes κ).restrict e he) (QEI.Fock.sqzState (e (⟨0, hN⟩, false)) c) g (QEI.chiralP L)
+      (QEI.boxNu L) =
+    QEI.sqzEnergy g L c
+'QEI.null_energy_sqz_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.nullEnergyK_sqz : ∀ (g : 𝓢(ℝ, ℂ)) (L : ℝ) {N K : ℕ} (hN : 0 < N) (b₀ : Fin K) (c : ℂ),
+  QEI.nullEnergyK L N K (QEI.Fock.fockModes (Fin K × QEI.BoxMode N)) (QEI.Fock.sqzState (b₀, ⟨0, hN⟩, false) c) g =
+    QEI.sqzEnergy g L c
+'QEI.nullEnergyK_sqz' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.exists_boxK_state_neg : ∀ {N K : ℕ},
+  0 < N →
+    ∀ (b₀ : Fin K),
+      ∃ g L S,
+        (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) ∧
+          0 < L ∧
+            -(↑K *
+                    ((1 / (4 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) +
+                      2 * π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2)) ≤
+                (QEI.boxEnergyK L N K (QEI.Fock.fockModes (Fin K × QEI.BoxMode N)) S g).re ∧
+              (QEI.boxEnergyK L N K (QEI.Fock.fockModes (Fin K × QEI.BoxMode N)) S g).re < 0
+'QEI.exists_boxK_state_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.exists_nullK_state_neg : ∀ {N K : ℕ},
+  0 < N →
+    ∀ (b₀ : Fin K),
+      ∃ g L S,
+        (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) ∧
+          0 < L ∧
+            -(↑K * ((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2)) ≤
+                (QEI.nullEnergyK L N K (QEI.Fock.fockModes (Fin K × QEI.BoxMode N)) S g).re ∧
+              (QEI.nullEnergyK L N K (QEI.Fock.fockModes (Fin K × QEI.BoxMode N)) S g).re < 0
+'QEI.exists_nullK_state_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.fh_const_fourier : ∀ (g : 𝓢(ℝ, ℂ)),
+  1 / (12 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2 = π / 3 * ∫ (ξ : ℝ), ξ ^ 2 * ‖𝓕 (⇑g) ξ‖ ^ 2
+'QEI.fh_const_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.fe_chiral_const_fourier : ∀ (g : 𝓢(ℝ, ℂ)),
+  1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2 = π / 2 * ∫ (ξ : ℝ), ξ ^ 2 * ‖𝓕 (⇑g) ξ‖ ^ 2
+'QEI.fe_chiral_const_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+SHA256 QEI_CFT.lean 0417608758b942831eecd0545b707485de77cac99781c7a607d4e98ae8fc32b4
+STANDARD_ONLY QEI_CFT.lean 28/28
+===== QEI_Null.lean  (56 declarations)
+QEI.nullP : ℝ → {N : ℕ} → Unit → QEI.BoxMode N → ℂ
+'QEI.nullP' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.nullPv : ℝ → {N : ℕ} → Unit → QEI.BoxMode N → ℂ
+'QEI.nullPv' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.nullP_eq_chiralP : ∀ (L : ℝ) {N : ℕ}, QEI.nullP L = QEI.chiralP L
+'QEI.nullP_eq_chiralP' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.nullP_left : ∀ (L : ℝ) {N : ℕ} (u : Unit) (i : QEI.BoxMode N), i.2 = true → QEI.nullP L u i = 0
+'QEI.nullP_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.nullP_right : ∀ (L : ℝ) {N : ℕ} (u : Unit) (i : QEI.BoxMode N),
+  i.2 = false → QEI.nullP L u i = -(Complex.I * ↑(QEI.boxOmega L i) * ↑(√(2 * L * QEI.boxOmega L i))⁻¹)
+'QEI.nullP_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.null_weight : ∀ {L : ℝ},
+  0 < L →
+    ∀ {N : ℕ} (u : Unit) (i : QEI.BoxMode N), ‖QEI.nullP L u i‖ ^ 2 = if i.2 = true then 0 else π * (↑↑i.1 + 1) / L ^ 2
+'QEI.null_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.nullPv_right : ∀ (L : ℝ) {N : ℕ} (u : Unit) (i : QEI.BoxMode N), i.2 = false → QEI.nullPv L u i = 0
+'QEI.nullPv_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.nullPv_left : ∀ (L : ℝ) {N : ℕ} (u : Unit) (i : QEI.BoxMode N),
+  i.2 = true → QEI.nullPv L u i = -(Complex.I * ↑(QEI.boxOmega L i) * ↑(√(2 * L * QEI.boxOmega L i))⁻¹)
+'QEI.nullPv_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.nullV_weight : ∀ {L : ℝ},
+  0 < L →
+    ∀ {N : ℕ} (u : Unit) (i : QEI.BoxMode N), ‖QEI.nullPv L u i‖ ^ 2 = if i.2 = true then π * (↑↑i.1 + 1) / L ^ 2 else 0
+'QEI.nullV_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.boxKc : ℝ → {N : ℕ} → QEI.BoxMode N → ℝ
+'QEI.boxKc' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.boxMode_right_eq : ∀ (L : ℝ) {N : ℕ} (i : QEI.BoxMode N),
+  i.2 = false → ∀ (t x : ℝ), QEI.boxMode L i t x = QEI.boxMode L i (t - x) 0
+'QEI.boxMode_right_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.boxMode_left_eq : ∀ (L : ℝ) {N : ℕ} (i : QEI.BoxMode N),
+  i.2 = true → ∀ (t x : ℝ), QEI.boxMode L i t x = QEI.boxMode L i (t + x) 0
+'QEI.boxMode_left_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.cexpI_boxPhase : ∀ (L : ℝ) {N : ℕ} (i : QEI.BoxMode N) (t x : ℝ),
+  QEI.cexpI (-(QEI.boxNu L i * t) + QEI.boxKc L i * x) =
+    Complex.exp (↑(-(QEI.boxOmega L i * t) + QEI.boxK L i * x) * Complex.I)
+'QEI.cexpI_boxPhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.boxMode_hasDerivAt_u : ∀ {L : ℝ} {N : ℕ} (i : QEI.BoxMode N) (t x : ℝ),
+  HasDerivAt (fun s => QEI.boxMode L i (t + s / 2) (x - s / 2))
+    (QEI.nullP L () i * QEI.cexpI (-(QEI.boxNu L i * t) + QEI.boxKc L i * x)) 0
+'QEI.boxMode_hasDerivAt_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.boxMode_hasDerivAt_v : ∀ {L : ℝ} {N : ℕ} (i : QEI.BoxMode N) (t x : ℝ),
+  HasDerivAt (fun s => QEI.boxMode L i (t + s / 2) (x + s / 2))
+    (QEI.nullPv L () i * QEI.cexpI (-(QEI.boxNu L i * t) + QEI.boxKc L i * x)) 0
+'QEI.boxMode_hasDerivAt_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.amp_rot : ∀ {ι : Type u_1} (r : ℝ) (a b : ι → ℂ) (s : Bool) (j : ι) (σ : ℂ),
+  (starRingEnd ℂ) σ = σ → QEI.amp (fun k => ↑r * (a k + σ * b k)) s j = ↑r * (QEI.amp a s j + σ * QEI.amp b s j)
+'QEI.amp_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.energy_rotate : ∀ {ι : Type u_1} {A : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : Ring A]
+  [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] (M : QEI.CCRModes ι A) (S : QEI.State A) (g : 𝓢(ℝ, ℂ)) (P : Bool → ι → ℂ)
+  (ν : ι → ℝ),
+  QEI.energy M S g P ν =
+    QEI.energy M S g (fun x k => ↑(√2)⁻¹ * (P false k - P true k)) ν +
+      QEI.energy M S g (fun x k => ↑(√2)⁻¹ * (P false k + P true k)) ν
+'QEI.energy_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.nullEnergy : {A : Type u_1} →
+  [inst : Ring A] →
+    [inst_1 : StarRing A] →
+      [inst_2 : Algebra ℂ A] → ℝ → (N : ℕ) → QEI.CCRModes (QEI.BoxMode N) A → QEI.State A → 𝓢(ℝ, ℂ) → ℂ
+'QEI.nullEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.nullEnergyV : {A : Type u_1} →
+  [inst : Ring A] →
+    [inst_1 : StarRing A] →
+      [inst_2 : Algebra ℂ A] → ℝ → (N : ℕ) → QEI.CCRModes (QEI.BoxMode N) A → QEI.State A → 𝓢(ℝ, ℂ) → ℂ
+'QEI.nullEnergyV' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.boxEnergy_eq_null_add : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] (L : ℝ)
+  (N : ℕ) (M : QEI.CCRModes (QEI.BoxMode N) A) (S : QEI.State A) (g : 𝓢(ℝ, ℂ)),
+  QEI.boxEnergy L N M S g = QEI.nullEnergy L N M S g + QEI.nullEnergyV L N M S g
+'QEI.boxEnergy_eq_null_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.amp_nullP_left : ∀ (L : ℝ) {N : ℕ} (u : Unit) (i : QEI.BoxMode N),
+  i.2 = true → ∀ (s : Bool), QEI.amp (QEI.nullP L u) s i = 0
+'QEI.amp_nullP_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.nullEnergy_congr_right : ∀ {A : Type u_1} {A' : Type u_2} [inst : Ring A] [inst_1 : StarRing A]
+  [inst_2 : Algebra ℂ A] [inst_3 : Ring A'] [inst_4 : StarRing A'] [inst_5 : Algebra ℂ A'] (L : ℝ) (N : ℕ)
+  (M : QEI.CCRModes (QEI.BoxMode N) A) (S : QEI.State A) (M' : QEI.CCRModes (QEI.BoxMode N) A') (S' : QEI.State A')
+  (g : 𝓢(ℝ, ℂ)),
+  (∀ (j k : QEI.BoxMode N),
+      j.2 = false → k.2 = false → ∀ (s₁ s₂ : Bool), QEI.twoPt M S j k s₁ s₂ = QEI.twoPt M' S' j k s₁ s₂) →
+    QEI.nullEnergy L N M S g = QEI.nullEnergy L N M' S' g
+'QEI.nullEnergy_congr_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.null_cnumber_eq : ∀ {L : ℝ},
+  0 < L →
+    ∀ (N : ℕ) (g : 𝓢(ℝ, ℂ)),
+      (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+        ∀ (ξ : ℝ), ∑ q, ∑ k, ‖(QEI.smearForm g (QEI.nullP L) (QEI.boxNu L) q ξ).y k‖ ^ 2 = QEI.boxC g L N ξ / 2
+'QEI.null_cnumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.nullV_cnumber_eq : ∀ {L : ℝ},
+  0 < L →
+    ∀ (N : ℕ) (g : 𝓢(ℝ, ℂ)),
+      (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+        ∀ (ξ : ℝ), ∑ q, ∑ k, ‖(QEI.smearForm g (QEI.nullPv L) (QEI.boxNu L) q ξ).y k‖ ^ 2 = QEI.boxC g L N ξ / 2
+'QEI.nullV_cnumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_half_box : ∀ {ι : Type u_1} {A : Type u_2} {Q : Type u_3} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Ring A] [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] [StarModule ℂ A] [inst_6 : Fintype Q]
+  (M : QEI.CCRModes ι A) (S : QEI.State A) (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ (p : Q → ι → ℂ) (ν : ι → ℝ) {L : ℝ},
+      0 < L →
+        ∀ (N : ℕ),
+          (∀ (ξ : ℝ), ∑ q, ∑ k, ‖(QEI.smearForm g p ν q ξ).y k‖ ^ 2 = QEI.boxC g L N ξ / 2) →
+            -((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+                (QEI.energy M S g p ν).re ∧
+              (QEI.energy M S g p ν).im = 0
+'QEI.qei_half_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_null_box_1p1 : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]
+  (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (N : ℕ) (M : QEI.CCRModes (QEI.BoxMode N) A) (S : QEI.State A),
+          -((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+              (QEI.nullEnergy L N M S g).re ∧
+            (QEI.nullEnergy L N M S g).im = 0
+'QEI.qei_null_box_1p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_nullV_box_1p1 : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]
+  (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (N : ℕ) (M : QEI.CCRModes (QEI.BoxMode N) A) (S : QEI.State A),
+          -((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+              (QEI.nullEnergyV L N M S g).re ∧
+            (QEI.nullEnergyV L N M S g).im = 0
+'QEI.qei_nullV_box_1p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.nullEnergyAll : {A : Type u_1} →
+  [inst : Ring A] →
+    [inst_1 : StarRing A] → [inst_2 : Algebra ℂ A] → ℝ → QEI.CCRModes (ℕ × Bool) A → QEI.State A → 𝓢(ℝ, ℂ) → ℕ → ℂ
+'QEI.nullEnergyAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_null_box_1p1_all_modes : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A]
+  [StarModule ℂ A] (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (M : QEI.CCRModes (ℕ × Bool) A) (S : QEI.State A) (N : ℕ),
+          -((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+              (QEI.nullEnergyAll L M S g N).re ∧
+            (QEI.nullEnergyAll L M S g N).im = 0
+'QEI.qei_null_box_1p1_all_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_null_box_1p1_liminf : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A]
+  [StarModule ℂ A] (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (M : QEI.CCRModes (ℕ × Bool) A) (S : QEI.State A),
+          ↑(-((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2)) ≤
+            liminf (fun N => ↑(QEI.nullEnergyAll L M S g N).re) atTop
+'QEI.qei_null_box_1p1_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.qei_null_box_1p1_of_tendsto : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A]
+  [StarModule ℂ A] (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ (M : QEI.CCRModes (ℕ × Bool) A) (S : QEI.State A) {E : ℂ},
+          Tendsto (QEI.nullEnergyAll L M S g) atTop (𝓝 E) →
+            -((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤ E.re ∧
+              E.im = 0
+'QEI.qei_null_box_1p1_of_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.null_energy_sqz_eq : ∀ (g : 𝓢(ℝ, ℂ)) (L : ℝ) {N : ℕ} (hN : 0 < N) {κ : Type u_1} [inst : DecidableEq κ]
+  (e : QEI.BoxMode N → κ) (he : Function.Injective e) (c : ℂ),
+  QEI.nullEnergy L N ((QEI.Fock.fockModes κ).restrict e he) (QEI.Fock.sqzState (e (⟨0, hN⟩, false)) c) g =
+    QEI.sqzEnergy g L c
+'QEI.null_energy_sqz_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.null_energy_neg : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ {N : ℕ},
+          0 < N →
+            𝓕 (fun t => g t ^ 2) (2 / L) ≠ 0 → ∃ S, (QEI.nullEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) S g).re < 0
+'QEI.null_energy_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.exists_null_state_neg : ∀ {N : ℕ},
+  0 < N →
+    ∃ g L S,
+      (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) ∧
+        0 < L ∧
+          -((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+              (QEI.nullEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) S g).re ∧
+            (QEI.nullEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) S g).re < 0
+'QEI.exists_null_state_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.null_all_modes_sqz : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        𝓕 (fun t => g t ^ 2) (2 / L) ≠ 0 →
+          (∀ (N : ℕ),
+              0 < N →
+                QEI.nullEnergyAll L (QEI.Fock.fockModes (ℕ × Bool)) (QEI.Fock.sqzState (0, false) (QEI.sqzCoef g L)) g
+                    N =
+                  QEI.sqzEnergy g L (QEI.sqzCoef g L)) ∧
+            Tendsto
+                (QEI.nullEnergyAll L (QEI.Fock.fockModes (ℕ × Bool)) (QEI.Fock.sqzState (0, false) (QEI.sqzCoef g L)) g)
+                atTop (𝓝 (QEI.sqzEnergy g L (QEI.sqzCoef g L))) ∧
+              -((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤
+                  (QEI.sqzEnergy g L (QEI.sqzCoef g L)).re ∧
+                (QEI.sqzEnergy g L (QEI.sqzCoef g L)).re < 0
+'QEI.null_all_modes_sqz' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.exists_null_all_modes_state_neg : ∃ g L S E,
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) ∧
+    0 < L ∧
+      Tendsto (QEI.nullEnergyAll L (QEI.Fock.fockModes (ℕ × Bool)) S g) atTop (𝓝 E) ∧
+        -((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2) ≤ E.re ∧
+          E.re < 0
+'QEI.exists_null_all_modes_state_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.null_energy_left_sqz : ∀ (g : 𝓢(ℝ, ℂ)) (L : ℝ) {N : ℕ} (hN : 0 < N) {κ : Type u_1} [inst : DecidableEq κ]
+  (e : QEI.BoxMode N → κ) (he : Function.Injective e) (c : ℂ),
+  QEI.nullEnergy L N ((QEI.Fock.fockModes κ).restrict e he) (QEI.Fock.sqzState (e (⟨0, hN⟩, true)) c) g = 0
+'QEI.null_energy_left_sqz' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.nullV_energy_left_sqz : ∀ (g : 𝓢(ℝ, ℂ)) (L : ℝ) {N : ℕ} (hN : 0 < N) {κ : Type u_1} [inst : DecidableEq κ]
+  (e : QEI.BoxMode N → κ) (he : Function.Injective e) (c : ℂ),
+  QEI.nullEnergyV L N ((QEI.Fock.fockModes κ).restrict e he) (QEI.Fock.sqzState (e (⟨0, hN⟩, true)) c) g =
+    QEI.sqzEnergy g L c
+'QEI.nullV_energy_left_sqz' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.box_energy_left_sqz : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {L : ℝ},
+      0 < L →
+        ∀ {N : ℕ} (hN : 0 < N),
+          𝓕 (fun t => g t ^ 2) (2 / L) ≠ 0 →
+            QEI.nullEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N))
+                  (QEI.Fock.sqzState (⟨0, hN⟩, true) (QEI.sqzCoef g L)) g =
+                0 ∧
+              (QEI.boxEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N))
+                    (QEI.Fock.sqzState (⟨0, hN⟩, true) (QEI.sqzCoef g L)) g).re <
+                0
+'QEI.box_energy_left_sqz' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.qei_null_1p1_of_interface : ∀ (g : 𝓢(ℝ, ℂ)),
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    ∀ {E : ℂ} (H : QEI.QEIHyp E fun ξ => ↑(QEI.vacC g ξ / 2)),
+      -(1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) ≤ E.re ∧ E.im = 0
+'QEI.qei_null_1p1_of_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.integrable_comp_abs_of_Ioi : ∀ {f : ℝ → ℝ}, IntegrableOn f (Ioi 0) volume → Integrable (fun x => f |x|) volume
+'QEI.integrable_comp_abs_of_Ioi' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.QEIHyp.nullSharp : (g : 𝓢(ℝ, ℂ)) →
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+    QEI.QEIHyp ↑(-(1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2)) fun ξ => ↑(QEI.vacC g ξ / 2)
+'QEI.QEIHyp.nullSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.integral_norm_sq_deriv_pos : ∀ (g : 𝓢(ℝ, ℂ)), (∃ t, g t ≠ 0) → 0 < ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2
+'QEI.integral_norm_sq_deriv_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.exists_null_interface_neg : ∃ g E,
+  (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) ∧ Nonempty (QEI.QEIHyp E fun ξ => ↑(QEI.vacC g ξ / 2)) ∧ E.re < 0
+'QEI.exists_null_interface_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.fieldFormAt : {ι : Type u_1} → {Q : Type u_2} → (Q → ι → ℂ) → (ι → ℝ) → (ι → ℝ) → Q → ℝ → ℝ → QEI.LinForm ι
+'QEI.fieldFormAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.fieldFormAt_zero : ∀ {ι : Type u_1} {Q : Type u_2} (p : Q → ι → ℂ) (ν κ : ι → ℝ) (q : Q) (t : ℝ),
+  QEI.fieldFormAt p ν κ q t 0 = QEI.fieldForm p ν q t
+'QEI.fieldFormAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.fieldFormAt_null : ∀ (L : ℝ) {N : ℕ} (q : Unit) (t x : ℝ),
+  QEI.fieldFormAt (QEI.nullP L) (QEI.boxNu L) (QEI.boxKc L) q t x = QEI.fieldForm (QEI.nullP L) (QEI.boxNu L) q (t - x)
+'QEI.fieldFormAt_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.null_coord : ∀ (u v : ℝ), (u + v) / 2 - (v - u) / 2 = u
+'QEI.null_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.nullRayEnergy : {A : Type u_1} →
+  [inst : Ring A] →
+    [inst_1 : StarRing A] →
+      [inst_2 : Algebra ℂ A] → ℝ → (N : ℕ) → QEI.CCRModes (QEI.BoxMode N) A → QEI.State A → 𝓢(ℝ, ℂ) → ℝ → ℂ
+'QEI.nullRayEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.nullRayEnergy_eq : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] (L : ℝ) (N : ℕ)
+  (M : QEI.CCRModes (QEI.BoxMode N) A) (S : QEI.State A) (g : 𝓢(ℝ, ℂ)) (v₀ : ℝ),
+  QEI.nullRayEnergy L N M S g v₀ = QEI.nullEnergy L N M S g
+'QEI.nullRayEnergy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.dsnecEnergy : {A : Type u_1} →
+  [inst : Ring A] →
+    [inst_1 : StarRing A] →
+      [inst_2 : Algebra ℂ A] → ℝ → (N : ℕ) → QEI.CCRModes (QEI.BoxMode N) A → QEI.State A → 𝓢(ℝ, ℂ) → 𝓢(ℝ, ℂ) → ℂ
+'QEI.dsnecEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.dsnecEnergy_eq : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] (L : ℝ) (N : ℕ)
+  (M : QEI.CCRModes (QEI.BoxMode N) A) (S : QEI.State A) (a g : 𝓢(ℝ, ℂ)),
+  QEI.dsnecEnergy L N M S a g = (∫ (v : ℝ), a v ^ 2) * QEI.nullEnergy L N M S g
+'QEI.dsnecEnergy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.integral_sq_of_real : ∀ (a : 𝓢(ℝ, ℂ)),
+  (∀ (v : ℝ), (starRingEnd ℂ) (a v) = a v) → ∫ (v : ℝ), a v ^ 2 = ↑(∫ (v : ℝ), ‖a v‖ ^ 2)
+'QEI.integral_sq_of_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.dsnec_box_1p1 : ∀ {A : Type u_1} [inst : Ring A] [inst_1 : StarRing A] [inst_2 : Algebra ℂ A] [StarModule ℂ A]
+  (a g : 𝓢(ℝ, ℂ)),
+  (∀ (v : ℝ), (starRingEnd ℂ) (a v) = a v) →
+    (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) →
+      ∀ {L : ℝ},
+        0 < L →
+          ∀ (N : ℕ) (M : QEI.CCRModes (QEI.BoxMode N) A) (S : QEI.State A),
+            -((∫ (v : ℝ), ‖a v‖ ^ 2) *
+                    ((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2)) ≤
+                (QEI.dsnecEnergy L N M S a g).re ∧
+              (QEI.dsnecEnergy L N M S a g).im = 0
+'QEI.dsnec_box_1p1' depends on axioms: [propext, Classical.choice, Quot.sound]
+QEI.integral_norm_sq_pos : ∀ (a : 𝓢(ℝ, ℂ)), (∃ t, a t ≠ 0) → 0 < ∫ (v : ℝ), ‖a v‖ ^ 2
+'QEI.integral_norm_sq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QEI.exists_dsnec_state_neg : ∀ {N : ℕ},
+  0 < N →
+    ∃ a g L S,
+      (∀ (v : ℝ), (starRingEnd ℂ) (a v) = a v) ∧
+        (∀ (t : ℝ), (starRingEnd ℂ) (g t) = g t) ∧
+          0 < L ∧
+            -((∫ (v : ℝ), ‖a v‖ ^ 2) *
+                    ((1 / (8 * π) * ∫ (t : ℝ), ‖deriv (⇑g) t‖ ^ 2) + π / L * ∫ (u : ℝ) in Ioi 0, u * ‖𝓕 (⇑g) u‖ ^ 2)) ≤
+                (QEI.dsnecEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) S a g).re ∧
+              (QEI.dsnecEnergy L N (QEI.Fock.fockModes (QEI.BoxMode N)) S a g).re < 0
+'QEI.exists_dsnec_state_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+SHA256 QEI_Null.lean 48a67c4987c6417edc3308e749634ec7b12badd2a85942e8370b0926608927ee
+STANDARD_ONLY QEI_Null.lean 56/56
+COVERAGE QEI_M1.lean missing: none  (anonymous instances: 3, listed by their generated name)
+COVERAGE QEI_Fourier.lean missing: none  (anonymous instances: 0, listed by their generated name)
+COVERAGE QEI_M2.lean missing: none  (anonymous instances: 0, listed by their generated name)
+COVERAGE QEI_M3.lean missing: none  (anonymous instances: 0, listed by their generated name)
+COVERAGE QEI_Schwarz.lean missing: none  (anonymous instances: 0, listed by their generated name)
+COVERAGE QEI_CFT.lean missing: none  (anonymous instances: 0, listed by their generated name)
+COVERAGE QEI_Null.lean missing: none  (anonymous instances: 0, listed by their generated name)
+SOURCE_SCAN 0

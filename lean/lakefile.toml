@@ -1,0 +1,10 @@
+name = "QEILean"
+version = "0.1.0"
+
+# Only used to fetch Mathlib.  The QEI_*.lean files live one level up and import each other
+# (QEI_M2 imports QEI_M1 and QEI_Fourier, ...); compile them with ../check_axioms.sh or ../compila.sh:
+#   cd lean && lake exe cache get && cd .. && LAKE_DIR=lean ./check_axioms.sh
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"  # = fc4f59e577feb1a4956671bc04ac18aaaf8cd842, pinned in lake-manifest.json

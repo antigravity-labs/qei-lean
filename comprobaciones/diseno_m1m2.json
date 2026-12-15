@@ -1,0 +1,88 @@
+{
+ "checks": {
+  "F gA closed form = sqrt(2pi) e^{-2pi^2 xi^2}(1 - i pi xi)": true,
+  "M2a hermitian symmetry: F g(-xi) = conj F g(xi) for real g (gA)": true,
+  "M2b modulated Parseval  int conj(Fg(a-xi)) Fg(b-xi) = F(g^2)(b-a)  (4 pairs, gA; 30-digit quadrature)": true,
+  "box: int_0^L :T00: dx = sum_n w_n ad_n a_n (normalisation (2Lw)^{-1/2} right)": true,
+  "box: |p_t|^2+|p_x|^2 = pi nu_n / L  (n=1)": true,
+  "box: |p_t|^2+|p_x|^2 = pi nu_n / L  (n=-2)": true,
+  "M2c unsplitting: int g^2 omega(:X^2:) dt = int omega(nord(O_xi^*, O_xi)) dxi (any linear omega)": true,
+  "M1 folding: O_{-xi} = star O_xi (x_k(-xi) = conj y_k(xi))": true,
+  "M1 folding: h(xi) = omega(nord(O*,O)) is even for hermitian omega": true,
+  "M2d Tonelli: int_0^inf int_0^inf kappa phi(kappa+xi) = (1/2) int_0^inf u^2 phi(u)": true,
+  "M2e constant: 4pi intint kappa|Fg(kappa+xi)|^2 = pi int_R xi^2|Fg|^2 = (1/4pi) int g'^2 (gA)": true,
+  "M2e constant: 4pi intint kappa|Fg(kappa+xi)|^2 = pi int_R xi^2|Fg|^2 = (1/4pi) int g'^2 (gaussian sigma=1)": true,
+  "M2g box: |C_box(L) - FE| <= (2pi/L) int_0^inf u|Fg|^2 for L in {0.5,1,2,5,20,100} (gaussian sigma=1)": true,
+  "M2g box: C_box(100) within 1% of FE": true,
+  "exact infimum >= proven bound, box L=10, 40 modes (gA)": true,
+  "exact infimum >= proven bound, box L=10, 40 modes (gaussian sigma=1)": true,
+  "gaussian: int g'^2 = 1/(4 sigma^2)": true,
+  "gaussian: FE bound -(1/4pi) int g'^2 = -1/(16 pi sigma^2)": true,
+  "gaussian: Flanagan -(1/6pi) int g'^2 = -1/(24 pi sigma^2)": true,
+  "gaussian: box correction (2pi/L) int_0^inf u|Fg|^2 = 1/(sqrt(8 pi) sigma L)": true,
+  "lorentzian g = sqrt(L_tau): int g'^2 = 1/(8 tau^2)": true,
+  "lorentzian: FE -1/(32 pi tau^2), Flanagan -1/(48 pi tau^2), FR95 -1/(8 pi tau^2): FR/FE = 4, FR/Fl = 6": true,
+  "(f')^2/f = 4 (g')^2 for f = g^2 (where g != 0)": true,
+  "Casimir (zeta-regularised): E_0 = -pi/(6L), density -pi/(6 L^2)": true
+ },
+ "values": {
+  "M2b modulated Parseval  int conj(Fg(a-xi)) Fg(b-xi) = F(g^2)(b-a)  (4 pairs, gA; 30-digit quadrature)": "max err 2.27e-18",
+  "M2c unsplitting: int g^2 omega(:X^2:) dt = int omega(nord(O_xi^*, O_xi)) dxi (any linear omega)": "lhs = (-12.9646386788174 - 19.6480830958154j), rhs = (-12.9646386788174 - 19.6480830958154j)",
+  "M2e constant: 4pi intint kappa|Fg(kappa+xi)|^2 = pi int_R xi^2|Fg|^2 = (1/4pi) int g'^2 (gA)": "0.0969700846723",
+  "M2e constant: 4pi intint kappa|Fg(kappa+xi)|^2 = pi int_R xi^2|Fg|^2 = (1/4pi) int g'^2 (gaussian sigma=1)": "0.0198943678865",
+  "M2g box: |C_box(L) - FE| <= (2pi/L) int_0^inf u|Fg|^2 for L in {0.5,1,2,5,20,100} (gaussian sigma=1)": [
+   [
+    0.5,
+    5.50308632896095e-138,
+    0.019894367886486918,
+    0.3989422804014327
+   ],
+   [
+    1.0,
+    2.030879996195073e-35,
+    0.019894367886486918,
+    0.19947114020071635
+   ],
+   [
+    2.0,
+    5.210414364533921e-10,
+    0.019894367886486918,
+    0.09973557010035818
+   ],
+   [
+    5.0,
+    0.0030065377814167747,
+    0.019894367886486918,
+    0.03989422804014327
+   ],
+   [
+    20.0,
+    0.01858537094749117,
+    0.019894367886486918,
+    0.009973557010035817
+   ],
+   [
+    100.0,
+    0.019842008008927086,
+    0.019894367886486918,
+    0.0019947114020071634
+   ]
+  ],
+  "M2g box: C_box(100) within 1% of FE": 0.9973681054930428,
+  "exact infimum >= proven bound, box L=10, 40 modes (gA)": {
+   "inf_over_states": -0.05415692183315457,
+   "proven_bound": -0.08652946965871071,
+   "ratio": 0.6258783515807984,
+   "min_eig_M": 5.911883262448465e-09
+  },
+  "exact infimum >= proven bound, box L=10, 40 modes (gaussian sigma=1)": {
+   "inf_over_states": -0.008028675759604198,
+   "proven_bound": -0.01465868855044616,
+   "ratio": 0.5477076432843532,
+   "min_eig_M": 2.535399948468852e-05
+  },
+  "gaussian: box correction (2pi/L) int_0^inf u|Fg|^2 = 1/(sqrt(8 pi) sigma L)": "sqrt(2)/(4*sqrt(pi)*sigma)"
+ },
+ "n_true": 24,
+ "n_total": 24
+}

@@ -1,0 +1,43 @@
+{
+ "results": {
+  "N1a T00 = T_uu + T_vv (FH main.tex:437: T^00 = T_R(u) + T_L(v))": true,
+  "N1b T_uu depends only on the right-mover fR(t-x)": true,
+  "N1c T_vv depends only on the left-mover fL(t+x)": true,
+  "N1d box mode k=+omega is a function of u=t-x only (right-mover -> T_uu = T_R)": true,
+  "N1e T_{mu nu}K^mu K^nu, K=alpha(1,-1)  = 4 alpha^2 T_uu (only right-movers, FR95 9410043.tex:619-621)": true,
+  "N2 2 int_0^inf cR = (1/8pi) int gA'^2 (chiral FE-type constant, direct 2D quadrature)": true,
+  "N3a FFK 2D massless, eta -> -inf: Q -> (1/8pi) |a|^2 int b'^2 (= chiral FE-type)": true,
+  "N3b Q(e^{2eta}) >= Q(0+) for all sampled eta (inf is the single-null limit; Jensen)": true,
+  "N3c convexity: (k+K)_+^2 + (k-K)_+^2 >= 2 (k)_+^2 on a grid": true,
+  "N4a int ((sqrt L)')^2 = 1/(8 lambda0^2)": true,
+  "N4b FH (sharp) null Lorentzian = -1/(96 pi lambda0^2)": true,
+  "N4c chiral FE-type null Lorentzian = -1/(64 pi lambda0^2)": true,
+  "N4d FR95 / FH = 6 and FR95 / FE-type = 4 (same ratios as the timelike case, DISENO E7)": true,
+  "N4e FE-type / FH = 3/2 (chiral, same as FE/Flanagan)": true,
+  "N4f FR95 box null bound (9410043.tex:628-630) -> -1/(16 pi lambda0^2) as L -> oo (independent of alpha)": true,
+  "N4g null chiral bound is affine-rescaling invariant: int((sqrt G)')^2 dw = int((sqrt F)')^2 dlam": true,
+  "N5 Fliss-Freivogel 2D SNEC coefficient 1/(12 pi delta^2) = FH with c = 1 (main.tex:178)": true,
+  "N6a c^(2) = 1/pi (matches the 2D boxed e^{2eta}/pi, DSNEC.tex:346)": true,
+  "N6b c^(4) = 1/(6 pi^2); half of it = 1/(12 pi^2) as in DSNEC.tex:759": true,
+  "N6c c^(4) P_4(beta0)/8 = 16/(81 pi^2) (DSNEC.tex:872)": true,
+  "N6d A_4 = 2/(27 pi^2) = 7.505e-3 (DSNEC.tex:846, quoted 7.51e-3 at :852)": true,
+  "N6e 4D boost-optimised bound, sqrt-Gaussians, from :759 with <1>=1/2: 1/(48 sqrt3 pi^2) = 1.2187e-3": true,
+  "N6f eq. :778 taken literally with the moments of :838 gives 1.949e-3, not the 2.18e-3 of :851 (discrepancy)": true,
+  "N6g numerical min over eta of :382 (n=4,m=0) for sqrt-Gaussians = 1.2187e-3 (confirms N6e)": true,
+  "N7 int h'^2 <= int int (d_u G)^2 for a non-product G": true,
+  "N8 box right-movers (L=10,N=40, gA): 2 int c_R,box <= (1/8pi) int g'^2 + (pi/L) int u|Fg|^2": true
+ },
+ "values": {
+  "N2 2 int_0^inf cR = (1/8pi) int gA'^2 (chiral FE-type constant, direct 2D quadrature)": "0.0484850423361353 vs 0.0484850423361353",
+  "N3a FFK 2D massless, eta -> -inf: Q -> (1/8pi) |a|^2 int b'^2 (= chiral FE-type)": "0.0850737846 vs 0.0850737846",
+  "N3b Q(e^{2eta}) >= Q(0+) for all sampled eta (inf is the single-null limit; Jensen)": "{1e-08: np.float64(0.08507378), 0.001: np.float64(0.08507386), 0.1: np.float64(0.08578405), 0.5: np.float64(0.10283037), 1.0: np.float64(0.15610014), 3.0: np.float64(0.72431094), 10.0: np.float64(7.18770886)}",
+  "N4a int ((sqrt L)')^2 = 1/(8 lambda0^2)": "1/(8*lambda0p**2)",
+  "N6d A_4 = 2/(27 pi^2) = 7.505e-3 (DSNEC.tex:846, quoted 7.51e-3 at :852)": "0.007505272862395391",
+  "N6e 4D boost-optimised bound, sqrt-Gaussians, from :759 with <1>=1/2: 1/(48 sqrt3 pi^2) = 1.2187e-3": "0.00121870",
+  "N6f eq. :778 taken literally with the moments of :838 gives 1.949e-3, not the 2.18e-3 of :851 (discrepancy)": "0.00194936",
+  "N6g numerical min over eta of :382 (n=4,m=0) for sqrt-Gaussians = 1.2187e-3 (confirms N6e)": "0.0012188",
+  "N7 int h'^2 <= int int (d_u G)^2 for a non-product G": "1.579865 <= 1.668673",
+  "N8 box right-movers (L=10,N=40, gA): 2 int c_R,box <= (1/8pi) int g'^2 + (pi/L) int u|Fg|^2": "0.04326473483 <= 0.07973504234"
+ },
+ "all_true": true
+}
